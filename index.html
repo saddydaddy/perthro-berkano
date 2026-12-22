@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Perthro Berkano Store</title>
+<meta name="claude:search" content="A phone-first shop prototype for Perthro Berkano Store tees, long sleeves and hoodies. The screen is split into a white half with black garments and a black half with white ones. Garments shrink a little as they leave under the top edge. Tap one to bring it forward with its description and sizes, swipe down to put it back. Hearts save favourites, each with its own Add button. Also: storefront demo, no real payment.">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#000000">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="css/shop.css">
+<link rel="modulepreload" href="js/app.js">
+<link rel="modulepreload" href="js/cart.js">
+<link rel="modulepreload" href="js/motion.js">
+<link rel="modulepreload" href="js/sheet.js">
+<link rel="modulepreload" href="js/wave.js">
+<link rel="modulepreload" href="js/pencil.js">
+<link rel="modulepreload" href="js/stores/preview.js">
+</head>
+<body>
+<div class="backdrop" aria-hidden="true"></div>
+<!-- class "eight" joins the captions of a pair into one thin figure 8 like the logo; remove the class for separate rounded captions -->
+<div id="shop" class="eight">
+<header class="bar"><nav class="mine" aria-label="Yours"><a class="favlink" href="#favourites"><svg class="heart" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5 4.2 12.9a5 5 0 0 1 7.1-7.1l.7.7.7-.7a5 5 0 0 1 7.1 7.1z"/></svg><span id="favs">0</span></a><a class="cartlink" href="#cart">Cart <span id="count">(0)</span></a></nav></header>
+<main>
+<h1 class="logo" id="top"><span class="sr">Perthro Berkano Store</span></h1>
+<svg class="mark halves" id="mark" viewBox="0 0 1000 21" aria-hidden="true"><text transform="translate(-2.19 20.6) scale(1.0061 1)" letter-spacing="57.25">PERTHRO</text><text transform="translate(525.84 20.6) scale(0.994 1)" letter-spacing="57.95">BERKANO</text></svg>
+<ul class="duo" id="lead" aria-label="Featured"></ul>
+<ul class="grid" id="tees" aria-label="Tees"></ul>
+<h2 class="split">Hoodies</h2>
+<ul class="grid hood" id="hoodies" aria-label="Hoodies"></ul>
+<section id="about" aria-labelledby="about-h">
+<img src="img/drawing.webp" srcset="img/drawing-s.webp 1080w, img/drawing.webp 2000w" sizes="100vw" width="2000" height="1333" alt="Perthro Berkano drawing at a desk" loading="lazy" decoding="async">
+<div class="words">
+<h2 id="about-h">Hi, friends!</h2>
+<p>I can't wait to share what I've been working on. These are only my first steps, but I really wanted to do this, so I did it. Please be kind to it and love it. Or the other way round.</p>
+<p>You can also find me on Instagram, Threads and TikTok.</p>
+<ul class="social" id="social"></ul>
+<p>More is coming soon: posters, toys and all kinds of accessories. They'll be black and white too, with the illustrations I've been so eager to share. Subscribe to the newsletter so you don't miss them.</p>
+<form id="news" novalidate><label for="email">Email</label><div><input id="email" type="email" autocomplete="email" inputmode="email" placeholder="you@example.com"><button type="submit">Subscribe</button></div><p id="news-note" role="status"></p></form>
+</div>
+<div class="words believe">
+<h3>What I believe</h3>
+<p>I firmly believe that if you do something for at least 15 minutes a day, for 100 days or more, you end up with some kind of skill. And that skill is already enough to start making your ideas and dreams real.</p>
+<p>I always dreamed of launching a clothing line. This is my first shot.</p>
+<p>A very interesting collection is coming soon. A collection for creators. Don't miss it.</p>
+<p class="sign" id="owner"></p>
+</div>
+</section>
+</main>
+<footer><img src="img/logo-w.png" alt="Perthro Berkano Store" width="1600" height="416" loading="lazy">
+<svg class="mark" viewBox="0 0 1000 46" aria-hidden="true"><text x="1" y="39" textLength="998" fill="#fff">PERTHRO BERKANO STORE</text></svg>
+<div class="ends"><p>Prices in euro, VAT included where applicable.</p><p>EU customers have a <span class="nb">14-day</span> right of withdrawal.</p></div>
+<nav aria-label="Shop information" id="policies"></nav>
+<ul class="social"></ul>
+<div class="ends"><address id="company"></address><p id="mail"></p></div></footer>
+</div>
+
+<section class="sheet" id="item" role="dialog" aria-modal="true" aria-labelledby="item-name" hidden>
+<div class="bg"></div>
+<div class="scroll" tabindex="-1">
+<button class="grab" type="button" aria-label="Close"><i></i></button>
+<div class="body"><div class="stage"><img class="shade" alt="" aria-hidden="true" draggable="false"><img class="fly" alt="" draggable="false"></div><div class="info"></div></div>
+</div>
+</section>
+
+<section class="sheet panel-sheet" id="cart" role="dialog" aria-modal="true" aria-labelledby="cart-name" hidden>
+<div class="bg"></div>
+<div class="scroll" tabindex="-1">
+<button class="grab" type="button" aria-label="Close"><i></i></button>
+<div class="cartbody"></div>
+</div>
+</section>
+
+<section class="sheet panel-sheet" id="favourites" role="dialog" aria-modal="true" aria-labelledby="fav-name" hidden>
+<div class="bg"></div>
+<div class="scroll" tabindex="-1">
+<button class="grab" type="button" aria-label="Close"><i></i></button>
+<div class="cartbody"></div>
+</div>
+</section>
+
+<div id="toast" role="status"></div>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
