@@ -2,7 +2,7 @@
 // A narrow strip lies over the page and inverts what is between the straight line and the moving one,
 // so the ground, the logo, the letters and the captions change colour exactly along the curve.
 // Garments stay in front of it. It is there only while the line moves; at rest nothing is left of it.
-import {lite,janky,forced} from './motion.js?v=e99c75e6';
+import {lite,janky,forced} from './motion.js?v=fd53885d';
 const STEP=20;                          // px between points
 const SPEED=170,PULL=7.5,DAMP=2.5,SOFT=4; // px/s along the line (slow: the ripple stays local), spring to the centre, decay, smoothing
 const EASE=.07;                         // s over which a touch is handed to the line, so it never jerks
@@ -10,11 +10,12 @@ const MAXPART=.05,TOUCHMAX=.13;         // widest swing, part of the column; an 
 const NEAR=60;                          // px beside the line where a touch or a click plucks it
 const smooth=t=>{t=Math.min(1,Math.max(0,t));return t*t*(3-2*t)};
 
-export function wave(shop){
+export function wave(shop,early){             // early: the string of the loading screen in index.html, perhaps still moving
   const cv=document.createElement('canvas');cv.className='wave';cv.setAttribute('aria-hidden','true');
   const c=cv.getContext('2d');cv.hidden=true;
   let line=0,W=0,H=0,mid=0,max=0,left=0,wide=0,dpr=1,bar=52,ends=0; // ends: rows in the whole page
   let toL=[],toR=[];                    // how far the line may swing left / right at each row of the page
+  let old=null,since=0,fresh=false;     // while new limits are eased in: the limits before, when it began, and whether the wave came from the loading screen
   let x0=0,u=new Float32Array(0),v=u,f=u,base=0,raf=0,last=0,rest=0,off=false,times=[];
 
   /* ---- room for the line, read once per layout ---- */
@@ -53,7 +54,7 @@ export function wave(shop){
       for(let i=0;i<t.length;i++)t[i]=((m[i-1]??m[i])+2*m[i]+(m[i+1]??m[i]))/4;
     }
     // the strip sits on whole screen pixels, and `line` is the very pixel where the CSS changes colour
-    const a=Math.floor((x0+mid-max-3)*dpr),b=Math.ceil((x0+mid+max+3)*dpr);
+    const a=Math.round((x0+Math.floor(mid-max-3))*dpr),b=Math.round((x0+Math.ceil(mid+max+3))*dpr); // whole px from the column's edge: Safari shifts a canvas on half a px
     line=Math.ceil((Math.round(x0*dpr)+Math.round((x0+W)*dpr))/2-.5)-a;left=a/dpr-x0;wide=(b-a)/dpr;
     const n=Math.min(ends,Math.ceil(H*1.5/STEP));
     if(n+1!=u.length){u=new Float32Array(n+1);v=new Float32Array(n+1);f=new Float32Array(n+1)}else{u.fill(0);v.fill(0);f.fill(0)}
@@ -95,18 +96,20 @@ export function wave(shop){
   function draw(){
     const n=u.length-1,x=new Float32Array(n+1);let a=-1,b=0,live=false;
     pad=Math.min(90,Math.max(Math.abs(scrollY-seen)*1.5,pad*.88));seen=scrollY; // while the page flies, the screen may run a frame ahead of this drawing
-    const peg=scrollY+bar+4+pad,top=base*STEP;
+    const peg=scrollY+bar+4+pad,top=base*STEP;let k=1;
+    if(old){k=smooth((performance.now()-since)/300);if(k==1){old=null;fresh=false}}
+    const limit=(i,g)=>{const t=u[i]<0?0:1,to=(t?toR:toL)[g];return old?to+((old[t][g]??to)-to)*(1-k):to};
     for(let i=0;i<=n;i++){
-      const g=i+base,room=u[i]<0?toL[g]:toR[g];
+      const room=limit(i,i+base);
       x[i]=Math.tanh(u[i])*room*smooth(i/4)*smooth((n-i)/4);
       if(Math.abs(u[i])*max>.12||Math.abs(v[i])*max>1||Math.abs(f[i])*max>1)live=true;
       if(Math.abs(x[i])>.03){if(a<0)a=i;b=i}
     }
     // a smooth curve through the points, held exactly on the centre at the lower edge of the top bar
-    const at=y=>{const i=Math.round(y/STEP),k=y/STEP-i;return((x[i-1]||0)*(.5-k)**2/2+(x[i]||0)*(.75-k*k)+(x[i+1]||0)*(.5+k)**2/2)*smooth((y+top-peg)/90)};
+    const at=y=>{const i=Math.round(y/STEP),d=y/STEP-i;return((x[i-1]||0)*(.5-d)**2/2+(x[i]||0)*(.75-d*d)+(x[i+1]||0)*(.5+d)**2/2)*(fresh?1-k+k*smooth((y+top-peg)/90):smooth((y+top-peg)/90))};
     c.setTransform(1,0,0,1,0,0);c.clearRect(0,0,cv.width,cv.height);
     if(a>=0&&live){
-      const y0=Math.max(0,(a-1.5)*STEP,peg-top),y1=Math.min(n,b+1.5)*STEP;
+      const y0=Math.max(0,(a-1.5)*STEP,fresh?0:peg-top),y1=Math.min(n,b+1.5)*STEP;
       if(y1>y0){
         c.setTransform(dpr,0,0,dpr,line,0);c.fillStyle='#fff';c.beginPath();c.moveTo(0,y0);
         for(let y=y0;y<y1;y+=4)c.lineTo(at(y),y);
@@ -156,7 +159,18 @@ export function wave(shop){
   for(const n of['touchend','touchcancel'])addEventListener(n,e=>{const t=e.changedTouches[0];if(t)move(t.clientX,t.clientY,e.timeStamp);side=0},{passive:true});
 
   shop.prepend(cv);
-  let wait=0;const again=()=>{clearTimeout(wait);wait=setTimeout(()=>{if(raf)cancelAnimationFrame(raf);stop();measure()},200)};
-  measure();new ResizeObserver(again).observe(shop);addEventListener('resize',again);
+  let wait=0;const again=()=>{clearTimeout(wait);wait=setTimeout(()=>{
+    if(!raf||W!=shop.clientWidth){if(raf)cancelAnimationFrame(raf);stop();old=null;measure();return}
+    const was=[u,v,f].map(a=>a.slice()),b=base,lim=[toL,toR];measure(); // new photos while the line moves: it goes on, the new limits come in softly
+    [u,v,f].forEach((a,j)=>{for(let i=0;i<a.length;i++)a[i]=was[j][i+base-b]||0});
+    if(!old){old=lim;since=performance.now()}},200)};
+  measure();
+  if(early&&!lite()){                    // the same line in the same frame, now in the page
+    const e=early.take(),y=scrollY;
+    [u,v,f].forEach((a,j)=>{const s=[e.u,e.v,e.f][j];for(let i=1;i<a.length-1;i++){const p=i+base-y/STEP,q=Math.floor(p);a[i]=(s[q]||0)*(1-p+q)+(s[q+1]||0)*(p-q)}});
+    old=[new Float32Array(ends+1).fill(max),new Float32Array(ends+1).fill(max)];since=performance.now();fresh=true;seen=y;
+    if(draw())wake();
+  }
+  new ResizeObserver(again).observe(shop);addEventListener('resize',again);
   shop.addEventListener('load',e=>{if(e.target.closest?.('.pic'))again()},true);
 }
