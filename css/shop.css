@@ -1,30 +1,22 @@
 /* Perthro Berkano Store. White half with black garments, black half with white garments.
    Nothing here repaints while the page scrolls: only transform and opacity move. */
 /* sketch paper: one transparent tile (tools/make-paper.py), dark specks for white, light specks for black */
-/* the whole shop is one column. Its width comes from the window height, so one pair and the top of the next fit.
-   Never wider than the window. */
-:root{--col:max(360px,148vh - 322px);--paper:url(../img/paper.webp) 0 0/256px 256px}
-@supports(width:round(down,1px,1px)){:root{--col:max(360px,round(down,148vh - 322px,2px))}} /* whole pixels, so the centre line is sharp */
-*{box-sizing:border-box;min-width:0}
-html{color-scheme:light;scrollbar-gutter:stable;scroll-padding-top:64px;-webkit-text-size-adjust:100%}
+:root{--paper:url(../img/paper.webp) 0 0/256px 256px}
+/* the loading screen, the column, the logo and the wordmark are styled in index.html, so they are there before this file */
+html{scroll-padding-top:64px}b{font-weight:600}
+#shop{background:var(--paper),var(--halves)}.backdrop{background:var(--paper),var(--sides)} /* the paper is added here: its address counts from this file */
 html.lock{overflow:hidden}
-body{margin:0;font:500 16px/1.4 'Chakra Petch','Trebuchet MS',sans-serif;color:#000;background:#000;-webkit-tap-highlight-color:transparent}
 a{color:inherit;text-decoration:none}
 button,select{font:inherit;color:inherit}
 button{cursor:pointer}
 ul{list-style:none;margin:0;padding:0}
 :focus-visible{outline:3px solid #7a7a7a;outline-offset:3px}
 [hidden]{display:none!important}
-.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-/* --m: the one side edge shared by logo, wordmark, sleeves and captions; --g: from a sleeve to the border of the halves */
-/* behind the column: its own layer, plain shading for now, so another effect can take its place */
-.backdrop{position:fixed;inset:0;z-index:-1;pointer-events:none;--e:calc(50% - min(100%,var(--col))/2);background:var(--paper),linear-gradient(90deg,#f0f0f0,#e4e4e4 calc(var(--e) - 90px),#c9c9c9 var(--e),#c9c9c9 50%,#0c0c0c 0,#0c0c0c calc(100% - var(--e)),#1c1c1c calc(100% - var(--e) + 90px),#232323)}
 .backdrop canvas{position:absolute;top:0;height:100%}.lite .backdrop canvas{display:none}
-#shop{position:relative;isolation:isolate;container:shop/inline-size;--m:12px;--g:8px;width:min(100%,var(--col));margin:auto;background:var(--paper),linear-gradient(90deg,#fff 50%,#000 0);overflow-x:clip}
 /* the strip that swaps black and white between the resting and the moving line; garments and red hearts stay in front */
 .wave{position:absolute;top:0;z-index:1;pointer-events:none;mix-blend-mode:difference}.pic,.like[aria-pressed=true]{position:relative;z-index:2}.lite .wave{display:none}
 
-.bar{position:sticky;top:0;z-index:5;display:flex;justify-content:flex-end;align-items:center;padding:0 var(--m);min-height:52px;background:var(--paper),linear-gradient(90deg,#fff 50%,#000 0)}
+.bar{background:var(--paper),linear-gradient(90deg,#fff 50%,#000 0)}
 .bar nav{display:flex;gap:18px}
 .bar a{display:inline-flex;align-items:center;min-height:44px;gap:.35em}
 .mine{color:#fff}
@@ -32,10 +24,7 @@ ul{list-style:none;margin:0;padding:0}
 .heart{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round;display:block}
 [aria-pressed=true]>.heart,.has>.heart{fill:#e8192c;stroke:#e8192c}
 
-/* logo and heading sit on the border and swap colour exactly on it */
-.logo{margin:28px auto 0;width:calc(100% - 2*var(--m));aspect-ratio:1500/390;background:linear-gradient(90deg,#000 50%,#fff 0);-webkit-mask:url(../img/logo-w.png) 0 0/100% 100% no-repeat;mask:url(../img/logo-w.png) 0 0/100% 100% no-repeat}
-.mark.halves{display:block;width:calc(100% - 2*var(--m));height:auto;margin:15px auto 28px;font:500 29px 'Chakra Petch','Trebuchet MS',sans-serif;font-kerning:none;overflow:visible}.halves text{fill:#000}.halves text+text{fill:#fff}
-footer .mark.halves{width:100%;margin:0 auto 15px}footer .halves text{fill:#fff}
+footer .mark{width:100%;margin:0 auto 15px}footer .mark path{fill:#fff}
 .split{margin:0;padding:30px 0 26px;text-align:center;font-size:clamp(46px,11cqw,92px);line-height:1;font-weight:600;color:transparent;background:linear-gradient(90deg,#000 50%,#fff 0);-webkit-background-clip:text;background-clip:text}
 
 .duo,.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -80,7 +69,7 @@ html:not(.lite) .pic img{animation:near linear both;animation-timeline:--card;an
 
 #about{background:var(--paper),#fff;color:#000;scroll-margin-top:-12px}
 #about>img{display:block;width:100%;height:auto}
-.words{padding:34px 20px 40px;max-width:640px}
+.words{padding:34px max(20px,var(--safe)) 40px;max-width:640px}
 .words h2{margin:0 0 18px;font-size:clamp(42px,8.5cqw,68px);line-height:1;font-weight:600}
 .words h3{margin:36px 0 12px;font-size:28px;line-height:1.1;font-weight:600}
 .words p{margin:0 0 1em;font-size:17px;line-height:1.5}
@@ -123,12 +112,12 @@ footer img{display:block;width:100%;height:auto;margin:0 auto 28px}
 .stage{position:relative;display:grid;place-items:center;margin:-10px 8px 0;height:max(230px,min(100vh - 34px - var(--deal),(min(100vw,var(--col)) - 16px)/var(--k)));height:max(230px,min(100svh - 34px - var(--deal),(min(100vw,var(--col)) - 16px)/var(--k)));touch-action:pan-y;cursor:grab}
 .stage{container-type:size}
 .stage img{grid-area:1/1;display:block;width:min(100cqw,100cqh*var(--k));height:auto;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
-.stage .fly,.info{position:relative;z-index:1}.stage .fly{will-change:transform}.info{padding:0 16px}
+.stage .fly,.info{position:relative;z-index:1}.stage .fly{will-change:transform}.info{padding:0 max(16px,var(--safe))}
 .stage .shade{filter:brightness(0) blur(16px);opacity:.42;transform:translateY(20px)}
 .dark .stage .shade{opacity:.95}
 .lite .shade{display:none}
 /* name, price, sizes and Add in one block that never leaves the screen */
-.deal{position:sticky;bottom:0;z-index:2;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;margin:0 -16px;padding:12px 16px calc(12px + env(safe-area-inset-bottom))}
+.deal{position:sticky;bottom:0;z-index:2;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;margin:0 calc(-1*max(16px,var(--safe)));padding:12px max(16px,var(--safe)) calc(12px + env(safe-area-inset-bottom))}
 .deal::before{content:'';position:absolute;z-index:-1;inset:0;background:var(--paper),#fff;-webkit-mask:linear-gradient(#0000,#000 26px);mask:linear-gradient(#0000,#000 26px)} /* soft top: the garment's shadow is not cut */
 .dark .deal::before{background:var(--paper),#1b1b1b}
 .deal .sizes,.deal .buy{grid-column:1/-1}
@@ -138,7 +127,7 @@ footer img{display:block;width:100%;height:auto;margin:0 auto 28px}
 .sizes button{flex:1 0 36px;max-width:64px;min-height:46px;padding:0;border:1.5px solid currentColor;border-radius:23px;background:none;font-size:14px;font-weight:600}
 .sizes button[aria-pressed=true]{background:#000;color:#fff;border-color:#000}
 @container body (min-width:540px){.sizes button{font-size:16px}}
-@container body (min-width:780px){.deal{grid-template-columns:minmax(0,1fr) auto 190px;gap:2px 16px;padding-bottom:16px}.deal h2{align-self:end;font-size:21px}.price{grid-area:2/1;align-self:start}.deal .sizes{grid-area:1/2/3/3}.sizes button{flex:none;width:46px}.deal .buy{grid-area:1/3/3/4}}
+@media(min-height:501px){@container body (min-width:780px){.deal{grid-template-columns:minmax(0,1fr) auto 190px;gap:2px 16px;padding-bottom:16px}.deal h2{align-self:end;font-size:21px}.price{grid-area:2/1;align-self:start}.deal .sizes{grid-area:1/2/3/3}.sizes button{flex:none;width:46px}.deal .buy{grid-area:1/3/3/4}}}
 .dark .sizes button[aria-pressed=true]{background:#fff;color:#000;border-color:#fff}
 .sizes button:disabled{opacity:.35;text-decoration:line-through;cursor:default}
 .main{display:block;width:100%;min-height:56px;margin-top:18px;border:0;border-radius:28px;background:#000;color:#fff;font-size:18px;font-weight:600}
@@ -148,7 +137,7 @@ footer img{display:block;width:100%;height:auto;margin:0 auto 28px}
 .info .calm{margin-top:14px}.text{margin-top:14px;max-width:62ch;line-height:1.5}
 .text p{margin:0 0 .8em}
 
-.cartbody{max-width:760px;margin:auto;padding:0 16px 60px}
+.cartbody{max-width:760px;margin:auto;padding:0 max(16px,var(--safe)) 60px}
 .cartbody h2{margin:0;font-size:38px;line-height:1.1;font-weight:600}
 .cartbody h3{margin:34px 0 0;font-size:24px;line-height:1.2;font-weight:600}
 .cartbody .sub{margin:4px 0 0;font-size:15px}
@@ -203,12 +192,20 @@ address{font-style:normal}
 @container shop (max-width:350px){.eight .cap{padding-left:20px;font-size:13px}.eight .white .cap{padding-left:31px;padding-right:20px}}
 @container shop (min-width:560px){
 
-#shop>*{--m:16px;--g:16px}
 #policies{display:flex;flex-wrap:wrap}#policies i{display:block;flex-basis:100%}.bar nav{gap:28px}
-.mark.halves{margin:20px auto 34px;font-size:24px}footer .mark.halves{margin:0 auto 20px}
+footer .mark{margin:0 auto 20px}
 .cap{font-size:16px}.eight .cap{padding-right:55px}.eight .white .cap{padding-left:55px}
 .eight .in>.like{right:12px;bottom:17px}.eight .white .in>.like{left:12px}
-.words{padding:56px 48px 48px;max-width:none}.words.believe{padding-top:0;padding-bottom:72px}
+.words{padding:56px max(48px,var(--safe)) 48px;max-width:none}.words.believe{padding-top:0;padding-bottom:72px}
 }
-@media(min-width:760px){.rest .art{height:240px}.scroll{scrollbar-width:thin}.body{padding:0 40px 44px}.cartbody{padding:0 32px 60px}.sheet .bg{box-shadow:0 0 50px #0006}}
+@media(min-width:760px){.rest .art{height:240px}.scroll{scrollbar-width:thin}.body{padding:0 40px 44px}.cartbody{padding:0 max(32px,var(--safe)) 60px}.sheet .bg{box-shadow:0 0 50px #0006}}
 @media(hover:hover){.card a:hover .cap{text-decoration:underline;text-underline-offset:4px}}
+/* a phone lying on its side: the opened garment on the left, name, price, sizes and Add on the right */
+@media(max-height:500px) and (min-width:520px){
+.body{display:grid;grid-template-columns:1fr 1fr;padding:0 max(16px,var(--safe))}#item .grab{height:40px;margin-bottom:-40px}
+.stage{position:sticky;top:0;margin:0;height:100vh;height:100svh;padding:0}.stage img{width:min(100cqw,(100cqh - 34px)*var(--k))}
+.info{padding:0 0 0 20px}.deal{position:relative;margin:0;padding:44px 0 20px;min-height:100vh;min-height:100svh;align-content:center}.deal::before{display:none}
+.hint{bottom:auto;top:10px;right:0}.info .calm{margin-top:0}.text{padding-bottom:30px}
+.fav.top{display:grid;grid-template-columns:1fr 1fr;column-gap:20px}.fav.top .art{grid-row:1/3;height:calc(100vh - 110px)}.fav.top .n{margin:0;align-self:end}.fav.top .c{align-self:start}
+html:not(.lite) .pic img{animation-range:cover 41% cover 100%} /* a garment is taller than the screen here: it starts to shrink later (js/motion.js: LOW) */
+}
