@@ -34,9 +34,8 @@ ul{list-style:none;margin:0;padding:0}
 
 /* logo and heading sit on the border and swap colour exactly on it */
 .logo{margin:28px auto 0;width:calc(100% - 2*var(--m));aspect-ratio:1500/390;background:linear-gradient(90deg,#000 50%,#fff 0);-webkit-mask:url(../img/logo-w.png) 0 0/100% 100% no-repeat;mask:url(../img/logo-w.png) 0 0/100% 100% no-repeat}
-.mark{display:block;width:min(92%,1100px);height:auto;margin:14px auto 10px;font:600 46px 'Chakra Petch','Trebuchet MS',sans-serif}
-.mark.halves{width:calc(100% - 2*var(--m));margin:15px auto 28px;font-size:29px;font-weight:500;font-kerning:none;overflow:visible}.halves text{fill:#000}.halves text+text{fill:#fff}
-footer .mark{width:100%;margin:-8px auto 28px}
+.mark.halves{display:block;width:calc(100% - 2*var(--m));height:auto;margin:15px auto 28px;font:500 29px 'Chakra Petch','Trebuchet MS',sans-serif;font-kerning:none;overflow:visible}.halves text{fill:#000}.halves text+text{fill:#fff}
+footer .mark.halves{width:100%;margin:0 auto 15px}footer .halves text{fill:#fff}
 .split{margin:0;padding:30px 0 26px;text-align:center;font-size:clamp(46px,11cqw,92px);line-height:1;font-weight:600;color:transparent;background:linear-gradient(90deg,#000 50%,#fff 0);-webkit-background-clip:text;background-clip:text}
 
 .duo,.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -99,7 +98,7 @@ footer .social{margin:14px 0 12px}
 #news p{margin:10px 0 0;font-size:15px}
 
 
-footer{background:var(--paper),#000;color:#fff;padding:90px var(--m) 44px;position:relative;font-size:15px;line-height:1.4}
+footer{background:var(--paper),#000;color:#fff;padding:90px var(--m) calc(84px + env(safe-area-inset-bottom));position:relative;font-size:15px;line-height:1.4}
 footer img{display:block;width:100%;height:auto;margin:0 auto 28px}
 /* every row of the footer reaches from the logo's left edge to its right edge */
 .nb{white-space:nowrap}
@@ -118,27 +117,35 @@ footer img{display:block;width:100%;height:auto;margin:0 auto 28px}
 .sheet.drag .scroll{overflow:hidden}
 .grab{position:sticky;top:0;z-index:3;display:grid;place-items:center;width:100%;height:44px;border:0;background:none;padding:0}
 .grab i{width:44px;height:5px;border-radius:5px;background:#8a8a8a}
-.body{max-width:1180px;margin:auto;padding:0 20px 44px}
-.stage{position:relative;display:grid;place-items:center;height:min(46vh,112vw);height:min(46svh,112vw,var(--col)*1.12);touch-action:pan-y;cursor:grab}
+.body{padding:0 0 44px;container:body/inline-size}
+/* the garment gets all the room that the grab line above and the .deal rows below leave, up to nearly the full width */
+#item{--deal:186px} /* its real height is set in js/app.js */
+.stage{position:relative;display:grid;place-items:center;margin:-10px 8px 0;height:max(230px,min(100vh - 34px - var(--deal),(min(100vw,var(--col)) - 16px)/var(--k)));height:max(230px,min(100svh - 34px - var(--deal),(min(100vw,var(--col)) - 16px)/var(--k)));touch-action:pan-y;cursor:grab}
 .stage{container-type:size}
 .stage img{grid-area:1/1;display:block;width:min(100cqw,100cqh*var(--k));height:auto;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
-.stage .fly,.info{position:relative;z-index:1}
+.stage .fly,.info{position:relative;z-index:1}.stage .fly{will-change:transform}.info{padding:0 16px}
 .stage .shade{filter:brightness(0) blur(16px);opacity:.42;transform:translateY(20px)}
 .dark .stage .shade{opacity:.95}
 .lite .shade{display:none}
-.info h2{margin:18px 0 0;font-size:clamp(26px,4vh,36px);line-height:1.08;font-weight:600}
-.price{margin:6px 0 0;font-size:22px;font-weight:600}
-.lbl{margin:18px 0 8px;font-size:15px}
-.sizes{display:flex;flex-wrap:wrap;gap:8px;border:0;margin:0;padding:0}
-.sizes button{min-width:52px;min-height:48px;padding:0 13px;border:1.5px solid currentColor;border-radius:24px;background:none;font-weight:600}
+/* name, price, sizes and Add in one block that never leaves the screen */
+.deal{position:sticky;bottom:0;z-index:2;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;margin:0 -16px;padding:12px 16px calc(12px + env(safe-area-inset-bottom))}
+.deal::before{content:'';position:absolute;z-index:-1;inset:0;background:var(--paper),#fff;-webkit-mask:linear-gradient(#0000,#000 26px);mask:linear-gradient(#0000,#000 26px)} /* soft top: the garment's shadow is not cut */
+.dark .deal::before{background:var(--paper),#1b1b1b}
+.deal .sizes,.deal .buy{grid-column:1/-1}
+.deal h2{margin:0;font-size:24px;line-height:1.1;font-weight:600}
+.price{margin:0;font-size:22px;font-weight:600}
+.sizes{display:flex;flex-wrap:wrap;gap:4px;border:0;margin:0;padding:0}
+.sizes button{flex:1 0 36px;max-width:64px;min-height:46px;padding:0;border:1.5px solid currentColor;border-radius:23px;background:none;font-size:14px;font-weight:600}
 .sizes button[aria-pressed=true]{background:#000;color:#fff;border-color:#000}
+@container body (min-width:540px){.sizes button{font-size:16px}}
+@container body (min-width:780px){.deal{grid-template-columns:minmax(0,1fr) auto 190px;gap:2px 16px;padding-bottom:16px}.deal h2{align-self:end;font-size:21px}.price{grid-area:2/1;align-self:start}.deal .sizes{grid-area:1/2/3/3}.sizes button{flex:none;width:46px}.deal .buy{grid-area:1/3/3/4}}
 .dark .sizes button[aria-pressed=true]{background:#fff;color:#000;border-color:#fff}
 .sizes button:disabled{opacity:.35;text-decoration:line-through;cursor:default}
 .main{display:block;width:100%;min-height:56px;margin-top:18px;border:0;border-radius:28px;background:#000;color:#fff;font-size:18px;font-weight:600}
 .dark .main{background:#fff;color:#000}
-.buy{display:flex;align-items:center;gap:10px;margin-top:18px}.buy .main{margin:0;flex:1}.buy .like{width:56px;height:56px;border:1.5px solid currentColor;flex:none}
-.hint{min-height:1.4em;margin:8px 0 0;font-size:15px}
-.text{margin-top:14px;max-width:62ch;line-height:1.5}
+.buy{display:flex;align-items:center;gap:10px}.buy .main{margin:0;flex:1;line-height:1.15;text-wrap:balance}.buy .like{width:56px;height:56px;border:1.5px solid currentColor;flex:none}
+.hint{position:absolute;right:16px;bottom:100%;margin:0;padding:8px 16px;border-radius:20px;background:#000;color:#fff;font-size:15px}.hint:empty{display:none}.dark .hint{background:#fff;color:#000}
+.info .calm{margin-top:14px}.text{margin-top:14px;max-width:62ch;line-height:1.5}
 .text p{margin:0 0 .8em}
 
 .cartbody{max-width:760px;margin:auto;padding:0 16px 60px}
@@ -187,6 +194,10 @@ address{font-style:normal}
 .clone{position:fixed;left:0;top:0;z-index:40;pointer-events:none;transform-origin:0 0}
 #toast{position:fixed;z-index:50;left:50%;bottom:max(22px,env(safe-area-inset-bottom));translate:-50% 0;width:max-content;max-width:calc(100vw - 32px);background:#000;color:#fff;border:1.5px solid #fff;border-radius:26px;padding:12px 20px;font-size:16px;opacity:0;transition:opacity .2s;pointer-events:none}
 #toast.on{opacity:1}
+/* back to the top: a small disc, halved like the shop, so it melts into the wall and stays readable over garments, text and footer */
+#up{position:fixed;z-index:10;left:50%;bottom:calc(16px + env(safe-area-inset-bottom));translate:-50% 0;width:48px;height:48px;padding:0;border:0;border-radius:50%;background:linear-gradient(90deg,#fff 50%,#000 0);opacity:0;visibility:hidden;transition:opacity .2s,visibility .2s}
+#up.on{opacity:1;visibility:visible}.lock #up,#toast.on~#up{opacity:0;visibility:hidden}
+#up svg{display:block;width:100%;height:100%;fill:none;stroke-width:2.6;stroke-linejoin:round}
 
 /* the column on a bigger screen: same design, a little more air. Asked of the column, not of the window */
 @container shop (max-width:350px){.eight .cap{padding-left:20px;font-size:13px}.eight .white .cap{padding-left:31px;padding-right:20px}}
@@ -194,10 +205,9 @@ address{font-style:normal}
 
 #shop>*{--m:16px;--g:16px}
 #policies{display:flex;flex-wrap:wrap}#policies i{display:block;flex-basis:100%}.bar nav{gap:28px}
-.mark.halves{margin:20px auto 34px;font-size:24px}
+.mark.halves{margin:20px auto 34px;font-size:24px}footer .mark.halves{margin:0 auto 20px}
 .cap{font-size:16px}.eight .cap{padding-right:55px}.eight .white .cap{padding-left:55px}
 .eight .in>.like{right:12px;bottom:17px}.eight .white .in>.like{left:12px}
-.eight .white .cap{padding-right:64px}.eight .white .in>.like{right:17px}
 .words{padding:56px 48px 48px;max-width:none}.words.believe{padding-top:0;padding-bottom:72px}
 }
 @media(min-width:760px){.rest .art{height:240px}.scroll{scrollbar-width:thin}.body{padding:0 40px 44px}.cartbody{padding:0 32px 60px}.sheet .bg{box-shadow:0 0 50px #0006}}
