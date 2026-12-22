@@ -7,7 +7,7 @@
 //   checkout([{product,size,qty,price,ref}]) -> {status:'preview'} or {status:'redirect',url}
 export const currency='EUR';
 export async function products(){
-  const r=await fetch(new URL('../../data/products.json?v=2633ba6a',import.meta.url));
+  const r=await fetch(new URL('../../data/products.json?v=29bd4277',import.meta.url));
   if(!r.ok)throw new Error('Products did not load');
   return r.json();
 }

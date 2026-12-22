@@ -1,9 +1,9 @@
-import * as shop from './stores/preview.js?v=2633ba6a';
-import * as cart from './cart.js?v=2633ba6a';
-import {lite,start as startMotion} from './motion.js?v=2633ba6a';
-import {sheet} from './sheet.js?v=2633ba6a';
-import {wave} from './wave.js?v=2633ba6a';
-import {pencil} from './pencil.js?v=2633ba6a';
+import * as shop from './stores/preview.js?v=29bd4277';
+import * as cart from './cart.js?v=29bd4277';
+import {lite,start as startMotion} from './motion.js?v=29bd4277';
+import {sheet} from './sheet.js?v=29bd4277';
+import {wave} from './wave.js?v=29bd4277';
+import {pencil} from './pencil.js?v=29bd4277';
 
 const pb=window.pb;pb.set('code'); // the loading screen in index.html
 const $=s=>document.querySelector(s),root=document.documentElement;
@@ -60,7 +60,7 @@ function fill(p){
 function paint(){
   info.querySelector('.price').textContent=money(variant(open,size)?.price??from(open));
   for(const b of info.querySelectorAll('[data-size]'))b.setAttribute('aria-pressed',b.dataset.size==size);
-  $('#add').textContent=added?'Added. Open cart':'Add';
+  $('#add').textContent=added?'View cart':'Add to cart';
 }
 info.addEventListener('click',e=>{
   const s=e.target.closest('[data-size]');
@@ -68,7 +68,7 @@ info.addEventListener('click',e=>{
   if(e.target.id!='add')return;
   if(added)return go('cart');
   if(!size){info.querySelector('.hint').textContent='Choose a size first.';return}
-  cart.add(open.id,size);added=true;picked=false;paint();
+  cart.add(open.id,size);added=true;picked=false;paint();info.querySelector('.hint').textContent='Added to cart.';
 });
 
 // where the picture is really drawn inside its box (it stands on the bottom edge)
@@ -130,7 +130,7 @@ const row=l=>{const p=byId.get(l.id),v=variant(p,l.size);
   return `<div class="line" data-id="${l.id}" data-size="${esc(l.size)}"><a class="th ${p.tone}" href="#${p.id}" aria-label="Open ${esc(p.name)}">${pic(p)}</a><div><div class="n"><a href="#${p.id}">${esc(p.name)}</a><b>${money(v.price*l.qty)}</b></div><div class="c"><select aria-label="Size of ${esc(p.name)}">${sizes(p,l.size)}</select><span class="q"><button type="button" data-do="less" aria-label="One less ${esc(p.name)}">−</button><output>${l.qty}</output><button type="button" data-do="more" aria-label="One more ${esc(p.name)}">+</button></span></div></div></div>`};
 // every favourite has its own Add; nothing adds them all at once
 const favCard=(f,i)=>{const p=byId.get(f.id),there=cart.inBag(f.id,f.size);
-  return `<article class="fav${i?'':' top'}" data-id="${p.id}"><a class="art ${p.tone}" href="#${p.id}" aria-label="Open ${esc(p.name)}">${pic(p)}</a><div class="n"><a href="#${p.id}">${esc(p.name)}<b>${money(variant(p,f.size)?.price??from(p))}</b></a>${like(p)}</div><div class="c"><select aria-label="Size of ${esc(p.name)}">${f.size?'':'<option value="">Size</option>'}${sizes(p,f.size)}</select><button type="button" data-do="${there?'open':'add'}"${there?' class="done"':''} aria-label="${there?'In cart, open cart':`Add ${esc(p.name)} to cart`}">${there?'In cart':'Add'}</button></div></article>`};
+  return `<article class="fav${i?'':' top'}" data-id="${p.id}"><a class="art ${p.tone}" href="#${p.id}" aria-label="Open ${esc(p.name)}">${pic(p)}</a><div class="n"><a href="#${p.id}">${esc(p.name)}<b>${money(variant(p,f.size)?.price??from(p))}</b></a>${like(p)}</div><div class="c"><select aria-label="Size of ${esc(p.name)}">${f.size?'':'<option value="">Size</option>'}${sizes(p,f.size)}</select><button type="button" data-do="${there?'open':'add'}"${there?' class="done"':''} aria-label="${there?`View cart, ${esc(p.name)} is in it`:`Add to cart: ${esc(p.name)}`}">${there?'View cart':'Add to cart'}</button></div></article>`};
 function paintAll(){
   const n=cart.count(),fs=cart.favourites();
   $('#count').textContent=`(${n})`;$('#favs').textContent=fs.length;
@@ -147,7 +147,7 @@ function paintPane(name){
   }
   const bag=cart.bag(),fs=cart.favourites().length,sum=bag.reduce((n,l)=>n+l.qty*variant(byId.get(l.id),l.size).price,0);
   if(!bag.length)ready=false;
-  body.cart.innerHTML=`<h2 id="cart-name">Cart</h2>${bag.length?bag.map(row).join('')+`<p class="sum"><span>Total</span><span>${money(sum)}</span></p>`+(ready?`<div class="panel" role="status"><p><b>Not connected yet.</b> Nothing was ordered or charged.</p><button class="main" type="button" data-do="back">Back to cart</button></div>`:`<button class="main" type="button" data-do="prepare">Prepare to buy</button>`)+CALM:`<p class="sub">Nothing to buy yet.</p>`}${fs?`<button class="second" type="button" data-do="favs">Favourites (${fs})</button>`:''}`;
+  body.cart.innerHTML=`<h2 id="cart-name">Cart</h2>${bag.length?bag.map(row).join('')+`<p class="sum"><span>Total</span><span>${money(sum)}</span></p>`+(ready?`<div class="panel" role="status"><p><b>Not connected yet.</b> Nothing was ordered or charged.</p><button class="main" type="button" data-do="back">Back to cart</button></div>`:`<button class="main" type="button" data-do="prepare">Checkout</button>`)+CALM:`<p class="sub">Nothing to buy yet.</p>`}${fs?`<button class="second" type="button" data-do="favs">Favourites (${fs})</button>`:''}`;
 }
 const mailTo=()=>firm?.email?`<a href="mailto:${esc(firm.email)}">${esc(firm.email)}</a>`:'<b>[email coming soon]</b>';
 function paintInfo(k,data){
@@ -189,7 +189,8 @@ body.favourites.addEventListener('click',e=>{
   cart.add(id,size);toast(`Added to cart: ${byId.get(id).name}, ${size}`);
   body.favourites.querySelector(`.fav[data-id="${id}"] [data-do]`)?.focus({preventScroll:true});
 });
-body.favourites.addEventListener('change',e=>{const c=e.target.closest('.fav');if(c&&e.target.value){cart.pickSize(c.dataset.id,e.target.value);body.favourites.querySelector(`.fav[data-id="${c.dataset.id}"] select`)?.focus({preventScroll:true})}});
+// the list was redrawn: only the keyboard needs its place back; on a phone a focus would open the size menu a second time
+body.favourites.addEventListener('change',e=>{const c=e.target.closest('.fav');if(c&&e.target.value){cart.pickSize(c.dataset.id,e.target.value);if(root.classList.contains('keys'))body.favourites.querySelector(`.fav[data-id="${c.dataset.id}"] select`)?.focus({preventScroll:true})}});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-like]');if(!b)return;const id=b.dataset.like;if(open?.id==id)picked=false;cart.toggle(id,open?.id==id?size:'');if(panel)panes[panel].scroll.focus({preventScroll:true})});
 
 // Panes slide over whatever is open. Going back uncovers the one below.
@@ -282,7 +283,7 @@ function keepPlace(){
 
 /* ---------- start ---------- */
 try{
-  const json=f=>fetch(`data/${f}.json?v=2633ba6a`).then(r=>r.ok?r.json():null).catch(()=>null);
+  const json=f=>fetch(`data/${f}.json?v=29bd4277`).then(r=>r.ok?r.json():null).catch(()=>null);
   [list,policies,firm]=await Promise.all([shop.products(),json('policies').then(p=>p||{}),json('company')]);for(const p of list)byId.set(p.id,p);
   const lead=['heavyweight-long-sleeve','skeleton-duck-tee'].map(i=>byId.get(i)).filter(Boolean);
   $('#lead').innerHTML=lead.map((p,i)=>card(p,i)).join('');

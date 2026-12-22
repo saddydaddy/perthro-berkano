@@ -2,7 +2,7 @@
 // movement ACROSS its direction, graphite on the white page, white pencil on the black one.
 // Slow: short strokes, close and dark. Fast: longer and wider apart, and the turns open into a spring.
 // After a moment the drawing undoes itself the way it was made: the tail of the line follows the hand. Nothing runs at rest.
-import {lite} from './motion.js?v=2633ba6a';
+import {lite} from './motion.js?v=29bd4277';
 const MOST=26,LIFE=640;                 // strokes at a time; ms until the tail reaches a stroke
 const LEAN=20*Math.PI/180;              // the constant slant of the strokes
 const REACH=100,SLACK=5;                // px of path the direction is averaged over; shaking smaller than this is ignored

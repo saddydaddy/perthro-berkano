@@ -2,7 +2,7 @@
 // A narrow strip lies over the page and inverts what is between the straight line and the moving one,
 // so the ground, the logo, the letters and the captions change colour exactly along the curve.
 // Garments stay in front of it. It is there only while the line moves; at rest nothing is left of it.
-import {lite,janky,forced} from './motion.js?v=2633ba6a';
+import {lite,janky,forced} from './motion.js?v=29bd4277';
 const STEP=20;                          // px between points
 const SPEED=170,PULL=7.5,DAMP=2.5,SOFT=4; // px/s along the line (slow: the ripple stays local), spring to the centre, decay, smoothing
 const EASE=.07;                         // s over which a touch is handed to the line, so it never jerks
@@ -13,9 +13,9 @@ const smooth=t=>{t=Math.min(1,Math.max(0,t));return t*t*(3-2*t)};
 export function wave(shop,early){             // early: the string of the loading screen in index.html, perhaps still moving
   const cv=document.createElement('canvas');cv.className='wave';cv.setAttribute('aria-hidden','true');
   const c=cv.getContext('2d');cv.hidden=true;
-  let line=0,W=0,H=0,mid=0,max=0,left=0,wide=0,dpr=1,bar=52,ends=0; // ends: rows in the whole page
+  let line=0,W=0,H=0,mid=0,max=0,left=0,wide=0,dpr=1,ends=0; // ends: rows in the whole page
   let toL=[],toR=[];                    // how far the line may swing left / right at each row of the page
-  let old=null,since=0,fresh=false;     // while new limits are eased in: the limits before, when it began, and whether the wave came from the loading screen
+  let old=null,since=0;                 // while new limits are eased in: the limits before and when it began
   let x0=0,u=new Float32Array(0),v=u,f=u,base=0,raf=0,last=0,rest=0,off=false,slow=0,times=[];
 
   /* ---- room for the line, read once per layout ---- */
@@ -33,7 +33,7 @@ export function wave(shop,early){             // early: the string of the loadin
     W=shop.clientWidth;H=innerHeight;mid=W/2;max=matchMedia('(pointer:coarse)').matches?Math.min(64,W*TOUCHMAX):W*MAXPART;x0=shop.getBoundingClientRect().left;dpr=Math.min(4,devicePixelRatio||1);
     const y0=scrollY,box=e=>{const r=e.getBoundingClientRect();return{l:r.left-x0,r:r.right-x0,t:r.top+y0,b:r.bottom+y0,w:r.width,h:r.height}};
     const q=s=>document.querySelector(s);
-    bar=q('.bar').offsetHeight;ends=Math.ceil(shop.offsetHeight/STEP);
+    ends=Math.ceil(shop.offsetHeight/STEP);
     toL=new Float32Array(ends+1);toR=new Float32Array(ends+1);
     const end=box(q('#hoodies')).b-30;       // the whole wall, from the top bar to the last hoodie
     for(let i=0;i*STEP<=end;i++)toL[i]=toR[i]=max*smooth((end-i*STEP)/70);
@@ -92,12 +92,10 @@ export function wave(shop,early){             // early: the string of the loadin
     raf=0;last=0;rest=0;times=[];u.fill(0);v.fill(0);f.fill(0);
     cv.hidden=true;
   }
-  let seen=0,pad=0;
   function draw(){
     const n=u.length-1,x=new Float32Array(n+1);let a=-1,b=0,live=false;
-    pad=Math.min(90,Math.max(Math.abs(scrollY-seen)*1.5,pad*.88));seen=scrollY; // while the page flies, the screen may run a frame ahead of this drawing
-    const peg=scrollY+bar+4+pad,top=base*STEP;let k=1;
-    if(old){k=smooth((performance.now()-since)/300);if(k==1){old=null;fresh=false}}
+    let k=1;
+    if(old){k=smooth((performance.now()-since)/300);if(k==1)old=null}
     const limit=(i,g)=>{const t=u[i]<0?0:1,to=(t?toR:toL)[g];return old?to+((old[t][g]??to)-to)*(1-k):to};
     for(let i=0;i<=n;i++){
       const room=limit(i,i+base);
@@ -105,11 +103,11 @@ export function wave(shop,early){             // early: the string of the loadin
       if(Math.abs(u[i])*max>.12||Math.abs(v[i])*max>1||Math.abs(f[i])*max>1)live=true;
       if(Math.abs(x[i])>.03){if(a<0)a=i;b=i}
     }
-    // a smooth curve through the points, held exactly on the centre at the lower edge of the top bar
-    const at=y=>{const i=Math.round(y/STEP),d=y/STEP-i;return((x[i-1]||0)*(.5-d)**2/2+(x[i]||0)*(.75-d*d)+(x[i+1]||0)*(.5+d)**2/2)*(fresh?1-k+k*smooth((y+top-peg)/90):smooth((y+top-peg)/90))};
+    // a smooth curve through the points
+    const at=y=>{const i=Math.round(y/STEP),d=y/STEP-i;return(x[i-1]||0)*(.5-d)**2/2+(x[i]||0)*(.75-d*d)+(x[i+1]||0)*(.5+d)**2/2};
     c.setTransform(1,0,0,1,0,0);c.clearRect(0,0,cv.width,cv.height);
     if(a>=0&&live){
-      const y0=Math.max(0,(a-1.5)*STEP,fresh?0:peg-top),y1=Math.min(n,b+1.5)*STEP;
+      const y0=Math.max(0,(a-1.5)*STEP),y1=Math.min(n,b+1.5)*STEP;
       if(y1>y0){
         c.setTransform(dpr,0,0,dpr,line,0);c.fillStyle='#fff';c.beginPath();c.moveTo(0,y0);
         for(let y=y0;y<y1;y+=4)c.lineTo(at(y),y);
@@ -119,7 +117,7 @@ export function wave(shop,early){             // early: the string of the loadin
     cv.hidden=!live;
     return live;
   }
-  function wake(){if(!raf){last=0;seen=scrollY;pad=0;raf=requestAnimationFrame(frame)}}
+  function wake(){if(!raf){last=0;raf=requestAnimationFrame(frame)}}
   const idle=()=>off||lite()||document.documentElement.classList.contains('lock');
   function push(y,power,reach=44){          // y on the page
     place();const at=y/STEP-base,s=reach/STEP;
@@ -130,7 +128,7 @@ export function wave(shop,early){             // early: the string of the loadin
   // The row nearest to a finger where the line can swing visibly: beside a sleeve or at the crossing of a figure 8 it hardly can,
   // and behind the triangle at the bottom nobody sees it.
   function roomy(y){
-    const lo=Math.ceil((scrollY+bar+40)/STEP),hi=Math.min(ends,Math.floor((scrollY+H-(scrollY>H*.9?95:30))/STEP)),at=(y+scrollY)/STEP;let best=-1,most=0;
+    const lo=Math.ceil((scrollY+30)/STEP),hi=Math.min(ends,Math.floor((scrollY+H-(scrollY>H*.9?95:30))/STEP)),at=(y+scrollY)/STEP;let best=-1,most=0;
     for(let i=lo;i<=hi;i++){const s=Math.min(max*.5,toL[i],toR[i])-Math.abs(i-at)*.4;if(Math.min(toL[i],toR[i])>4&&(best<0||s>most)){best=i;most=s}}
     return best<0?null:best*STEP-scrollY;
   }
@@ -139,7 +137,7 @@ export function wave(shop,early){             // early: the string of the loadin
   // It only listens, so scrolling and taps go on as usual, also when the touch becomes a scroll.
   let turn=1,plucked=0;
   function pluck(cx,y,t,touch){
-    if(idle()||!touch&&(Math.abs(cx-x0-mid)>NEAR||y<bar))return;
+    if(idle()||!touch&&Math.abs(cx-x0-mid)>NEAR)return;
     if(touch&&(y=roomy(y))==null)return; // no line on the screen: About, footer
     place();plucked=t;turn=-turn;const at=(y+scrollY)/STEP-base;
     for(let i=Math.max(1,Math.floor(at-14));i<=Math.min(u.length-2,at+14);i++){const d=(i-at)*STEP;f[i]+=turn*22*Math.sin(d/27+.9)*Math.exp(-((d/95)**2)/2)}
@@ -177,7 +175,7 @@ export function wave(shop,early){             // early: the string of the loadin
   if(early&&!lite()){                    // the same line in the same frame, now in the page
     const e=early.take(),y=scrollY;
     [u,v,f].forEach((a,j)=>{const s=[e.u,e.v,e.f][j];for(let i=1;i<a.length-1;i++){const p=i+base-y/STEP,q=Math.floor(p);a[i]=(s[q]||0)*(1-p+q)+(s[q+1]||0)*(p-q)}});
-    old=[new Float32Array(ends+1).fill(max),new Float32Array(ends+1).fill(max)];since=performance.now();fresh=true;seen=y;
+    old=[new Float32Array(ends+1).fill(max),new Float32Array(ends+1).fill(max)];since=performance.now();
     if(draw())wake();
   }
   new ResizeObserver(again).observe(shop);addEventListener('resize',again);
