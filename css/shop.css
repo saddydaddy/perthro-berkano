@@ -15,7 +15,8 @@ ul{list-style:none;margin:0;padding:0}
 /* the strip that swaps black and white between the resting and the moving line; garments and red hearts stay in front */
 .wave{position:absolute;top:0;z-index:1;pointer-events:none;mix-blend-mode:difference}.pic,.like[aria-pressed=true]{position:relative;z-index:2}.lite .wave{display:none}
 
-.bar{background:var(--paper),linear-gradient(90deg,#fff 50%,#000 0)}
+/* the top bar is a veil: everything fades out under it. It goes on 120 px above the screen, because iPhone browsers show the page behind the clock too */
+.bar::before{content:'';position:absolute;z-index:-1;inset:-120px 0 -26px;pointer-events:none;background:var(--paper),linear-gradient(90deg,#fff 50%,#000 0);-webkit-mask:linear-gradient(#000 120px,#000c 156px,#0000);mask:linear-gradient(#000 120px,#000c 156px,#0000)}
 .bar nav{display:flex;gap:18px}
 .bar a{display:inline-flex;align-items:center;min-height:44px;gap:.35em}
 .mine{color:#fff}
