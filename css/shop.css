@@ -59,12 +59,11 @@ html:not(.lite) .pic img{animation:near linear both;animation-timeline:--card;an
 .loop{display:none;position:absolute;top:0;height:82px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-miterlimit:8;pointer-events:none}
 .loop rect{width:calc(100% - 75.5px);height:1.5px;fill:currentColor;stroke:none}
 .white .loop{transform:scaleX(-1)}
-.eight .cap{position:relative;height:82px;min-height:0;border:0;border-radius:0;padding:0 31px 0 41px;line-height:1.13;text-wrap:balance}.eight .white .cap{padding:0 41px 0 31px;align-items:flex-end;text-align:right} /* 41px: the text keeps out of the rounded end */
+.eight .cap{position:relative;height:82px;min-height:0;border:0;border-radius:0;padding:0 39px 0 34px;line-height:1.13;text-wrap:balance}.eight .white .cap{padding:0 34px 0 39px;align-items:flex-end;text-align:right} /* 34px: the text keeps out of the rounded end; 39px: and of the heart */
 .eight .cap{--w:calc(100% + var(--g))}
 .eight .loop{display:block;left:0;width:var(--w)}.eight .white .loop{left:calc(-1*var(--g))}
-/* the halves are mirror images; the hearts stay outside the line between the two corners of the loop's point (35px from the border).
-   On a phone they sit on the row of the price, which leaves the names their full width */
-.eight .in>.like{right:18px;bottom:-1px}.eight .white .in>.like{right:auto;left:18px}
+/* the halves are mirror images; the hearts sit in the points of the figure 8, on the height of its crossing */
+.eight .in>.like{right:3px;bottom:17px}.eight .white .in>.like{right:auto;left:3px}
 /* a garment without a partner: the straight line of the logo's upper row on the empty side */
 .eight .solo .cap::after{content:'';position:absolute;top:40.25px;height:1.5px;width:var(--w);left:calc(100% + var(--g));background:#fff}
 .eight .solo.white{grid-column:2}.eight .solo.white .cap::after{left:auto;right:calc(100% + var(--g));background:#000}
@@ -75,7 +74,6 @@ html:not(.lite) .pic img{animation:near linear both;animation-timeline:--card;an
 .words h2{margin:0 0 18px;font-size:clamp(42px,8.5cqw,68px);line-height:1;font-weight:600}
 .words h3{margin:36px 0 12px;font-size:28px;line-height:1.1;font-weight:600}
 .words p{margin:0 0 1em;font-size:17px;line-height:1.5}
-.words .sign{margin:26px 0 0;font-size:22px;font-weight:600}
 .words.believe{padding-top:0;padding-bottom:56px}.words.believe h3{margin-top:0}
 .social{display:flex;justify-content:center;gap:10px;margin:0 0 18px}
 .social li>*{display:grid;place-items:center;width:48px;height:48px;border-radius:50%}
@@ -187,19 +185,19 @@ address{font-style:normal}
 .clone{position:fixed;left:0;top:0;z-index:40;pointer-events:none;transform-origin:0 0}
 #toast{position:fixed;z-index:50;left:50%;bottom:max(22px,env(safe-area-inset-bottom));translate:-50% 0;width:max-content;max-width:calc(100vw - 32px);background:#000;color:#fff;border:1.5px solid #fff;border-radius:26px;padding:12px 20px;font-size:16px;opacity:0;transition:opacity .2s;pointer-events:none}
 #toast.on{opacity:1}
-/* back to the top: a plain triangle that inverts and blurs whatever is under it; the area that takes the tap is larger */
-#up{position:fixed;z-index:10;left:50%;bottom:calc(6px + env(safe-area-inset-bottom));translate:-50% 0;width:92px;height:74px;padding:10px 14px;border:0;background:none;touch-action:manipulation;opacity:0;visibility:hidden;transition:opacity .2s,visibility .2s}
+/* back to the top: a plain triangle on the bottom edge of the screen that inverts and blurs whatever is under it. Its sides have the angle of the X in the figure 8 of the captions (35 across, 40.25 down); the area that takes the tap is larger */
+#up{position:fixed;z-index:10;left:50%;bottom:0;translate:-50% 0;width:126px;height:72px;padding:18px 16px 0;border:0;background:none;touch-action:manipulation;opacity:0;visibility:hidden;transition:opacity .2s,visibility .2s}
 #up.on{opacity:1;visibility:visible}.lock #up,#toast.on~#up{opacity:0;visibility:hidden}
-#up::before{content:'';display:block;height:100%;clip-path:polygon(50% 0,100% 100%,0 100%);-webkit-backdrop-filter:blur(3px) invert(1);backdrop-filter:blur(3px) invert(1)}
+#up::before{content:'';display:block;height:100%;clip-path:polygon(50% 0,calc(50% + 46.96px) 100%,calc(50% - 46.96px) 100%);-webkit-backdrop-filter:blur(3px) invert(1);backdrop-filter:blur(3px) invert(1)}
 
 /* the column on a bigger screen: same design, a little more air. Asked of the column, not of the window */
-@container shop (max-width:350px){.eight .cap{padding-left:20px;font-size:13px}.eight .white .cap{padding-left:31px;padding-right:20px}}
+@container shop (max-width:350px){.eight .cap{padding-left:20px;font-size:13px}.eight .white .cap{padding-left:39px;padding-right:20px}}
 @container shop (min-width:560px){
 
 #policies{display:flex;flex-wrap:wrap}#policies i{display:block;flex-basis:100%}.bar nav{gap:28px}
 footer .mark{margin:0 auto 20px}
-.cap{font-size:16px}.eight .cap{padding-right:55px}.eight .white .cap{padding-left:55px}
-.eight .in>.like{right:12px;bottom:17px}.eight .white .in>.like{left:12px}
+.cap{font-size:16px}.eight .cap{padding:0 55px 0 41px}.eight .white .cap{padding:0 41px 0 55px}
+.eight .in>.like{right:12px}.eight .white .in>.like{left:12px}
 .words{padding:56px max(48px,var(--safe)) 48px;max-width:none}.words.believe{padding-top:0;padding-bottom:72px}
 }
 @media(min-width:760px){.rest .art{height:240px}.scroll{scrollbar-width:thin}.body{padding:0 40px 44px}.cartbody{padding:0 max(32px,var(--safe)) 60px}.sheet .bg{box-shadow:0 0 50px #0006}}

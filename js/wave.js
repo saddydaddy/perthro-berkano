@@ -2,7 +2,7 @@
 // A narrow strip lies over the page and inverts what is between the straight line and the moving one,
 // so the ground, the logo, the letters and the captions change colour exactly along the curve.
 // Garments stay in front of it. It is there only while the line moves; at rest nothing is left of it.
-import {lite,janky,forced} from './motion.js?v=29bd4277';
+import {lite,janky,forced} from './motion.js?v=cc8b74e0';
 const STEP=20;                          // px between points
 const SPEED=170,PULL=7.5,DAMP=2.5,SOFT=4; // px/s along the line (slow: the ripple stays local), spring to the centre, decay, smoothing
 const EASE=.07;                         // s over which a touch is handed to the line, so it never jerks
@@ -128,7 +128,7 @@ export function wave(shop,early){             // early: the string of the loadin
   // The row nearest to a finger where the line can swing visibly: beside a sleeve or at the crossing of a figure 8 it hardly can,
   // and behind the triangle at the bottom nobody sees it.
   function roomy(y){
-    const lo=Math.ceil((scrollY+30)/STEP),hi=Math.min(ends,Math.floor((scrollY+H-(scrollY>H*.9?95:30))/STEP)),at=(y+scrollY)/STEP;let best=-1,most=0;
+    const lo=Math.ceil((scrollY+30)/STEP),hi=Math.min(ends,Math.floor((scrollY+H-(scrollY>H*.9?70:30))/STEP)),at=(y+scrollY)/STEP;let best=-1,most=0;
     for(let i=lo;i<=hi;i++){const s=Math.min(max*.5,toL[i],toR[i])-Math.abs(i-at)*.4;if(Math.min(toL[i],toR[i])>4&&(best<0||s>most)){best=i;most=s}}
     return best<0?null:best*STEP-scrollY;
   }

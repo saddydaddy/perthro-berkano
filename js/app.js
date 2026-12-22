@@ -1,9 +1,9 @@
-import * as shop from './stores/preview.js?v=29bd4277';
-import * as cart from './cart.js?v=29bd4277';
-import {lite,start as startMotion} from './motion.js?v=29bd4277';
-import {sheet} from './sheet.js?v=29bd4277';
-import {wave} from './wave.js?v=29bd4277';
-import {pencil} from './pencil.js?v=29bd4277';
+import * as shop from './stores/preview.js?v=cc8b74e0';
+import * as cart from './cart.js?v=cc8b74e0';
+import {lite,start as startMotion} from './motion.js?v=cc8b74e0';
+import {sheet} from './sheet.js?v=cc8b74e0';
+import {wave} from './wave.js?v=cc8b74e0';
+import {pencil} from './pencil.js?v=cc8b74e0';
 
 const pb=window.pb;pb.set('code'); // the loading screen in index.html
 const $=s=>document.querySelector(s),root=document.documentElement;
@@ -256,7 +256,6 @@ function company(){
     const c=firm;if(!c)return;
     if(c.show)$('#company').textContent=`${c.showName?c.name+', ':''}${c.address}${c.placeholder?' (placeholder)':''}`;
     $('#mail').textContent=c.email||'Email coming soon';
-    $('#owner').textContent=c.owner;
     // an icon becomes a link as soon as its address is filled in
     const icons=Object.entries(c.social).filter(([n])=>ICONS[n]).map(([n,u])=>{const svg=`<svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="${ICONS[n]}"/></svg>`;return `<li>${/^https:/.test(u)?`<a href="${esc(u)}" aria-label="${n}">${svg}</a>`:`<span role="img" aria-label="${n}">${svg}</span>`}</li>`}).join('');
     for(const l of document.querySelectorAll('.social'))l.innerHTML=icons;
@@ -283,7 +282,7 @@ function keepPlace(){
 
 /* ---------- start ---------- */
 try{
-  const json=f=>fetch(`data/${f}.json?v=29bd4277`).then(r=>r.ok?r.json():null).catch(()=>null);
+  const json=f=>fetch(`data/${f}.json?v=cc8b74e0`).then(r=>r.ok?r.json():null).catch(()=>null);
   [list,policies,firm]=await Promise.all([shop.products(),json('policies').then(p=>p||{}),json('company')]);for(const p of list)byId.set(p.id,p);
   const lead=['heavyweight-long-sleeve','skeleton-duck-tee'].map(i=>byId.get(i)).filter(Boolean);
   $('#lead').innerHTML=lead.map((p,i)=>card(p,i)).join('');
