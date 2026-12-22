@@ -297,7 +297,7 @@
  },
  {
   "id": "garment-dyed-long-sleeve",
-  "name": "Garment-Dyed Long Sleeve",
+  "name": "Acid Tears Long Sleeve",
   "kind": "tee",
   "tone": "black",
   "img": "acid",
@@ -349,7 +349,7 @@
  },
  {
   "id": "talon-glove-blueprint-tee",
-  "name": "Talon Glove Blueprint Tee",
+  "name": "Freddy Is Back Tee",
   "kind": "tee",
   "tone": "black",
   "img": "talon",
@@ -843,7 +843,7 @@
  },
  {
   "id": "portal-reach-tee",
-  "name": "Portal Reach Tee",
+  "name": "Invisible Power Tee",
   "kind": "tee",
   "tone": "white",
   "img": "portal",
@@ -1157,7 +1157,7 @@
  },
  {
   "id": "talon-glove-blueprint-hoodie",
-  "name": "Talon Glove Blueprint Hoodie",
+  "name": "Freddy Is Back Hoodie",
   "kind": "hoodie",
   "tone": "black",
   "img": "h-talon",
@@ -1605,7 +1605,7 @@
  },
  {
   "id": "portal-reach-hoodie",
-  "name": "Portal Reach Hoodie",
+  "name": "Invisible Power Hoodie",
   "kind": "hoodie",
   "tone": "white",
   "img": "h-portal",
