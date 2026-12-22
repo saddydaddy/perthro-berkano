@@ -53,7 +53,7 @@
  },
  {
   "id": "skeleton-bear-tee",
-  "name": "Skeleton Bear Tee",
+  "name": "Dance to Dead Tee",
   "kind": "tee",
   "tone": "black",
   "img": "bear",
@@ -117,7 +117,7 @@
  },
  {
   "id": "line-duck-tee",
-  "name": "Line Duck Tee",
+  "name": "Party Time Tee",
   "kind": "tee",
   "tone": "black",
   "img": "duck",
@@ -477,7 +477,7 @@
  },
  {
   "id": "halftone-rabbit-tee",
-  "name": "Halftone Rabbit Tee",
+  "name": "Round Rabbit Tee",
   "kind": "tee",
   "tone": "white",
   "img": "rabbit",
@@ -541,7 +541,7 @@
  },
  {
   "id": "peeking-cat-tee",
-  "name": "Peeking Cat Tee",
+  "name": "Cute Hunter Tee",
   "kind": "tee",
   "tone": "white",
   "img": "cat",
@@ -605,7 +605,7 @@
  },
  {
   "id": "skeleton-duck-tee",
-  "name": "Skeleton Duck Tee",
+  "name": "Bone Beauty Tee",
   "kind": "tee",
   "tone": "white",
   "img": "skduck",
@@ -907,7 +907,7 @@
  },
  {
   "id": "line-duck-hoodie",
-  "name": "Line Duck Hoodie",
+  "name": "Party Time Hoodie",
   "kind": "hoodie",
   "tone": "black",
   "img": "h-duck",
@@ -971,7 +971,7 @@
  },
  {
   "id": "skeleton-bear-hoodie",
-  "name": "Skeleton Bear Hoodie",
+  "name": "Dance to Dead Hoodie",
   "kind": "hoodie",
   "tone": "black",
   "img": "h-bear",
@@ -1035,7 +1035,7 @@
  },
  {
   "id": "sculpted-heavyweight-hoodie",
-  "name": "Sculpted Heavyweight Hoodie",
+  "name": "Mad Frog Hoodie",
   "kind": "hoodie",
   "tone": "black",
   "img": "frog",
@@ -1285,7 +1285,7 @@
  },
  {
   "id": "halftone-rabbit-hoodie",
-  "name": "Halftone Rabbit Hoodie",
+  "name": "Round Rabbit Hoodie",
   "kind": "hoodie",
   "tone": "white",
   "img": "h-rabbit",
@@ -1349,7 +1349,7 @@
  },
  {
   "id": "peeking-cat-hoodie",
-  "name": "Peeking Cat Hoodie",
+  "name": "Cute Hunter Hoodie",
   "kind": "hoodie",
   "tone": "white",
   "img": "h-cat",
@@ -1413,7 +1413,7 @@
  },
  {
   "id": "skeleton-duck-hoodie",
-  "name": "Skeleton Duck Hoodie",
+  "name": "Bone Beauty Hoodie",
   "kind": "hoodie",
   "tone": "white",
   "img": "h-skduck",
