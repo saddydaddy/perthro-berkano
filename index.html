@@ -7,15 +7,18 @@
 <meta name="robots" content="noindex,nofollow">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#000000">
-<link rel="preload" as="font" type="font/woff2" href="fonts/chakra-petch-500.woff2" crossorigin>
-<link rel="preload" as="font" type="font/woff2" href="fonts/chakra-petch-600.woff2" crossorigin>
-<link rel="preload" as="style" href="css/shop.css?v=e99c75e6">
+<!-- as "fetch", not "font": Safari draws no new frame, so the string stands still, while it preloads a font and waits for a style -->
+<link rel="preload" as="fetch" href="fonts/chakra-petch-500.woff2" crossorigin>
+<link rel="preload" as="fetch" href="fonts/chakra-petch-600.woff2" crossorigin>
+<link rel="preload" as="style" href="css/shop.css?v=fd53885d">
 <!-- The loading screen. Everything it needs is in this file: the logo as data, the shop name as outlines.
      These rules also place the logo in the finished page, so it can glide there without a jump; css/shop.css does not repeat them.
      Nothing else is visible while <html> has the class "wait". -->
-<style>
+<style id="faces" media="print">
 @font-face{font-family:'Chakra Petch';font-weight:500;font-display:swap;src:url(fonts/chakra-petch-500.woff2) format('woff2')}
 @font-face{font-family:'Chakra Petch';font-weight:600;font-display:swap;src:url(fonts/chakra-petch-600.woff2) format('woff2')}
+</style>
+<style>
 /* --col: width of the shop. On a computer it follows the window height, so a pair and the top of the next fit;
    on touch screens and low windows it is the whole width. --safe: room for the camera of a phone lying on its side */
 :root{--col:max(360px,160vh - 316px);--safe:max(env(safe-area-inset-left,0px),env(safe-area-inset-right,0px));--logo:url(data:image/webp;base64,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)}
@@ -25,6 +28,8 @@
 html{color-scheme:light;scrollbar-gutter:stable;-webkit-text-size-adjust:100%}
 body{margin:0;font:500 16px/1.4 'Chakra Petch','Trebuchet MS',sans-serif;color:#000;background:#000;-webkit-tap-highlight-color:transparent}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+/* the frame around the focused element: only for someone who moves with the keyboard (class "keys", set below) */
+:focus{outline:0}:where(.keys) :focus-visible{outline:3px solid #7a7a7a;outline-offset:3px}
 /* behind the column: its own layer, plain shading for now, so another effect can take its place */
 .backdrop{position:fixed;inset:0;z-index:-1;pointer-events:none;--e:calc(50% - min(100%,var(--col))/2);--sides:linear-gradient(90deg,#f0f0f0,#e4e4e4 calc(var(--e) - 90px),#c9c9c9 var(--e),#c9c9c9 50%,#0c0c0c 0,#0c0c0c calc(100% - var(--e)),#1c1c1c calc(100% - var(--e) + 90px),#232323);background:var(--sides)}
 /* --m: the one side edge shared by logo, wordmark, sleeves and captions; --g: from a sleeve to the border of the halves */
@@ -47,6 +52,8 @@ html.wait{overflow:hidden;--paper:linear-gradient(#0000,#0000)}.wait .bar{height
 .wait #shop{height:100vh;height:100svh;overflow:hidden}
 .wait #shop>*,.wait main>*,.wait body>:not(#shop):not(.backdrop){visibility:hidden}
 .wait main>#hello{visibility:visible;transform:translateY(calc(50vh - 50% - 52px));transform:translateY(calc(50svh - 50% - 52px))}
+/* the moving border swaps black and white, as .wave does in the shop */
+#string{position:absolute;top:0;z-index:1;pointer-events:none;mix-blend-mode:difference}#string[hidden]{display:none}.wait #shop>#string{visibility:visible}.wait body{touch-action:none;-webkit-user-select:none;user-select:none}
 .wait #line{opacity:1}.sad.wait .sorry{display:grid}
 @media(max-height:500px){.sad.wait main>#hello{transform:translateY(calc(50vh - 50% - 78px));transform:translateY(calc(50svh - 50% - 78px))}}
 </style>
@@ -71,9 +78,16 @@ html.wait{overflow:hidden;--paper:linear-gradient(#0000,#0000)}.wait .bar{height
     if(/reload|back/.test(performance.getEntriesByType('navigation')[0]?.type))pb.y=+sessionStorage.getItem('pb-y')||0;
     addEventListener('pagehide',()=>{if(shown)try{sessionStorage.setItem('pb-y',Math.round(scrollY))}catch{}});
   }catch{}
-  const link=document.createElement('link');link.rel='stylesheet';link.href='css/shop.css?v=e99c75e6';link.media='print'; // for print until it is here: Safari draws nothing, not even the logo, while it waits for a screen style
-  link.onload=()=>{link.onload=null;link.media='all';styled();pb.set('css')};link.onerror=pb.fail;document.head.append(link);
-  Promise.all([500,600].map(w=>document.fonts.load(w+" 16px 'Chakra Petch'"))).catch(()=>{}).then(()=>pb.set('font'));
+  // Safari frames whatever a script focuses, also after a touch. So the page itself remembers whether the keyboard or a finger was last.
+  addEventListener('keydown',e=>{if(e.key=='Tab'||(e.key=='Enter'||e.key==' ')&&!e.target.closest?.('input,select,textarea'))root.classList.add('keys')},true);
+  for(const n of['pointerdown','mousedown','touchstart'])addEventListener(n,()=>root.classList.remove('keys'),{capture:true,passive:true});
+  const link=document.createElement('link');link.rel='stylesheet';link.href='css/shop.css?v=fd53885d';link.media='print'; // for print until it is here: Safari draws nothing, not even the logo, while it waits for a screen style
+  link.onload=()=>{link.onload=null;link.media='all';faces();styled();pb.set('css')};link.onerror=()=>{faces();pb.fail()};document.head.append(link);
+  // the page starts to use the fonts after the style, for the same reason as their preload above
+  function faces(){
+    document.getElementById('faces').media='all';
+    Promise.all([500,600].map(w=>document.fonts.load(w+" 16px 'Chakra Petch'"))).catch(()=>{}).then(()=>pb.set('font'));
+  }
   setTimeout(()=>{late=true;core()?show():pb.fail()},8000);
   function show(){
     if(shown)return;shown=true;
@@ -87,18 +101,18 @@ html.wait{overflow:hidden;--paper:linear-gradient(#0000,#0000)}.wait .bar{height
       document.getElementById('shop').append(copy);copy.animate([{opacity:1},{opacity:0}],{duration:250,fill:'forwards'}).onfinish=()=>copy.remove();
     }
     for(const e of document.querySelectorAll('.bar,main>:not(#hello),footer,.sheet:not([hidden])'))e.animate([{opacity:0},{opacity:1}],quick);
-    opened();
+    opened();setTimeout(()=>pb.string?.end(),50); // nobody took the string over (simple site): it fades
   }
 })();
 </script>
-<link rel="modulepreload" href="js/app.js?v=e99c75e6">
-<link rel="modulepreload" href="js/cart.js?v=e99c75e6">
-<link rel="modulepreload" href="js/motion.js?v=e99c75e6">
-<link rel="modulepreload" href="js/sheet.js?v=e99c75e6">
-<link rel="modulepreload" href="js/wave.js?v=e99c75e6">
-<link rel="modulepreload" href="js/pencil.js?v=e99c75e6">
-<link rel="modulepreload" href="js/stores/preview.js?v=e99c75e6">
-<link rel="preload" as="fetch" href="data/products.json?v=e99c75e6" crossorigin>
+<link rel="modulepreload" href="js/app.js?v=fd53885d">
+<link rel="modulepreload" href="js/cart.js?v=fd53885d">
+<link rel="modulepreload" href="js/motion.js?v=fd53885d">
+<link rel="modulepreload" href="js/sheet.js?v=fd53885d">
+<link rel="modulepreload" href="js/wave.js?v=fd53885d">
+<link rel="modulepreload" href="js/pencil.js?v=fd53885d">
+<link rel="modulepreload" href="js/stores/preview.js?v=fd53885d">
+<link rel="preload" as="fetch" href="data/products.json?v=fd53885d" crossorigin>
 </head>
 <body>
 <div class="backdrop" aria-hidden="true"></div>
@@ -113,6 +127,58 @@ html.wait{overflow:hidden;--paper:linear-gradient(#0000,#0000)}.wait .bar{height
 <div class="sorry" role="alert"><span>The shop did not load. Please reload.</span><button type="button" onclick="location.reload()">Reload</button></div>
 <noscript><p class="sorry off"><span>Please turn on JavaScript to open the shop.</span></p></noscript>
 </div>
+<script>
+// The border as a string while the page loads: the same string as js/wave.js, which takes over a running wave when the shop appears.
+// A touch, a click or a drag across the line plucks it; left alone it plucks itself every 2 to 3 s. At rest nothing runs.
+(()=>{
+  const S=20,shop=document.getElementById('shop'),cv=document.createElement('canvas'),c=cv.getContext('2d'),calm=matchMedia('(prefers-reduced-motion: reduce)');
+  const smooth=t=>{t=Math.min(1,Math.max(0,t));return t*t*(3-2*t)};
+  let n,u,v,f,mid,max,line,dpr,raf=0,last=0,rest=0,timer=0,turn=1,side=0,px,py,pt,hit=0;
+  cv.id='string';cv.hidden=true;cv.setAttribute('aria-hidden','true');shop.prepend(cv);
+  function size(){
+    const r=shop.getBoundingClientRect(),W=shop.clientWidth;dpr=Math.min(4,devicePixelRatio||1);mid=r.left+W/2;
+    max=matchMedia('(pointer:coarse)').matches?Math.min(64,W*.13):W*.05;n=Math.ceil(innerHeight*1.5/S);
+    u=new Float32Array(n+1);v=new Float32Array(n+1);f=new Float32Array(n+1);
+    const a=Math.round((Math.floor(mid-max-3-r.left)+r.left)*dpr),b=Math.round((Math.ceil(mid+max+3-r.left)+r.left)*dpr); // whole px from the column's edge: Safari shifts a canvas on half a px
+    line=Math.ceil((Math.round(r.left*dpr)+Math.round((r.left+W)*dpr))/2-.5)-a; // the very pixel where the CSS changes colour
+    cv.width=b-a;cv.height=n*S*dpr;cv.style.cssText=`left:${a/dpr-r.left}px;width:${(b-a)/dpr}px;height:${n*S}px`;
+  }
+  function step(d){
+    const give=1-Math.exp(-d/.07);let was=0;
+    for(let i=1;i<n;i++){const a=72.25*(u[i-1]-2*u[i]+u[i+1])-56.25*u[i]-5*v[i]+4*(was-2*v[i]+v[i+1]),p=f[i]*give;f[i]-=p;was=v[i];v[i]+=a*d+p}
+    for(let i=1;i<n;i++)u[i]+=v[i]*d;
+  }
+  function draw(){
+    let live=false;const x=u.map((a,i)=>{if(Math.abs(a)*max>.12||Math.abs(v[i])*max>1||Math.abs(f[i])*max>1)live=true;return Math.tanh(a)*max*smooth(i/4)*smooth((n-i)/4)});
+    c.setTransform(1,0,0,1,0,0);c.clearRect(0,0,cv.width,cv.height);cv.hidden=!live;if(!live)return false;
+    c.setTransform(dpr,0,0,dpr,line,0);c.fillStyle='#fff';c.beginPath();c.moveTo(0,0);
+    const end=Math.min(n*S,innerHeight+40);
+    for(let y=0;y<=end;y+=4){const i=Math.round(y/S),k=y/S-i;c.lineTo((x[i-1]||0)*(.5-k)**2/2+x[i]*(.75-k*k)+(x[i+1]||0)*(.5+k)**2/2,y)}
+    c.lineTo(0,end);c.fill();return true;
+  }
+  function frame(t){
+    raf=0;rest+=Math.min(last?t-last:16.7,50)/1000;last=t;for(;rest>=1/120;rest-=1/120)step(1/120);
+    if(draw())raf=requestAnimationFrame(frame);else{last=rest=0;u.fill(0);v.fill(0);f.fill(0)}
+  }
+  const wake=()=>{if(!raf)raf=requestAnimationFrame(frame)};
+  function pluck(y,power){turn=-turn;for(let i=1;i<n;i++){const d=i*S-y;f[i]+=turn*power*Math.sin(d/27+.9)*Math.exp(-((d/95)**2)/2)}wake()}
+  function later(ms){clearTimeout(timer);if(!calm.matches)timer=setTimeout(()=>{if(document.documentElement.classList.contains('wait')){pluck(innerHeight*(.15+.7*Math.random()),14);later()}},ms||2000+1000*Math.random())}
+  const down=e=>{side=0;if(e.button||e.target.closest?.('button'))return;if(Math.abs(e.clientX-mid)<=60){hit=e.timeStamp;pluck(e.clientY,22);later()}move(e)};
+  function move(e){
+    const x=e.clientX-mid,y=e.clientY,t=e.timeStamp,now=Math.abs(x)<2?0:Math.sign(x);if(!now)return;
+    if(side&&now!=side&&t-hit>250){const k=Math.min(1,Math.max(0,-px/(x-px))),at=py+(y-py)*k,fast=Math.min(1,Math.abs(x-px)/Math.max(8,t-pt)/2);
+      for(let i=1;i<n;i++)f[i]+=now*(8+9*fast)*Math.exp(-(((i*S-at)/44)**2)/2);wake();later()}
+    side=now;px=x;py=y;pt=t;
+  }
+  const out=()=>{side=0},on={pointerdown:down,pointermove:move,pointercancel:out,pointerup:e=>{if(e.pointerType!='mouse')side=0},resize:size};
+  for(const k in on)addEventListener(k,on[k],{passive:true});
+  function stop(){clearTimeout(timer);for(const k in on)removeEventListener(k,on[k])}
+  size();later(150);
+  pb.string={
+    take(){stop();cancelAnimationFrame(raf);cv.remove();pb.string=null;return{u,v,f}}, // js/wave.js goes on from here
+    end(){stop();pb.string=null;cv.style.transition='opacity .2s';cv.style.opacity=0;setTimeout(()=>{cancelAnimationFrame(raf);cv.remove()},220)}};
+})();
+</script>
 <ul class="duo" id="lead" aria-label="Featured"></ul>
 <ul class="grid" id="tees" aria-label="Tees"></ul>
 <h2 class="split">Hoodies</h2>
@@ -170,6 +236,6 @@ html.wait{overflow:hidden;--paper:linear-gradient(#0000,#0000)}.wait .bar{height
 
 <div id="toast" role="status"></div>
 <button id="up" type="button" aria-label="Back to top"><svg viewBox="0 0 48 48" aria-hidden="true"><linearGradient id="half"><stop offset=".5"/><stop offset=".5" stop-color="#fff"/></linearGradient><path d="M10.5 25 24 11.5 37.5 25M24 12V38" stroke="url(#half)"/></svg></button>
-<script type="module" src="js/app.js?v=e99c75e6" onerror="pb.fail()"></script>
+<script type="module" src="js/app.js?v=fd53885d" onerror="pb.fail()"></script>
 </body>
 </html>
