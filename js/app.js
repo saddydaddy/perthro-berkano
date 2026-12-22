@@ -5,6 +5,7 @@ import {sheet} from './sheet.js';
 import {wave} from './wave.js';
 import {pencil} from './pencil.js';
 
+const pb=window.pb;pb.set('code'); // the loading screen in index.html
 const $=s=>document.querySelector(s),root=document.documentElement;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`);
 const money=n=>`${Number.isInteger(n)?n:n.toFixed(2)} €`;
@@ -22,7 +23,7 @@ const variant=(p,size)=>p.variants.find(v=>v.size==size);
 /* ---------- the wall of garments ---------- */
 // Half of the thin figure 8 around a pair of captions: outer curve, two straight lines, diagonals to the border (white is mirrored in the CSS)
 const LOOP='<svg class="loop" aria-hidden="true"><path d="M41 .75A40.25 40.25 0 0 0 41 81.25"/><rect x="40.5" y="0"/><rect x="40.5" y="80.5"/><svg x="100%" overflow="visible"><path d="M-36 .75H-35L0 41L-35 81.25H-36"/></svg></svg>';
-const card=(p,i,solo=false)=>`<li class="card ${p.tone}${solo?' solo':''}"><div class="in"><a href="#${p.id}" data-id="${p.id}"><span class="pic"><img src="${small(p)}" srcset="${small(p)} 560w, ${big(p)} ${p.w}w" sizes="min(45vw, max(164px, 74vh - 193px))" alt="" width="${p.w}" height="${p.h}" decoding="async" draggable="false"${i>3?' loading="lazy"':''}></span><span class="cap"><span>${esc(p.name)}</span><b>${money(from(p))}</b>${LOOP}</span></a>${like(p)}</div></li>`;
+const card=(p,i,solo=false)=>`<li class="card ${p.tone}${solo?' solo':''}"><div class="in"><a href="#${p.id}" data-id="${p.id}"><span class="pic"><img src="${small(p)}" srcset="${small(p)} 560w, ${big(p)} ${p.w}w" sizes="(pointer:coarse) 47vw, (max-height:500px) 47vw, min(47vw, max(164px, 80vh - 174px))" alt="" width="${p.w}" height="${p.h}" decoding="async" draggable="false"${i>3?' loading="lazy"':''}></span><span class="cap"><span>${esc(p.name)}</span><b>${money(from(p))}</b>${LOOP}</span></a>${like(p)}</div></li>`;
 // always two in a row: black on the left, white on the right
 function wall(el,items){
   const b=items.filter(p=>p.tone=='black'),w=items.filter(p=>p.tone=='white'),out=[];
@@ -263,20 +264,21 @@ function company(){
 $('#news').addEventListener('submit',e=>{e.preventDefault();const i=$('#email'),good=i.value.trim()&&i.checkValidity();
   $('#news-note').textContent=good?'Not connected yet. Your email was not sent or saved.':'Please enter a full email address.';if(!good)i.focus()});
 
-// The two words under the logo: same visible width, same spacing, outer edges on the logo's edges,
-// the border exactly between them. Measured on the ink of the letters, not on their boxes.
-function alignMark(){
-  const both=[...document.querySelectorAll('.halves')],t=[...both[0].querySelectorAll('text')],S=parseFloat(getComputedStyle(t[0]).fontSize),GAP=28,W=500-GAP,x=document.createElement('canvas').getContext('2d');
-  x.font=`500 100px ${getComputedStyle(t[0]).fontFamily}`;
-  const m=t.map(e=>{const l=[...e.textContent].map(c=>x.measureText(c)),a=l[0],z=l.at(-1),left=-a.actualBoundingBoxLeft;return{left:left*S/100,ink:(l.reduce((n,c)=>n+c.width,0)-left-(z.width-z.actualBoundingBoxRight))*S/100}});
-  const gap=(W-(m[0].ink+m[1].ink)/2)/6;
-  for(const s of both)s.querySelectorAll('text').forEach((e,i)=>{const k=(W-6*gap)/m[i].ink;e.setAttribute('transform',`translate(${(i?500+GAP:0)-k*m[i].left} 20.6) scale(${k} 1)`);e.setAttribute('letter-spacing',gap/k)});
-}
-alignMark();document.fonts?.load("500 42px 'Chakra Petch'").then(alignMark,()=>{});new ResizeObserver(alignMark).observe($('#mark'));
-
 // the arrow back to the top shows after one screen
 {const up=$('#up');let on=false;const see=()=>{const now=scrollY>innerHeight*.9;if(now!=on)up.classList.toggle('on',on=now)};
 addEventListener('scroll',see,{passive:true});see();up.addEventListener('click',()=>scrollTo({top:0,behavior:lite()?'auto':'smooth'}))}
+
+// Turning the phone changes the width of everything: stay at the garment that was in the middle, or at the opened one.
+function keepPlace(){
+  let w=innerWidth,spot=null,t=0;
+  const note=()=>{if(innerWidth!=w)return;spot=null;const m=innerHeight/2;
+    for(const e of document.querySelectorAll('main>*,footer,.card')){const r=e.getBoundingClientRect();if(r.top<=m&&r.bottom>m)spot={e,k:(m-r.top)/r.height}}}; // the last match is the card inside its list
+  addEventListener('scroll',()=>{clearTimeout(t);t=setTimeout(note,150)},{passive:true});note();
+  addEventListener('resize',()=>{if(innerWidth==w)return;w=innerWidth;clearTimeout(t);
+    const own=source?.closest('.card'),s=open&&own?{e:own,k:.5}:spot;
+    if(s&&(scrollY>8||open)){const r=s.e.getBoundingClientRect();scrollTo(0,scrollY+r.top+r.height*s.k-innerHeight/2)}
+    t=setTimeout(note,300)});
+}
 
 /* ---------- start ---------- */
 try{
@@ -288,11 +290,21 @@ try{
   wall($('#hoodies'),list.filter(p=>p.kind=='hoodie'));
   cart.onChange(paintAll);
   cart.init((id,size)=>byId.has(id)&&(!size||!!variant(byId.get(id),size)));
+  company();
+  await pb.css; // from here on places on the page are measured
   startMotion([...document.querySelectorAll('.card')]);
-  const anchor=location.hash;if(['#tees','#hoodies','#about'].includes(anchor))$(anchor).scrollIntoView();
   depth=history.state?.inside||0;
   if(target())render();
-  company();
+  const anchor=['#tees','#hoodies','#about'].includes(location.hash)&&$(location.hash);
+  pb.before=()=>anchor&&anchor.scrollIntoView();
+  pb.set('list');
+  // the photos of the first screen, unpacked before anything shows; one that fails does not hold up the rest
+  const from=anchor?anchor.offsetTop:pb.y,paper=Object.assign(new Image,{src:'img/paper.webp'});
+  const first=[paper,...open?[fly]:[],...[...document.querySelectorAll('.card .pic img')].filter(i=>{const r=i.getBoundingClientRect(),t=r.top+scrollY;return t<from+innerHeight&&t+r.height>from})];let n=0;
+  for(const i of first){i.loading='eager';i.style.opacity=0;i.decode().catch(()=>{}).then(()=>{i.style.opacity='';pb.set('photos',++n/first.length)})} // never half a photo
+  await pb.shown;
+  (panel?panes[panel]:open&&item)?.scroll?.focus({preventScroll:true});keepPlace();
+  // decoration only: the shop works without it
   try{pencil($('#shop'),$('.backdrop'))}catch(e){console.error(e)}
-  try{wave($('#shop'))}catch(e){console.error(e)} // decoration only: the shop works without it
-}catch(e){console.error(e);$('#lead').outerHTML='<p style="background:#000;color:#fff;margin:0;padding:40px 16px">The products did not load. Please reload the page.</p>'}
+  try{wave($('#shop'))}catch(e){console.error(e)}
+}catch(e){console.error(e);pb.fail()}

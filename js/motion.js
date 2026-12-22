@@ -12,6 +12,7 @@ let cards=[],vh=0,raf=0;
 const native=CSS.supports('animation-timeline: view()');
 const BAR=64; // same as scroll-padding-top in the CSS, which the browser's own timeline leaves out
 const START=.66,END=.72;
+const low=matchMedia('(max-height:500px) and (min-width:520px)'),LOW=.41; // a phone lying on its side: the same as in css/shop.css
 export const curve=p=>p<=START?1:1-(1-END)*((p-START)/(1-START))**1.6;
 
 // Positions are read once, not while scrolling.
@@ -24,7 +25,7 @@ function frame(){
   for(const c of cards){
     const p=(y+vh-c.top)/(vh-BAR+c.h);
     if(p<-.1||p>1.1)continue;
-    const s=Math.round(curve(Math.min(1,Math.max(0,p)))*1000)/1000;
+    const s=Math.round(curve(Math.min(1,Math.max(0,low.matches?(p-LOW)/(1-LOW):p)))*1000)/1000;
     if(s!==c.s){c.s=s;c.img.style.transform=`scale(${s})`}
   }
 }

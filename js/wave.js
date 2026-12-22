@@ -6,7 +6,8 @@ import {lite,janky,forced} from './motion.js';
 const STEP=20;                          // px between points
 const SPEED=170,PULL=7.5,DAMP=2.5,SOFT=4; // px/s along the line (slow: the ripple stays local), spring to the centre, decay, smoothing
 const EASE=.07;                         // s over which a touch is handed to the line, so it never jerks
-const MAXPART=.05;                      // widest swing, part of the column; an ordinary crossing gives 3 to 4%
+const MAXPART=.05,TOUCHMAX=.13;         // widest swing, part of the column; an ordinary crossing gives 3 to 4%. On a touch screen it is wider (at most 64 px)
+const NEAR=60;                          // px beside the line where a touch or a click plucks it
 const smooth=t=>{t=Math.min(1,Math.max(0,t));return t*t*(3-2*t)};
 
 export function wave(shop){
@@ -28,7 +29,7 @@ export function wave(shop){
     shapes.set(img,s);return s;
   }
   function measure(){
-    W=shop.clientWidth;H=innerHeight;mid=W/2;max=W*MAXPART;x0=shop.getBoundingClientRect().left;dpr=Math.min(4,devicePixelRatio||1);
+    W=shop.clientWidth;H=innerHeight;mid=W/2;max=matchMedia('(pointer:coarse)').matches?Math.min(64,W*TOUCHMAX):W*MAXPART;x0=shop.getBoundingClientRect().left;dpr=Math.min(4,devicePixelRatio||1);
     const y0=scrollY,box=e=>{const r=e.getBoundingClientRect();return{l:r.left-x0,r:r.right-x0,t:r.top+y0,b:r.bottom+y0,w:r.width,h:r.height}};
     const q=s=>document.querySelector(s);
     bar=q('.bar').offsetHeight;ends=Math.ceil(shop.offsetHeight/STEP);
@@ -123,19 +124,30 @@ export function wave(shop){
     wake();
   }
 
-  /* ---- only a pointer that really crosses the line plucks it ---- */
+  // A touch or a click near the line: a short run of sine waves around the finger, which then spreads and dies out.
+  // It only listens, so scrolling and taps go on as usual, also when the touch becomes a scroll.
+  let turn=1,plucked=0;
+  function pluck(cx,y,t){
+    if(idle()||Math.abs(cx-x0-mid)>NEAR||y<bar)return;
+    place();plucked=t;turn=-turn;const at=(y+scrollY)/STEP-base;
+    for(let i=Math.max(1,Math.floor(at-14));i<=Math.min(u.length-2,at+14);i++){const d=(i-at)*STEP;f[i]+=turn*22*Math.sin(d/27+.9)*Math.exp(-((d/95)**2)/2)}
+    wake();
+  }
+
+  /* ---- a pointer that crosses the line plucks it too ---- */
   let side=0,px=0,py=0,pt=0;             // which side of the line the pointer was on
   function move(cx,y,t){
     const x=cx-x0-mid,now=Math.abs(x)<2?0:Math.sign(x);
     if(!now)return;                      // on the line itself: wait until it is through
-    if(side&&now!=side&&!idle()){
+    if(side&&now!=side&&!idle()&&t-plucked>250){
       const k=x==px?1:Math.min(1,Math.max(0,-px/(x-px))),speed=Math.min(1,Math.abs(x-px)/Math.max(8,t-pt)/2);
       push(py+(y-py)*k+scrollY,now*(8+9*speed));
     }
     side=now;px=x;py=y;pt=t;
   }
-  const first=e=>{side=0;const t=e.touches[0];move(t.clientX,t.clientY,e.timeStamp)};
+  const first=e=>{side=0;const t=e.touches[0];if(e.touches.length==1)pluck(t.clientX,t.clientY,e.timeStamp);move(t.clientX,t.clientY,e.timeStamp)};
   addEventListener('pointermove',e=>{if(e.pointerType!='touch')move(e.clientX,e.clientY,e.timeStamp)},{passive:true});
+  addEventListener('pointerdown',e=>{if(e.pointerType!='touch'&&!e.button)pluck(e.clientX,e.clientY,e.timeStamp)},{passive:true});
   document.documentElement.addEventListener('pointerleave',e=>{if(e.pointerType!='touch')side=0});
   addEventListener('touchstart',first,{passive:true});
   addEventListener('touchmove',e=>{const t=e.touches[0];move(t.clientX,t.clientY,e.timeStamp)},{passive:true});
