@@ -13,6 +13,7 @@ const base=()=>location.pathname+location.search;
 const HEART='<svg class="heart" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5 4.2 12.9a5 5 0 0 1 7.1-7.1l.7.7.7-.7a5 5 0 0 1 7.1 7.1z"/></svg>';
 const like=p=>`<button class="like" type="button" data-like="${p.id}" aria-pressed="${!!cart.fav(p.id)}" aria-label="Favourite: ${esc(p.name)}">${HEART}</button>`;
 const EASE='cubic-bezier(.22,1,.36,1)';
+const FLY={duration:430,easing:'cubic-bezier(.3,.72,.14,1)'}; // the garment between the wall and the large view, both ways
 
 let list=[];const byId=new Map();
 const from=p=>Math.min(...p.variants.map(v=>v.price));
@@ -49,10 +50,10 @@ function fill(p){
   open=p;added=false;picked=false;
   size=cart.fav(p.id)?.size||(p.variants.length==1?p.variants[0].size:'');
   item.el.classList.toggle('dark',p.tone=='white');
-  for(const i of[fly,shade]){i.width=p.w;i.height=p.h;i.src=small(p)}
+  for(const i of[fly,shade]){i.width=p.w;i.height=p.h;i.src=source?.currentSrc||small(p)} // the picture already on the wall: nothing to load during the flight
   fly.parentNode.style.setProperty('--k',p.w/p.h);
   fly.alt=p.name;item.scroll.scrollTop=0;
-  info.innerHTML=`<h2 id="item-name">${esc(p.name)}</h2><p class="price"></p><p class="lbl" id="size-lbl">Size</p><div class="sizes" role="group" aria-labelledby="size-lbl">${p.variants.map(v=>`<button type="button" data-size="${esc(v.size)}"${v.available?'':' disabled'}>${esc(v.size)}</button>`).join('')}</div><div class="buy"><button class="main" type="button" id="add"></button>${like(p)}</div><p class="hint" role="status"></p>${CALM}<div class="text">${p.text.map(t=>`<p>${esc(t)}</p>`).join('')}</div>`;
+  info.innerHTML=`<div class="deal"><h2 id="item-name">${esc(p.name)}</h2><p class="price"></p><div class="sizes" role="group" aria-label="Size">${p.variants.map(v=>`<button type="button" data-size="${esc(v.size)}"${v.available?'':' disabled'}>${esc(v.size)}</button>`).join('')}</div><div class="buy"><button class="main" type="button" id="add"></button>${like(p)}</div><p class="hint" role="status"></p></div>${CALM}<div class="text">${p.text.map(t=>`<p>${esc(t)}</p>`).join('')}</div>`;
   paint();
 }
 function paint(){
@@ -73,22 +74,24 @@ info.addEventListener('click',e=>{
 function drawn(img,p){const r=img.getBoundingClientRect(),k=Math.min(r.width/p.w,r.height/p.h),w=p.w*k,h=p.h*k;return{x:r.left+(r.width-w)/2,y:r.bottom-h,w,h}}
 const cardOf=(id,seen)=>[...document.querySelectorAll(`.card a[data-id="${id}"] img`)].find(i=>{const r=i.getBoundingClientRect();return !seen||r.bottom>52&&r.top<innerHeight});
 
+// the garment takes what the rows with name, sizes and Add leave free
+const room=()=>{const d=info.firstElementChild;if(d&&open)item.el.style.setProperty('--deal',d.offsetHeight+'px')};
+new ResizeObserver(room).observe(info);
 function showItem(p){
-  const already=!!open;fill(p);
-  if(already){swapBig(p);return}
-  lock(true);item.reset();item.el.hidden=false;
-  source=source&&source.closest('a').dataset.id==p.id?source:cardOf(p.id,true);
+  const already=!!open;if(!already)source=source&&source.closest('a').dataset.id==p.id?source:cardOf(p.id,true);fill(p);
+  if(already){room();swapBig(p);return}
+  lock(true);item.reset();item.el.hidden=false;room();
   let done=Promise.resolve();
   if(!lite()){
     const all=[];
     if(source){
       const s=drawn(source,p),t=fly.getBoundingClientRect(),k=s.w/t.width;
       source.classList.add('away');
-      all.push(fly.animate([{transform:`translate(${s.x+s.w/2-t.left-t.width/2}px,${s.y+s.h/2-t.top-t.height/2}px) scale(${k})`},{transform:'none'}],{duration:480,easing:EASE}));
-      shade.animate([{opacity:0},{opacity:0,offset:.45},{}],{duration:560});
-    }
+      all.push(fly.animate([{transform:`translate(${s.x+s.w/2-t.left-t.width/2}px,${s.y+s.h/2-t.top-t.height/2}px) scale(${k})`},{transform:'none'}],FLY));
+    }else all.push(fly.animate([{transform:'translateY(16%) scale(.55)',opacity:0},{opacity:1,offset:.35},{transform:'none'}],FLY));
+    shade.animate([{opacity:0},{opacity:0,offset:.6},{}],{duration:650});
     all.push(item.el.querySelector('.bg').animate([{opacity:0},{opacity:1}],{duration:200,easing:'ease-out'}));
-    info.animate([{opacity:0,transform:'translateY(26px)'},{opacity:1,transform:'none'}],{duration:380,delay:110,easing:EASE,fill:'backwards'});
+    info.animate([{opacity:0,transform:'translateY(26px)'},{opacity:1,transform:'none'}],{duration:320,delay:250,easing:EASE,fill:'backwards'});
     done=Promise.allSettled(all.map(a=>a.finished));
   }
   done.then(()=>{if(open==p){swapBig(p);if(!panel)item.scroll.focus({preventScroll:true})}});
@@ -107,7 +110,7 @@ function hideItem(){
     const f=fly.getBoundingClientRect(),t=drawn(back,p),c=fly.cloneNode();
     if(old&&old!=back)old.classList.remove('away');back.classList.add('away');
     c.className='clone';c.alt='';c.style.cssText=`width:${f.width}px;height:${f.height}px`;document.body.append(c);fly.style.visibility='hidden';
-    c.animate([{transform:`translate(${f.left}px,${f.top}px)`},{transform:`translate(${t.x}px,${t.y}px) scale(${t.w/f.width})`}],{duration:400,easing:EASE,fill:'forwards'}).finished.catch(()=>{}).then(()=>{back.classList.remove('away');requestAnimationFrame(()=>c.remove())});
+    c.animate([{transform:`translate(${f.left}px,${f.top}px)`},{transform:`translate(${t.x}px,${t.y}px) scale(${t.w/f.width})`}],{...FLY,fill:'forwards'}).finished.catch(()=>{}).then(()=>{back.classList.remove('away');requestAnimationFrame(()=>c.remove())});
     item.el.animate([{opacity:1},{opacity:0}],{duration:200,easing:'ease-out',fill:'forwards'}).finished.catch(()=>{}).then(a=>{fly.style.visibility='';if(!open){item.el.hidden=true;item.reset()}a?.cancel()});
   }else slideAway(item,()=>{finish()});
 }
@@ -263,13 +266,17 @@ $('#news').addEventListener('submit',e=>{e.preventDefault();const i=$('#email'),
 // The two words under the logo: same visible width, same spacing, outer edges on the logo's edges,
 // the border exactly between them. Measured on the ink of the letters, not on their boxes.
 function alignMark(){
-  const t=[...document.querySelectorAll('#mark text')],S=parseFloat(getComputedStyle(t[0]).fontSize),GAP=28,W=500-GAP,x=document.createElement('canvas').getContext('2d');
+  const both=[...document.querySelectorAll('.halves')],t=[...both[0].querySelectorAll('text')],S=parseFloat(getComputedStyle(t[0]).fontSize),GAP=28,W=500-GAP,x=document.createElement('canvas').getContext('2d');
   x.font=`500 100px ${getComputedStyle(t[0]).fontFamily}`;
   const m=t.map(e=>{const l=[...e.textContent].map(c=>x.measureText(c)),a=l[0],z=l.at(-1),left=-a.actualBoundingBoxLeft;return{left:left*S/100,ink:(l.reduce((n,c)=>n+c.width,0)-left-(z.width-z.actualBoundingBoxRight))*S/100}});
   const gap=(W-(m[0].ink+m[1].ink)/2)/6;
-  t.forEach((e,i)=>{const k=(W-6*gap)/m[i].ink;e.setAttribute('transform',`translate(${(i?500+GAP:0)-k*m[i].left} 20.6) scale(${k} 1)`);e.setAttribute('letter-spacing',gap/k)});
+  for(const s of both)s.querySelectorAll('text').forEach((e,i)=>{const k=(W-6*gap)/m[i].ink;e.setAttribute('transform',`translate(${(i?500+GAP:0)-k*m[i].left} 20.6) scale(${k} 1)`);e.setAttribute('letter-spacing',gap/k)});
 }
 alignMark();document.fonts?.load("500 42px 'Chakra Petch'").then(alignMark,()=>{});new ResizeObserver(alignMark).observe($('#mark'));
+
+// the arrow back to the top shows after one screen
+{const up=$('#up');let on=false;const see=()=>{const now=scrollY>innerHeight*.9;if(now!=on)up.classList.toggle('on',on=now)};
+addEventListener('scroll',see,{passive:true});see();up.addEventListener('click',()=>scrollTo({top:0,behavior:lite()?'auto':'smooth'}))}
 
 /* ---------- start ---------- */
 try{
