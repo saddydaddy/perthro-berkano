@@ -1,0 +1,33 @@
+{
+ "returns": {
+  "title": "Returns & refunds",
+  "text": [
+   "If you are a consumer in the EU/EEA, you have 14 days from the day you receive the goods to withdraw from the contract without giving a reason.",
+   "To withdraw, email {email} with your order number before the 14 days end. Then send the unused, unwashed item back within 14 days of telling us. You pay the direct cost of returning the goods unless the item is faulty, damaged, or not as described.",
+   "We refund the product price and the standard outbound delivery cost within 14 days of receiving the returned goods, or of receiving proof that you sent them back. Refunds go to the original payment method.",
+   "The 14-day withdrawal right does not apply to goods made to your own specifications or clearly personalized for you, for example a design you uploaded for custom production. Catalog graphics designed by Perthro Berkano Store are not treated as personalized goods.",
+   "If an item arrives damaged, defective, or incorrect, email {email} within 14 days of delivery with photos and your order number. We will replace the item or refund you, including return shipping when the problem is ours.",
+   "These rules do not limit any mandatory consumer rights you have under EU or national law."
+  ]
+ },
+ "shipping": {
+  "title": "Shipping",
+  "text": [
+   "Perthro Berkano Store ships print-on-demand products from production partners. Processing usually starts after payment and typically takes 2–7 business days before the parcel is handed to the carrier.",
+   "We sell from Lithuania in euro to Lithuania and other EU countries, plus the United Kingdom, Norway, and Switzerland where checkout allows it. Delivery times depend on the destination and the carrier. You receive tracking when the order ships.",
+   "Displayed product prices include VAT where applicable. Shipping is calculated at checkout. Customs charges may apply for deliveries outside the EU.",
+   "If a parcel is delayed, lost, or arrives damaged, email {email} with your order number."
+  ]
+ },
+ "terms": {
+  "title": "Terms",
+  "text": [
+   "These terms apply when you buy from Perthro Berkano Store. Email: {email}.",
+   "By placing an order you agree to buy made-to-order merchandise as described on each product page. Prices are shown in euro. VAT is included where applicable. The contract is formed when we confirm the order.",
+   "We may refuse or cancel orders that look fraudulent or cannot be produced. If we cancel after payment, we refund you.",
+   "EU consumers have a 14-day right of withdrawal as set out in the refund policy, plus the legal guarantee for faulty goods. Nothing in these terms limits mandatory consumer rights in your country of residence.",
+   "Lithuanian law applies, without depriving you of the protection of mandatory rules of the country where you live.",
+   "Personal data is handled as described in the privacy policy. Contact: {email}."
+  ]
+ }
+}

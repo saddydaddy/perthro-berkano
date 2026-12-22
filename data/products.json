@@ -1,0 +1,1670 @@
+[
+ {
+  "id": "heavyweight-long-sleeve",
+  "name": "Heavyweight Long Sleeve",
+  "kind": "tee",
+  "tone": "black",
+  "img": "long",
+  "w": 831,
+  "h": 958,
+  "text": [
+   "A substantial cotton long sleeve: heavy fabric, relaxed fit.",
+   "8.2 oz carded cotton, preshrunk, with wide neck and cuff ribbing. Made to order.",
+   "Shipped across the EU. Wash inside out at 30°C."
+  ],
+  "variants": [
+   {
+    "size": "S",
+    "price": 53,
+    "available": true,
+    "ref": "64595238781258"
+   },
+   {
+    "size": "M",
+    "price": 53,
+    "available": true,
+    "ref": "64595238814026"
+   },
+   {
+    "size": "L",
+    "price": 53,
+    "available": true,
+    "ref": "64595238846794"
+   },
+   {
+    "size": "XL",
+    "price": 53,
+    "available": false,
+    "ref": "64595238879562"
+   },
+   {
+    "size": "2XL",
+    "price": 53,
+    "available": true,
+    "ref": "64595238912330"
+   },
+   {
+    "size": "3XL",
+    "price": 53,
+    "available": true,
+    "ref": "64595238945098"
+   }
+  ]
+ },
+ {
+  "id": "skeleton-bear-tee",
+  "name": "Skeleton Bear Tee",
+  "kind": "tee",
+  "tone": "black",
+  "img": "bear",
+  "w": 844,
+  "h": 926,
+  "text": [
+   "A dancing bear drawn as an X-ray skeleton in clean white lines.",
+   "Printed on demand on a soft organic cotton Creator 2.0 tee with a classic unisex fit.",
+   "Shipped across the EU. Wash inside out at 30°C."
+  ],
+  "variants": [
+   {
+    "size": "S",
+    "price": 29,
+    "available": true,
+    "ref": "64540877652298"
+   },
+   {
+    "size": "M",
+    "price": 29,
+    "available": true,
+    "ref": "64540877685066"
+   },
+   {
+    "size": "L",
+    "price": 29,
+    "available": true,
+    "ref": "64540877717834"
+   },
+   {
+    "size": "XL",
+    "price": 29,
+    "available": true,
+    "ref": "64540877750602"
+   },
+   {
+    "size": "2XL",
+    "price": 29,
+    "available": true,
+    "ref": "64540877783370"
+   },
+   {
+    "size": "3XL",
+    "price": 29,
+    "available": true,
+    "ref": "64540877816138"
+   },
+   {
+    "size": "4XL",
+    "price": 29,
+    "available": true,
+    "ref": "64540877848906"
+   },
+   {
+    "size": "5XL",
+    "price": 29,
+    "available": true,
+    "ref": "64540877881674"
+   }
+  ]
+ },
+ {
+  "id": "line-duck-tee",
+  "name": "Line Duck Tee",
+  "kind": "tee",
+  "tone": "black",
+  "img": "duck",
+  "w": 844,
+  "h": 926,
+  "text": [
+   "High-contrast white line art of a frantic cartoon duck mid-motion.",
+   "Printed on demand on a soft organic cotton Creator 2.0 tee with a classic unisex fit.",
+   "Shipped across the EU. Wash inside out at 30°C."
+  ],
+  "variants": [
+   {
+    "size": "S",
+    "price": 29,
+    "available": true,
+    "ref": "64540833481034"
+   },
+   {
+    "size": "M",
+    "price": 29,
+    "available": true,
+    "ref": "64540833513802"
+   },
+   {
+    "size": "L",
+    "price": 29,
+    "available": true,
+    "ref": "64540833546570"
+   },
+   {
+    "size": "XL",
+    "price": 29,
+    "available": true,
+    "ref": "64540833579338"
+   },
+   {
+    "size": "2XL",
+    "price": 29,
+    "available": true,
+    "ref": "64540833612106"
+   },
+   {
+    "size": "3XL",
+    "price": 29,
+    "available": true,
+    "ref": "64540833644874"
+   },
+   {
+    "size": "4XL",
+    "price": 29,
+    "available": true,
+    "ref": "64540833677642"
+   },
+   {
+    "size": "5XL",
+    "price": 29,
+    "available": true,
+    "ref": "64540833710410"
+   }
+  ]
+ },
+ {
+  "id": "premium-long-sleeve",
+  "name": "Premium Long Sleeve",
+  "kind": "tee",
+  "tone": "black",
+  "img": "beach",
+  "w": 824,
+  "h": 963,
+  "text": [
+   "Heavy 278 g/m² cotton long sleeve with a relaxed fit and wide ribbing. Enough body to wear as a light sweatshirt.",
+   "Preshrunk carded cotton, side-seamed. Made to order.",
+   "Shipped across the EU. Wash inside out at 30°C."
+  ],
+  "variants": [
+   {
+    "size": "S",
+    "price": 53,
+    "available": true,
+    "ref": "64607987237194"
+   },
+   {
+    "size": "M",
+    "price": 53,
+    "available": true,
+    "ref": "64607987269962"
+   },
+   {
+    "size": "L",
+    "price": 53,
+    "available": true,
+    "ref": "64607987302730"
+   },
+   {
+    "size": "XL",
+    "price": 53,
+    "available": false,
+    "ref": "64607987335498"
+   },
+   {
+    "size": "2XL",
+    "price": 53,
+    "available": true,
+    "ref": "64607987368266"
+   },
+   {
+    "size": "3XL",
+    "price": 53,
+    "available": true,
+    "ref": "64607987401034"
+   }
+  ]
+ },
+ {
+  "id": "t3r-p-tram-blueprint-tee",
+  "name": "T3R.P Tram Blueprint Tee",
+  "kind": "tee",
+  "tone": "black",
+  "img": "tram",
+  "w": 844,
+  "h": 926,
+  "text": [
+   "A white-line technical drawing of a Tatra T3R.P tram, route 12 Lehovec, car 8375.",
+   "Printed on demand on a soft organic cotton Creator 2.0 tee with a classic unisex fit.",
+   "Shipped across the EU. Wash inside out at 30°C."
+  ],
+  "variants": [
+   {
+    "size": "S",
+    "price": 29,
+    "available": true,
+    "ref": "64540829811018"
+   },
+   {
+    "size": "M",
+    "price": 29,
+    "available": true,
+    "ref": "64540829843786"
+   },
+   {
+    "size": "L",
+    "price": 29,
+    "available": true,
+    "ref": "64540829876554"
+   },
+   {
+    "size": "XL",
+    "price": 29,
+    "available": true,
+    "ref": "64540829909322"
+   },
+   {
+    "size": "2XL",
+    "price": 29,
+    "available": true,
+    "ref": "64540829942090"
+   },
+   {
+    "size": "3XL",
+    "price": 29,
+    "available": true,
+    "ref": "64540829974858"
+   },
+   {
+    "size": "4XL",
+    "price": 29,
+    "available": true,
+    "ref": "64540830007626"
+   },
+   {
+    "size": "5XL",
+    "price": 29,
+    "available": true,
+    "ref": "64540830040394"
+   }
+  ]
+ },
+ {
+  "id": "garment-dyed-long-sleeve",
+  "name": "Garment-Dyed Long Sleeve",
+  "kind": "tee",
+  "tone": "black",
+  "img": "acid",
+  "w": 992,
+  "h": 916,
+  "text": [
+   "Garment dye gives this heavy long sleeve a washed, personal colour that still feels substantial.",
+   "Ring-spun cotton, relaxed fit, rib cuffs, pre-shrunk. Made to order.",
+   "Shipped across the EU. Wash inside out at 30°C."
+  ],
+  "variants": [
+   {
+    "size": "S",
+    "price": 67,
+    "available": true,
+    "ref": "64599564550474"
+   },
+   {
+    "size": "M",
+    "price": 67,
+    "available": true,
+    "ref": "64599564583242"
+   },
+   {
+    "size": "L",
+    "price": 67,
+    "available": true,
+    "ref": "64599564616010"
+   },
+   {
+    "size": "XL",
+    "price": 67,
+    "available": true,
+    "ref": "64599564648778"
+   },
+   {
+    "size": "2XL",
+    "price": 67,
+    "available": true,
+    "ref": "64599564681546"
+   },
+   {
+    "size": "3XL",
+    "price": 67,
+    "available": true,
+    "ref": "64599564714314"
+   }
+  ]
+ },
+ {
+  "id": "talon-glove-blueprint-tee",
+  "name": "Talon Glove Blueprint Tee",
+  "kind": "tee",
+  "tone": "black",
+  "img": "talon",
+  "w": 844,
+  "h": 926,
+  "text": [
+   "A mirrored schematic of a reinforced talon glove with blade callouts, rivets and grid.",
+   "Printed on demand on a soft organic cotton Creator 2.0 tee with a classic unisex fit.",
+   "Shipped across the EU. Wash inside out at 30°C."
+  ],
+  "variants": [
+   {
+    "size": "S",
+    "price": 29,
+    "available": true,
+    "ref": "64540840460618"
+   },
+   {
+    "size": "M",
+    "price": 29,
+    "available": true,
+    "ref": "64540840493386"
+   },
+   {
+    "size": "L",
+    "price": 29,
+    "available": true,
+    "ref": "64540840526154"
+   },
+   {
+    "size": "XL",
+    "price": 29,
+    "available": true,
+    "ref": "64540840558922"
+   },
+   {
+    "size": "2XL",
+    "price": 29,
+    "available": true,
+    "ref": "64540840591690"
+   },
+   {
+    "size": "3XL",
+    "price": 29,
+    "available": true,
+    "ref": "64540840624458"
+   },
+   {
+    "size": "4XL",
+    "price": 29,
+    "available": true,
+    "ref": "64540840657226"
+   },
+   {
+    "size": "5XL",
+    "price": 29,
+    "available": true,
+    "ref": "64540840689994"
+   }
+  ]
+ },
+ {
+  "id": "road-saw-blueprint-tee",
+  "name": "Road Saw Blueprint Tee",
+  "kind": "tee",
+  "tone": "black",
+  "img": "saw",
+  "w": 844,
+  "h": 926,
+  "text": [
+   "An industrial blueprint of the RW#350 road saw with left, front and rear views.",
+   "Printed on demand on a soft organic cotton Creator 2.0 tee with a classic unisex fit.",
+   "Shipped across the EU. Wash inside out at 30°C."
+  ],
+  "variants": [
+   {
+    "size": "S",
+    "price": 29,
+    "available": true,
+    "ref": "64540843573578"
+   },
+   {
+    "size": "M",
+    "price": 29,
+    "available": true,
+    "ref": "64540843606346"
+   },
+   {
+    "size": "L",
+    "price": 29,
+    "available": true,
+    "ref": "64540843639114"
+   },
+   {
+    "size": "XL",
+    "price": 29,
+    "available": true,
+    "ref": "64540843671882"
+   },
+   {
+    "size": "2XL",
+    "price": 29,
+    "available": true,
+    "ref": "64540843704650"
+   },
+   {
+    "size": "3XL",
+    "price": 29,
+    "available": true,
+    "ref": "64540843737418"
+   },
+   {
+    "size": "4XL",
+    "price": 29,
+    "available": true,
+    "ref": "64540843770186"
+   },
+   {
+    "size": "5XL",
+    "price": 29,
+    "available": true,
+    "ref": "64540843802954"
+   }
+  ]
+ },
+ {
+  "id": "halftone-rabbit-tee",
+  "name": "Halftone Rabbit Tee",
+  "kind": "tee",
+  "tone": "white",
+  "img": "rabbit",
+  "w": 844,
+  "h": 926,
+  "text": [
+   "A crouched rabbit in comic outlines and halftone dots, with red eyes and nose.",
+   "Printed on demand on a soft organic cotton Creator 2.0 tee with a classic unisex fit.",
+   "Shipped across the EU. Wash inside out at 30°C."
+  ],
+  "variants": [
+   {
+    "size": "S",
+    "price": 29,
+    "available": true,
+    "ref": "64540872573258"
+   },
+   {
+    "size": "M",
+    "price": 29,
+    "available": true,
+    "ref": "64540872606026"
+   },
+   {
+    "size": "L",
+    "price": 29,
+    "available": true,
+    "ref": "64540872638794"
+   },
+   {
+    "size": "XL",
+    "price": 29,
+    "available": true,
+    "ref": "64540872671562"
+   },
+   {
+    "size": "2XL",
+    "price": 29,
+    "available": true,
+    "ref": "64540872704330"
+   },
+   {
+    "size": "3XL",
+    "price": 29,
+    "available": true,
+    "ref": "64540872737098"
+   },
+   {
+    "size": "4XL",
+    "price": 29,
+    "available": true,
+    "ref": "64540872769866"
+   },
+   {
+    "size": "5XL",
+    "price": 29,
+    "available": true,
+    "ref": "64540872802634"
+   }
+  ]
+ },
+ {
+  "id": "peeking-cat-tee",
+  "name": "Peeking Cat Tee",
+  "kind": "tee",
+  "tone": "white",
+  "img": "cat",
+  "w": 844,
+  "h": 926,
+  "text": [
+   "A black cat peeking over an edge, red headband on, eyes locked on a tiny fly.",
+   "Printed on demand on a soft organic cotton Creator 2.0 tee with a classic unisex fit.",
+   "Shipped across the EU. Wash inside out at 30°C."
+  ],
+  "variants": [
+   {
+    "size": "S",
+    "price": 29,
+    "available": true,
+    "ref": "64540856877386"
+   },
+   {
+    "size": "M",
+    "price": 29,
+    "available": true,
+    "ref": "64540856910154"
+   },
+   {
+    "size": "L",
+    "price": 29,
+    "available": true,
+    "ref": "64540856942922"
+   },
+   {
+    "size": "XL",
+    "price": 29,
+    "available": true,
+    "ref": "64540856975690"
+   },
+   {
+    "size": "2XL",
+    "price": 29,
+    "available": true,
+    "ref": "64540857008458"
+   },
+   {
+    "size": "3XL",
+    "price": 29,
+    "available": true,
+    "ref": "64540857041226"
+   },
+   {
+    "size": "4XL",
+    "price": 29,
+    "available": true,
+    "ref": "64540857073994"
+   },
+   {
+    "size": "5XL",
+    "price": 29,
+    "available": true,
+    "ref": "64540857106762"
+   }
+  ]
+ },
+ {
+  "id": "skeleton-duck-tee",
+  "name": "Skeleton Duck Tee",
+  "kind": "tee",
+  "tone": "white",
+  "img": "skduck",
+  "w": 844,
+  "h": 926,
+  "text": [
+   "A cartoon duck with flowing hair over a full skeletal torso.",
+   "Printed on demand on a soft organic cotton Creator 2.0 tee with a classic unisex fit.",
+   "Shipped across the EU. Wash inside out at 30°C."
+  ],
+  "variants": [
+   {
+    "size": "S",
+    "price": 29,
+    "available": true,
+    "ref": "64540835905866"
+   },
+   {
+    "size": "M",
+    "price": 29,
+    "available": true,
+    "ref": "64540835938634"
+   },
+   {
+    "size": "L",
+    "price": 29,
+    "available": true,
+    "ref": "64540835971402"
+   },
+   {
+    "size": "XL",
+    "price": 29,
+    "available": true,
+    "ref": "64540836004170"
+   },
+   {
+    "size": "2XL",
+    "price": 29,
+    "available": true,
+    "ref": "64540836036938"
+   },
+   {
+    "size": "3XL",
+    "price": 29,
+    "available": true,
+    "ref": "64540836069706"
+   },
+   {
+    "size": "4XL",
+    "price": 29,
+    "available": true,
+    "ref": "64540836102474"
+   },
+   {
+    "size": "5XL",
+    "price": 29,
+    "available": true,
+    "ref": "64540836135242"
+   }
+  ]
+ },
+ {
+  "id": "s-happens-tee",
+  "name": "Š-Happens Tee",
+  "kind": "tee",
+  "tone": "white",
+  "img": "happens",
+  "w": 933,
+  "h": 915,
+  "text": [
+   "Oversized organic high-neck shirt with dropped shoulders and a wide collar.",
+   "100% organic combed ring-spun cotton, 200 g/m². Runs large for many EU shoppers. Made to order.",
+   "Shipped across the EU. Wash inside out at 30°C."
+  ],
+  "variants": [
+   {
+    "size": "S",
+    "price": 29,
+    "available": true,
+    "ref": "64597746712906"
+   },
+   {
+    "size": "M",
+    "price": 29,
+    "available": true,
+    "ref": "64597746745674"
+   },
+   {
+    "size": "L",
+    "price": 29,
+    "available": true,
+    "ref": "64597746778442"
+   },
+   {
+    "size": "XL",
+    "price": 29,
+    "available": true,
+    "ref": "64597746811210"
+   },
+   {
+    "size": "2XL",
+    "price": 29,
+    "available": true,
+    "ref": "64597746843978"
+   }
+  ]
+ },
+ {
+  "id": "eye-tee",
+  "name": "Eye Tee",
+  "kind": "tee",
+  "tone": "white",
+  "img": "eye",
+  "w": 844,
+  "h": 926,
+  "text": [
+   "A black-ink eye with flame-like lashes and dense iris detail.",
+   "Printed on demand on a soft organic cotton Creator 2.0 tee with a classic unisex fit.",
+   "Shipped across the EU. Wash inside out at 30°C."
+  ],
+  "variants": [
+   {
+    "size": "S",
+    "price": 29,
+    "available": true,
+    "ref": "64540850159946"
+   },
+   {
+    "size": "M",
+    "price": 29,
+    "available": true,
+    "ref": "64540850192714"
+   },
+   {
+    "size": "L",
+    "price": 29,
+    "available": true,
+    "ref": "64540850225482"
+   },
+   {
+    "size": "XL",
+    "price": 29,
+    "available": true,
+    "ref": "64540850258250"
+   },
+   {
+    "size": "2XL",
+    "price": 29,
+    "available": true,
+    "ref": "64540850291018"
+   },
+   {
+    "size": "3XL",
+    "price": 29,
+    "available": true,
+    "ref": "64540850323786"
+   },
+   {
+    "size": "4XL",
+    "price": 29,
+    "available": true,
+    "ref": "64540850356554"
+   },
+   {
+    "size": "5XL",
+    "price": 29,
+    "available": true,
+    "ref": "64540850389322"
+   }
+  ]
+ },
+ {
+  "id": "citrus-eye-tee",
+  "name": "Citrus Eye Tee",
+  "kind": "tee",
+  "tone": "white",
+  "img": "citrus",
+  "w": 844,
+  "h": 926,
+  "text": [
+   "A surreal eye whose iris is a citrus slice, ringed by swirling ink tendrils.",
+   "Printed on demand on a soft organic cotton Creator 2.0 tee with a classic unisex fit.",
+   "Shipped across the EU. Wash inside out at 30°C."
+  ],
+  "variants": [
+   {
+    "size": "S",
+    "price": 29,
+    "available": true,
+    "ref": "64540859138378"
+   },
+   {
+    "size": "M",
+    "price": 29,
+    "available": true,
+    "ref": "64540859171146"
+   },
+   {
+    "size": "L",
+    "price": 29,
+    "available": true,
+    "ref": "64540859203914"
+   },
+   {
+    "size": "XL",
+    "price": 29,
+    "available": true,
+    "ref": "64540859236682"
+   },
+   {
+    "size": "2XL",
+    "price": 29,
+    "available": true,
+    "ref": "64540859269450"
+   },
+   {
+    "size": "3XL",
+    "price": 29,
+    "available": true,
+    "ref": "64540859302218"
+   },
+   {
+    "size": "4XL",
+    "price": 29,
+    "available": true,
+    "ref": "64540859334986"
+   },
+   {
+    "size": "5XL",
+    "price": 29,
+    "available": true,
+    "ref": "64540859367754"
+   }
+  ]
+ },
+ {
+  "id": "portal-reach-tee",
+  "name": "Portal Reach Tee",
+  "kind": "tee",
+  "tone": "white",
+  "img": "portal",
+  "w": 844,
+  "h": 926,
+  "text": [
+   "A surprised figure reaching through concentric arcs, headphones on, motion lines flying.",
+   "Printed on demand on a soft organic cotton Creator 2.0 tee with a classic unisex fit.",
+   "Shipped across the EU. Wash inside out at 30°C."
+  ],
+  "variants": [
+   {
+    "size": "S",
+    "price": 29,
+    "available": true,
+    "ref": "64540891677002"
+   },
+   {
+    "size": "M",
+    "price": 29,
+    "available": true,
+    "ref": "64540891709770"
+   },
+   {
+    "size": "L",
+    "price": 29,
+    "available": true,
+    "ref": "64540891742538"
+   },
+   {
+    "size": "XL",
+    "price": 29,
+    "available": true,
+    "ref": "64540891775306"
+   },
+   {
+    "size": "2XL",
+    "price": 29,
+    "available": true,
+    "ref": "64540891808074"
+   },
+   {
+    "size": "3XL",
+    "price": 29,
+    "available": true,
+    "ref": "64540891840842"
+   },
+   {
+    "size": "4XL",
+    "price": 29,
+    "available": true,
+    "ref": "64540891873610"
+   },
+   {
+    "size": "5XL",
+    "price": 29,
+    "available": true,
+    "ref": "64540891906378"
+   }
+  ]
+ },
+ {
+  "id": "line-duck-hoodie",
+  "name": "Line Duck Hoodie",
+  "kind": "hoodie",
+  "tone": "black",
+  "img": "h-duck",
+  "w": 717,
+  "h": 928,
+  "text": [
+   "High-contrast white line art of a frantic cartoon duck mid-motion.",
+   "Printed on demand on a heavy blend hoodie with a soft fleece interior, pouch pocket and classic unisex fit.",
+   "Shipped across the EU. Wash inside out at 30°C."
+  ],
+  "variants": [
+   {
+    "size": "S",
+    "price": 47,
+    "available": true,
+    "ref": "64540919923018"
+   },
+   {
+    "size": "M",
+    "price": 47,
+    "available": true,
+    "ref": "64540919955786"
+   },
+   {
+    "size": "L",
+    "price": 47,
+    "available": true,
+    "ref": "64540919988554"
+   },
+   {
+    "size": "XL",
+    "price": 47,
+    "available": true,
+    "ref": "64540920021322"
+   },
+   {
+    "size": "2XL",
+    "price": 47,
+    "available": true,
+    "ref": "64540920054090"
+   },
+   {
+    "size": "3XL",
+    "price": 47,
+    "available": true,
+    "ref": "64540920086858"
+   },
+   {
+    "size": "4XL",
+    "price": 47,
+    "available": true,
+    "ref": "64540920119626"
+   },
+   {
+    "size": "5XL",
+    "price": 47,
+    "available": true,
+    "ref": "64540920152394"
+   }
+  ]
+ },
+ {
+  "id": "skeleton-bear-hoodie",
+  "name": "Skeleton Bear Hoodie",
+  "kind": "hoodie",
+  "tone": "black",
+  "img": "h-bear",
+  "w": 717,
+  "h": 928,
+  "text": [
+   "A dancing bear drawn as an X-ray skeleton in clean white lines.",
+   "Printed on demand on a heavy blend hoodie with a soft fleece interior, pouch pocket and classic unisex fit.",
+   "Shipped across the EU. Wash inside out at 30°C."
+  ],
+  "variants": [
+   {
+    "size": "S",
+    "price": 47,
+    "available": true,
+    "ref": "64540976808266"
+   },
+   {
+    "size": "M",
+    "price": 47,
+    "available": true,
+    "ref": "64540976841034"
+   },
+   {
+    "size": "L",
+    "price": 47,
+    "available": true,
+    "ref": "64540976873802"
+   },
+   {
+    "size": "XL",
+    "price": 47,
+    "available": true,
+    "ref": "64540976906570"
+   },
+   {
+    "size": "2XL",
+    "price": 47,
+    "available": true,
+    "ref": "64540976939338"
+   },
+   {
+    "size": "3XL",
+    "price": 47,
+    "available": true,
+    "ref": "64540976972106"
+   },
+   {
+    "size": "4XL",
+    "price": 47,
+    "available": true,
+    "ref": "64540977004874"
+   },
+   {
+    "size": "5XL",
+    "price": 47,
+    "available": true,
+    "ref": "64540977037642"
+   }
+  ]
+ },
+ {
+  "id": "sculpted-heavyweight-hoodie",
+  "name": "Sculpted Heavyweight Hoodie",
+  "kind": "hoodie",
+  "tone": "black",
+  "img": "frog",
+  "w": 958,
+  "h": 966,
+  "text": [
+   "The dense winter layer: 500 g/m² fleece, a double-lined hood and a sculpted everyday shape.",
+   "Organic cotton face with recycled polyester in the blend. Made to order.",
+   "Shipped across the EU. Wash inside out at 30°C."
+  ],
+  "variants": [
+   {
+    "size": "XS",
+    "price": 127,
+    "available": true,
+    "ref": "64611074277706"
+   },
+   {
+    "size": "S",
+    "price": 127,
+    "available": true,
+    "ref": "64611074310474"
+   },
+   {
+    "size": "M",
+    "price": 127,
+    "available": true,
+    "ref": "64611074343242"
+   },
+   {
+    "size": "L",
+    "price": 127,
+    "available": true,
+    "ref": "64611074376010"
+   },
+   {
+    "size": "XL",
+    "price": 127,
+    "available": true,
+    "ref": "64611074408778"
+   },
+   {
+    "size": "2XL",
+    "price": 127,
+    "available": true,
+    "ref": "64611074441546"
+   },
+   {
+    "size": "3XL",
+    "price": 127,
+    "available": true,
+    "ref": "64611074474314"
+   }
+  ]
+ },
+ {
+  "id": "t3r-p-tram-blueprint-hoodie",
+  "name": "T3R.P Tram Blueprint Hoodie",
+  "kind": "hoodie",
+  "tone": "black",
+  "img": "h-tram",
+  "w": 717,
+  "h": 928,
+  "text": [
+   "A white-line technical drawing of a Tatra T3R.P tram, route 12 Lehovec, car 8375.",
+   "Printed on demand on a heavy blend hoodie with a soft fleece interior, pouch pocket and classic unisex fit.",
+   "Shipped across the EU. Wash inside out at 30°C."
+  ],
+  "variants": [
+   {
+    "size": "S",
+    "price": 47,
+    "available": true,
+    "ref": "64540917104970"
+   },
+   {
+    "size": "M",
+    "price": 47,
+    "available": true,
+    "ref": "64540917137738"
+   },
+   {
+    "size": "L",
+    "price": 47,
+    "available": true,
+    "ref": "64540917170506"
+   },
+   {
+    "size": "XL",
+    "price": 47,
+    "available": true,
+    "ref": "64540917203274"
+   },
+   {
+    "size": "2XL",
+    "price": 47,
+    "available": true,
+    "ref": "64540917236042"
+   },
+   {
+    "size": "3XL",
+    "price": 47,
+    "available": true,
+    "ref": "64540917268810"
+   },
+   {
+    "size": "4XL",
+    "price": 47,
+    "available": true,
+    "ref": "64540917301578"
+   },
+   {
+    "size": "5XL",
+    "price": 47,
+    "available": true,
+    "ref": "64540917334346"
+   }
+  ]
+ },
+ {
+  "id": "talon-glove-blueprint-hoodie",
+  "name": "Talon Glove Blueprint Hoodie",
+  "kind": "hoodie",
+  "tone": "black",
+  "img": "h-talon",
+  "w": 717,
+  "h": 928,
+  "text": [
+   "A mirrored schematic of a reinforced talon glove with blade callouts, rivets and grid.",
+   "Printed on demand on a heavy blend hoodie with a soft fleece interior, pouch pocket and classic unisex fit.",
+   "Shipped across the EU. Wash inside out at 30°C."
+  ],
+  "variants": [
+   {
+    "size": "S",
+    "price": 47,
+    "available": true,
+    "ref": "64540928737610"
+   },
+   {
+    "size": "M",
+    "price": 47,
+    "available": true,
+    "ref": "64540928770378"
+   },
+   {
+    "size": "L",
+    "price": 47,
+    "available": true,
+    "ref": "64540928803146"
+   },
+   {
+    "size": "XL",
+    "price": 47,
+    "available": true,
+    "ref": "64540928835914"
+   },
+   {
+    "size": "2XL",
+    "price": 47,
+    "available": true,
+    "ref": "64540928868682"
+   },
+   {
+    "size": "3XL",
+    "price": 47,
+    "available": true,
+    "ref": "64540928901450"
+   },
+   {
+    "size": "4XL",
+    "price": 47,
+    "available": true,
+    "ref": "64540928934218"
+   },
+   {
+    "size": "5XL",
+    "price": 47,
+    "available": true,
+    "ref": "64540928966986"
+   }
+  ]
+ },
+ {
+  "id": "road-saw-blueprint-hoodie",
+  "name": "Road Saw Blueprint Hoodie",
+  "kind": "hoodie",
+  "tone": "black",
+  "img": "h-saw",
+  "w": 717,
+  "h": 928,
+  "text": [
+   "An industrial blueprint of the RW#350 road saw with left, front and rear views.",
+   "Printed on demand on a heavy blend hoodie with a soft fleece interior, pouch pocket and classic unisex fit.",
+   "Shipped across the EU. Wash inside out at 30°C."
+  ],
+  "variants": [
+   {
+    "size": "S",
+    "price": 47,
+    "available": true,
+    "ref": "64540934996298"
+   },
+   {
+    "size": "M",
+    "price": 47,
+    "available": true,
+    "ref": "64540935029066"
+   },
+   {
+    "size": "L",
+    "price": 47,
+    "available": true,
+    "ref": "64540935061834"
+   },
+   {
+    "size": "XL",
+    "price": 47,
+    "available": true,
+    "ref": "64540935094602"
+   },
+   {
+    "size": "2XL",
+    "price": 47,
+    "available": true,
+    "ref": "64540935127370"
+   },
+   {
+    "size": "3XL",
+    "price": 47,
+    "available": true,
+    "ref": "64540935160138"
+   },
+   {
+    "size": "4XL",
+    "price": 47,
+    "available": true,
+    "ref": "64540935192906"
+   },
+   {
+    "size": "5XL",
+    "price": 47,
+    "available": true,
+    "ref": "64540935225674"
+   }
+  ]
+ },
+ {
+  "id": "halftone-rabbit-hoodie",
+  "name": "Halftone Rabbit Hoodie",
+  "kind": "hoodie",
+  "tone": "white",
+  "img": "h-rabbit",
+  "w": 717,
+  "h": 928,
+  "text": [
+   "A crouched rabbit in comic outlines and halftone dots, with red eyes and nose.",
+   "Printed on demand on a heavy blend hoodie with a soft fleece interior, pouch pocket and classic unisex fit.",
+   "Shipped across the EU. Wash inside out at 30°C."
+  ],
+  "variants": [
+   {
+    "size": "S",
+    "price": 47,
+    "available": true,
+    "ref": "64540972122442"
+   },
+   {
+    "size": "M",
+    "price": 47,
+    "available": true,
+    "ref": "64540972155210"
+   },
+   {
+    "size": "L",
+    "price": 47,
+    "available": true,
+    "ref": "64540972187978"
+   },
+   {
+    "size": "XL",
+    "price": 47,
+    "available": true,
+    "ref": "64540972220746"
+   },
+   {
+    "size": "2XL",
+    "price": 47,
+    "available": true,
+    "ref": "64540972253514"
+   },
+   {
+    "size": "3XL",
+    "price": 47,
+    "available": true,
+    "ref": "64540972286282"
+   },
+   {
+    "size": "4XL",
+    "price": 47,
+    "available": true,
+    "ref": "64540972319050"
+   },
+   {
+    "size": "5XL",
+    "price": 47,
+    "available": true,
+    "ref": "64540972351818"
+   }
+  ]
+ },
+ {
+  "id": "peeking-cat-hoodie",
+  "name": "Peeking Cat Hoodie",
+  "kind": "hoodie",
+  "tone": "white",
+  "img": "h-cat",
+  "w": 717,
+  "h": 928,
+  "text": [
+   "A black cat peeking over an edge, red headband on, eyes locked on a tiny fly.",
+   "Printed on demand on a heavy blend hoodie with a soft fleece interior, pouch pocket and classic unisex fit.",
+   "Shipped across the EU. Wash inside out at 30°C."
+  ],
+  "variants": [
+   {
+    "size": "S",
+    "price": 47,
+    "available": true,
+    "ref": "64540953870666"
+   },
+   {
+    "size": "M",
+    "price": 47,
+    "available": true,
+    "ref": "64540953903434"
+   },
+   {
+    "size": "L",
+    "price": 47,
+    "available": true,
+    "ref": "64540953936202"
+   },
+   {
+    "size": "XL",
+    "price": 47,
+    "available": true,
+    "ref": "64540953968970"
+   },
+   {
+    "size": "2XL",
+    "price": 47,
+    "available": true,
+    "ref": "64540954001738"
+   },
+   {
+    "size": "3XL",
+    "price": 47,
+    "available": true,
+    "ref": "64540954034506"
+   },
+   {
+    "size": "4XL",
+    "price": 47,
+    "available": true,
+    "ref": "64540954067274"
+   },
+   {
+    "size": "5XL",
+    "price": 47,
+    "available": true,
+    "ref": "64540954100042"
+   }
+  ]
+ },
+ {
+  "id": "skeleton-duck-hoodie",
+  "name": "Skeleton Duck Hoodie",
+  "kind": "hoodie",
+  "tone": "white",
+  "img": "h-skduck",
+  "w": 717,
+  "h": 928,
+  "text": [
+   "A cartoon duck with flowing hair over a full skeletal torso.",
+   "Printed on demand on a heavy blend hoodie with a soft fleece interior, pouch pocket and classic unisex fit.",
+   "Shipped across the EU. Wash inside out at 30°C."
+  ],
+  "variants": [
+   {
+    "size": "S",
+    "price": 47,
+    "available": true,
+    "ref": "64540924150090"
+   },
+   {
+    "size": "M",
+    "price": 47,
+    "available": true,
+    "ref": "64540924182858"
+   },
+   {
+    "size": "L",
+    "price": 47,
+    "available": true,
+    "ref": "64540924215626"
+   },
+   {
+    "size": "XL",
+    "price": 47,
+    "available": true,
+    "ref": "64540924248394"
+   },
+   {
+    "size": "2XL",
+    "price": 47,
+    "available": true,
+    "ref": "64540924281162"
+   },
+   {
+    "size": "3XL",
+    "price": 47,
+    "available": true,
+    "ref": "64540924313930"
+   },
+   {
+    "size": "4XL",
+    "price": 47,
+    "available": true,
+    "ref": "64540924346698"
+   },
+   {
+    "size": "5XL",
+    "price": 47,
+    "available": true,
+    "ref": "64540924379466"
+   }
+  ]
+ },
+ {
+  "id": "eye-hoodie",
+  "name": "Eye Hoodie",
+  "kind": "hoodie",
+  "tone": "white",
+  "img": "h-eye",
+  "w": 717,
+  "h": 928,
+  "text": [
+   "A black-ink eye with flame-like lashes and dense iris detail.",
+   "Printed on demand on a heavy blend hoodie with a soft fleece interior, pouch pocket and classic unisex fit.",
+   "Shipped across the EU. Wash inside out at 30°C."
+  ],
+  "variants": [
+   {
+    "size": "S",
+    "price": 47,
+    "available": true,
+    "ref": "64540942041418"
+   },
+   {
+    "size": "M",
+    "price": 47,
+    "available": true,
+    "ref": "64540942074186"
+   },
+   {
+    "size": "L",
+    "price": 47,
+    "available": true,
+    "ref": "64540942106954"
+   },
+   {
+    "size": "XL",
+    "price": 47,
+    "available": true,
+    "ref": "64540942139722"
+   },
+   {
+    "size": "2XL",
+    "price": 47,
+    "available": true,
+    "ref": "64540942172490"
+   },
+   {
+    "size": "3XL",
+    "price": 47,
+    "available": true,
+    "ref": "64540942205258"
+   },
+   {
+    "size": "4XL",
+    "price": 47,
+    "available": true,
+    "ref": "64540942238026"
+   },
+   {
+    "size": "5XL",
+    "price": 47,
+    "available": true,
+    "ref": "64540942270794"
+   }
+  ]
+ },
+ {
+  "id": "citrus-eye-hoodie",
+  "name": "Citrus Eye Hoodie",
+  "kind": "hoodie",
+  "tone": "white",
+  "img": "h-citrus",
+  "w": 717,
+  "h": 928,
+  "text": [
+   "A surreal eye whose iris is a citrus slice, ringed by swirling ink tendrils.",
+   "Printed on demand on a heavy blend hoodie with a soft fleece interior, pouch pocket and classic unisex fit.",
+   "Shipped across the EU. Wash inside out at 30°C."
+  ],
+  "variants": [
+   {
+    "size": "S",
+    "price": 47,
+    "available": true,
+    "ref": "64540957638986"
+   },
+   {
+    "size": "M",
+    "price": 47,
+    "available": true,
+    "ref": "64540957671754"
+   },
+   {
+    "size": "L",
+    "price": 47,
+    "available": true,
+    "ref": "64540957704522"
+   },
+   {
+    "size": "XL",
+    "price": 47,
+    "available": true,
+    "ref": "64540957737290"
+   },
+   {
+    "size": "2XL",
+    "price": 47,
+    "available": true,
+    "ref": "64540957770058"
+   },
+   {
+    "size": "3XL",
+    "price": 47,
+    "available": true,
+    "ref": "64540957802826"
+   },
+   {
+    "size": "4XL",
+    "price": 47,
+    "available": true,
+    "ref": "64540957835594"
+   },
+   {
+    "size": "5XL",
+    "price": 47,
+    "available": true,
+    "ref": "64540957868362"
+   }
+  ]
+ },
+ {
+  "id": "portal-reach-hoodie",
+  "name": "Portal Reach Hoodie",
+  "kind": "hoodie",
+  "tone": "white",
+  "img": "h-portal",
+  "w": 717,
+  "h": 928,
+  "text": [
+   "A surprised figure reaching through concentric arcs, headphones on, motion lines flying.",
+   "Printed on demand on a heavy blend hoodie with a soft fleece interior, pouch pocket and classic unisex fit.",
+   "Shipped across the EU. Wash inside out at 30°C."
+  ],
+  "variants": [
+   {
+    "size": "S",
+    "price": 47,
+    "available": true,
+    "ref": "64540981428554"
+   },
+   {
+    "size": "M",
+    "price": 47,
+    "available": true,
+    "ref": "64540981461322"
+   },
+   {
+    "size": "L",
+    "price": 47,
+    "available": true,
+    "ref": "64540981494090"
+   },
+   {
+    "size": "XL",
+    "price": 47,
+    "available": true,
+    "ref": "64540981526858"
+   },
+   {
+    "size": "2XL",
+    "price": 47,
+    "available": true,
+    "ref": "64540981559626"
+   },
+   {
+    "size": "3XL",
+    "price": 47,
+    "available": true,
+    "ref": "64540981592394"
+   },
+   {
+    "size": "4XL",
+    "price": 47,
+    "available": true,
+    "ref": "64540981625162"
+   },
+   {
+    "size": "5XL",
+    "price": 47,
+    "available": true,
+    "ref": "64540981657930"
+   }
+  ]
+ }
+]
