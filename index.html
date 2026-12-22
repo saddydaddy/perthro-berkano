@@ -9,7 +9,7 @@
 <meta name="theme-color" content="#000000">
 <link rel="preload" as="font" type="font/woff2" href="fonts/chakra-petch-500.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="fonts/chakra-petch-600.woff2" crossorigin>
-<link rel="preload" as="style" href="css/shop.css">
+<link rel="preload" as="style" href="css/shop.css?v=e99c75e6">
 <!-- The loading screen. Everything it needs is in this file: the logo as data, the shop name as outlines.
      These rules also place the logo in the finished page, so it can glide there without a jump; css/shop.css does not repeat them.
      Nothing else is visible while <html> has the class "wait". -->
@@ -71,7 +71,7 @@ html.wait{overflow:hidden;--paper:linear-gradient(#0000,#0000)}.wait .bar{height
     if(/reload|back/.test(performance.getEntriesByType('navigation')[0]?.type))pb.y=+sessionStorage.getItem('pb-y')||0;
     addEventListener('pagehide',()=>{if(shown)try{sessionStorage.setItem('pb-y',Math.round(scrollY))}catch{}});
   }catch{}
-  const link=document.createElement('link');link.rel='stylesheet';link.href='css/shop.css';link.media='print'; // for print until it is here: Safari draws nothing, not even the logo, while it waits for a screen style
+  const link=document.createElement('link');link.rel='stylesheet';link.href='css/shop.css?v=e99c75e6';link.media='print'; // for print until it is here: Safari draws nothing, not even the logo, while it waits for a screen style
   link.onload=()=>{link.onload=null;link.media='all';styled();pb.set('css')};link.onerror=pb.fail;document.head.append(link);
   Promise.all([500,600].map(w=>document.fonts.load(w+" 16px 'Chakra Petch'"))).catch(()=>{}).then(()=>pb.set('font'));
   setTimeout(()=>{late=true;core()?show():pb.fail()},8000);
@@ -91,14 +91,14 @@ html.wait{overflow:hidden;--paper:linear-gradient(#0000,#0000)}.wait .bar{height
   }
 })();
 </script>
-<link rel="modulepreload" href="js/app.js">
-<link rel="modulepreload" href="js/cart.js">
-<link rel="modulepreload" href="js/motion.js">
-<link rel="modulepreload" href="js/sheet.js">
-<link rel="modulepreload" href="js/wave.js">
-<link rel="modulepreload" href="js/pencil.js">
-<link rel="modulepreload" href="js/stores/preview.js">
-<link rel="preload" as="fetch" href="data/products.json" crossorigin>
+<link rel="modulepreload" href="js/app.js?v=e99c75e6">
+<link rel="modulepreload" href="js/cart.js?v=e99c75e6">
+<link rel="modulepreload" href="js/motion.js?v=e99c75e6">
+<link rel="modulepreload" href="js/sheet.js?v=e99c75e6">
+<link rel="modulepreload" href="js/wave.js?v=e99c75e6">
+<link rel="modulepreload" href="js/pencil.js?v=e99c75e6">
+<link rel="modulepreload" href="js/stores/preview.js?v=e99c75e6">
+<link rel="preload" as="fetch" href="data/products.json?v=e99c75e6" crossorigin>
 </head>
 <body>
 <div class="backdrop" aria-hidden="true"></div>
@@ -170,6 +170,6 @@ html.wait{overflow:hidden;--paper:linear-gradient(#0000,#0000)}.wait .bar{height
 
 <div id="toast" role="status"></div>
 <button id="up" type="button" aria-label="Back to top"><svg viewBox="0 0 48 48" aria-hidden="true"><linearGradient id="half"><stop offset=".5"/><stop offset=".5" stop-color="#fff"/></linearGradient><path d="M10.5 25 24 11.5 37.5 25M24 12V38" stroke="url(#half)"/></svg></button>
-<script type="module" src="js/app.js" onerror="pb.fail()"></script>
+<script type="module" src="js/app.js?v=e99c75e6" onerror="pb.fail()"></script>
 </body>
 </html>
