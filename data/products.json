@@ -349,7 +349,7 @@
  },
  {
   "id": "talon-glove-blueprint-tee",
-  "name": "Freddy Is Back Tee",
+  "name": "He Is Back Tee",
   "kind": "tee",
   "tone": "black",
   "img": "talon",
@@ -779,7 +779,7 @@
  },
  {
   "id": "citrus-eye-tee",
-  "name": "Citrus Eye Tee",
+  "name": "Vitamin See Tee",
   "kind": "tee",
   "tone": "white",
   "img": "citrus",
@@ -1157,7 +1157,7 @@
  },
  {
   "id": "talon-glove-blueprint-hoodie",
-  "name": "Freddy Is Back Hoodie",
+  "name": "He Is Back Hoodie",
   "kind": "hoodie",
   "tone": "black",
   "img": "h-talon",
@@ -1541,7 +1541,7 @@
  },
  {
   "id": "citrus-eye-hoodie",
-  "name": "Citrus Eye Hoodie",
+  "name": "Vitamin See Hoodie",
   "kind": "hoodie",
   "tone": "white",
   "img": "h-citrus",
