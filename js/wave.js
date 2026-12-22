@@ -2,12 +2,12 @@
 // A narrow strip lies over the page and inverts what is between the straight line and the moving one,
 // so the ground, the logo, the letters and the captions change colour exactly along the curve.
 // Garments stay in front of it. It is there only while the line moves; at rest nothing is left of it.
-import {lite,janky,forced} from './motion.js?v=6350220a';
+import {lite,janky,forced} from './motion.js?v=ae4d8f34';
 const STEP=20;                          // px between points
 const SPEED=170,PULL=7.5,DAMP=2.5,SOFT=4; // px/s along the line (slow: the ripple stays local), spring to the centre, decay, smoothing
 const EASE=.07;                         // s over which a touch is handed to the line, so it never jerks
 const MAXPART=.05,TOUCHMAX=.13;         // widest swing, part of the column; an ordinary crossing gives 3 to 4%. On a touch screen it is wider (at most 64 px)
-const NEAR=60;                          // px beside the line where a touch or a click plucks it
+const NEAR=60;                          // px beside the line where a click plucks it; a touch does it from anywhere
 const smooth=t=>{t=Math.min(1,Math.max(0,t));return t*t*(3-2*t)};
 
 export function wave(shop,early){             // early: the string of the loading screen in index.html, perhaps still moving
@@ -16,7 +16,7 @@ export function wave(shop,early){             // early: the string of the loadin
   let line=0,W=0,H=0,mid=0,max=0,left=0,wide=0,dpr=1,bar=52,ends=0; // ends: rows in the whole page
   let toL=[],toR=[];                    // how far the line may swing left / right at each row of the page
   let old=null,since=0,fresh=false;     // while new limits are eased in: the limits before, when it began, and whether the wave came from the loading screen
-  let x0=0,u=new Float32Array(0),v=u,f=u,base=0,raf=0,last=0,rest=0,off=false,times=[];
+  let x0=0,u=new Float32Array(0),v=u,f=u,base=0,raf=0,last=0,rest=0,off=false,slow=0,times=[];
 
   /* ---- room for the line, read once per layout ---- */
   const shapes=new WeakMap,probe=Object.assign(document.createElement('canvas'),{width:48,height:48}).getContext('2d',{willReadFrequently:true});
@@ -83,7 +83,7 @@ export function wave(shop,early){             // early: the string of the loadin
     raf=0;const d=last?t-last:16.7;last=t;
     if(off||lite())return stop();
     if(d<250)times.push(d);
-    if(times.length>=90){if(!forced&&janky(times)){off=true;return stop()}times=times.slice(-45)} // too much for this device: the line stays straight
+    if(times.length>=90){if(!forced&&janky(times)){off=++slow>2;return stop()}times=times.slice(-45)} // too much for this device: this wave ends, after the third time the line stays straight
     place();rest+=Math.min(d,50)/1000;
     for(;rest>=1/120;rest-=1/120)step(1/120);
     draw()?raf=requestAnimationFrame(frame):stop();
@@ -127,11 +127,20 @@ export function wave(shop,early){             // early: the string of the loadin
     wake();
   }
 
-  // A touch or a click near the line: a short run of sine waves around the finger, which then spreads and dies out.
+  // The row nearest to a finger where the line can swing visibly: beside a sleeve or at the crossing of a figure 8 it hardly can,
+  // and behind the triangle at the bottom nobody sees it.
+  function roomy(y){
+    const lo=Math.ceil((scrollY+bar+40)/STEP),hi=Math.min(ends,Math.floor((scrollY+H-(scrollY>H*.9?95:30))/STEP)),at=(y+scrollY)/STEP;let best=-1,most=0;
+    for(let i=lo;i<=hi;i++){const s=Math.min(max*.5,toL[i],toR[i])-Math.abs(i-at)*.4;if(Math.min(toL[i],toR[i])>4&&(best<0||s>most)){best=i;most=s}}
+    return best<0?null:best*STEP-scrollY;
+  }
+
+  // A touch anywhere or a click near the line: a short run of sine waves around the finger, which then spreads and dies out.
   // It only listens, so scrolling and taps go on as usual, also when the touch becomes a scroll.
   let turn=1,plucked=0;
-  function pluck(cx,y,t){
-    if(idle()||Math.abs(cx-x0-mid)>NEAR||y<bar)return;
+  function pluck(cx,y,t,touch){
+    if(idle()||!touch&&(Math.abs(cx-x0-mid)>NEAR||y<bar))return;
+    if(touch&&(y=roomy(y))==null)return; // no line on the screen: About, footer
     place();plucked=t;turn=-turn;const at=(y+scrollY)/STEP-base;
     for(let i=Math.max(1,Math.floor(at-14));i<=Math.min(u.length-2,at+14);i++){const d=(i-at)*STEP;f[i]+=turn*22*Math.sin(d/27+.9)*Math.exp(-((d/95)**2)/2)}
     wake();
@@ -148,7 +157,7 @@ export function wave(shop,early){             // early: the string of the loadin
     }
     side=now;px=x;py=y;pt=t;
   }
-  const first=e=>{side=0;const t=e.touches[0];if(e.touches.length==1)pluck(t.clientX,t.clientY,e.timeStamp);move(t.clientX,t.clientY,e.timeStamp)};
+  const first=e=>{side=0;const t=e.touches[0];if(e.touches.length==1)pluck(t.clientX,t.clientY,e.timeStamp,true);move(t.clientX,t.clientY,e.timeStamp)};
   addEventListener('pointermove',e=>{if(e.pointerType!='touch')move(e.clientX,e.clientY,e.timeStamp)},{passive:true});
   addEventListener('pointerdown',e=>{if(e.pointerType!='touch'&&!e.button)pluck(e.clientX,e.clientY,e.timeStamp)},{passive:true});
   document.documentElement.addEventListener('pointerleave',e=>{if(e.pointerType!='touch')side=0});
