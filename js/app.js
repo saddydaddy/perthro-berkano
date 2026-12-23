@@ -1,9 +1,9 @@
-import * as shop from './stores/shopify.js?v=3bd8001d';
-import * as cart from './cart.js?v=3bd8001d';
-import {lite,start as startMotion} from './motion.js?v=3bd8001d';
-import {sheet} from './sheet.js?v=3bd8001d';
-import {wave} from './wave.js?v=3bd8001d';
-import {pencil} from './pencil.js?v=3bd8001d';
+import * as shop from './stores/shopify.js?v=51549e40';
+import * as cart from './cart.js?v=51549e40';
+import {lite,start as startMotion} from './motion.js?v=51549e40';
+import {sheet} from './sheet.js?v=51549e40';
+import {wave} from './wave.js?v=51549e40';
+import {pencil} from './pencil.js?v=51549e40';
 
 const pb=window.pb;pb.set('code'); // the loading screen in index.html
 const $=s=>document.querySelector(s),root=document.documentElement;
@@ -192,7 +192,7 @@ const mailTo=()=>firm?.email?`<a href="mailto:${esc(firm.email)}">${esc(firm.ema
 function paintInfo(k){
   const ps=a=>a.map(t=>`<p>${t}</p>`).join(''),place=firm?.address?esc(firm.address)+(firm.placeholder?' (placeholder)':''):'to be added';let h='';
   if(policies[k])h=ps(policies[k].text.map(t=>esc(t).replaceAll('{email}',mailTo())));
-  else if(k=='privacy')h=ps(['Your favourites and cart stay on this device.','You pay on Shopify’s checkout. What you enter there is handled as described in the <a href="https://perthroberkano.myshopify.com/policies/privacy-policy">privacy policy of the shop</a>.']);
+  else if(k=='privacy')h=ps(['Your favourites and cart stay on this device.','If you subscribe to the newsletter, your email address is stored at Shopify and used only to send you our news. Every email has a link to unsubscribe.','You pay on Shopify’s checkout. What you enter there is handled as described in the <a href="https://perthroberkano.myshopify.com/policies/privacy-policy">privacy policy of the shop</a>.']);
   else if(k=='contact')h=ps([`Email: ${mailTo()}`,`Address: ${place}`,'These details are placeholders. The real ones are coming.']);
   else if(k=='legal')h=ps([`Shop: ${esc(firm?.shop||'Perthro Berkano Store')}`,`Seller: ${firm?.showName?esc(firm.name):'to be added before opening'}`,'Registration number: to be added before opening',`Address: ${place}`,`Email: ${mailTo()}`,'These details are placeholders. The real ones are coming.']);
   else if(k=='withdraw')h=ps(['In the EU you can withdraw within 14 days of receiving your order. See <a href="#returns">Returns &amp; refunds</a>.','Sign in with the email you ordered with; a code comes by email, no password. Open your order and choose Return, or Cancel if it has not been sent yet. You get a confirmation by email.','If you simply changed your mind, you pay for sending the garment back. If it is faulty, damaged or the wrong one, we pay.'])+`<a class="main" href="${shop.account}">Withdraw from contract here</a>`;
@@ -293,8 +293,15 @@ function company(){
     for(const l of document.querySelectorAll('.social'))l.innerHTML=icons;
   }catch(e){console.error(e)}
 }
-$('#news').addEventListener('submit',e=>{e.preventDefault();const i=$('#email'),good=i.value.trim()&&i.checkValidity();
-  $('#news-note').textContent=good?'Not connected yet. Your email was not sent or saved.':'Please enter a full email address.';if(!good)i.focus()});
+$('#news').addEventListener('submit',async e=>{
+  e.preventDefault();const f=$('#news'),i=$('#email'),b=f.querySelector('button'),say=t=>$('#news-note').textContent=t,mail=i.value.trim();
+  if(b.disabled)return;
+  if(!mail||!i.checkValidity()){say('Please enter a full email address.');i.focus();return}
+  b.disabled=true;say('');b.textContent='Sending';
+  let ok=false;try{ok=await shop.subscribe(mail)}catch(e){console.error(e)}
+  if(!ok){b.disabled=false;b.textContent='Subscribe';say('That did not work. Please try again in a moment.');return}
+  f.classList.add('done');b.textContent='Thank you';const t=document.createElement('b');t.setAttribute('role','status');t.textContent='You are on the list';f.querySelector('.field').append(t);
+});
 
 // the arrow back to the top shows after one screen
 {const up=$('#up');let on=false;const see=()=>{const now=scrollY>innerHeight*.9;if(now!=on)up.classList.toggle('on',on=now)};
@@ -314,7 +321,7 @@ function keepPlace(){
 
 /* ---------- start ---------- */
 try{
-  const json=f=>fetch(`data/${f}.json?v=3bd8001d`).then(r=>r.ok?r.json():null).catch(()=>null);
+  const json=f=>fetch(`data/${f}.json?v=51549e40`).then(r=>r.ok?r.json():null).catch(()=>null);
   [list,policies,firm]=await Promise.all([shop.products(),json('policies').then(p=>p||{}),json('company')]);for(const p of list)byId.set(p.id,p);
   const lead=['line-duck-tee','skeleton-duck-tee'].map(i=>byId.get(i)).filter(Boolean);
   $('#lead').innerHTML=lead.map((p,i)=>card(p,i)).join('');

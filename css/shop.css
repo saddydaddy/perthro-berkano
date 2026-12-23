@@ -80,11 +80,25 @@ html:not(.lite) .pic img{animation:near linear both;animation-timeline:--card;an
 .social svg{width:26px;height:26px;fill:currentColor;display:block}
 .social a:active svg{transform:scale(1.12)}
 footer .social{margin:14px 0 12px}
-#news{margin:4px 0 0}#news label{display:block;margin-bottom:6px;font-size:15px}
-#news div{display:flex;gap:8px}
-#news input{flex:1;min-height:52px;border:1.5px solid #000;border-radius:26px;padding:0 18px;font:inherit;background:#fff;color:#000}
-#news button{min-height:52px;border:0;border-radius:26px;padding:0 20px;background:#000;color:#fff;font-weight:600}
-#news p{margin:10px 0 0;font-size:15px}
+/* the newsletter: address and button are the two halves of the figure 8 of the captions, meeting at its crossing */
+#news{margin:0}#news h2{margin:0 0 26px;font-size:clamp(34px,8.5cqw,68px)}
+.pair{display:flex;height:82px}
+.field{position:relative;flex:1;min-width:0}
+.field svg{position:absolute;inset:0;width:100%;height:82px;fill:none;stroke:#000;stroke-width:1.5;stroke-miterlimit:8;pointer-events:none}.field svg svg{overflow:visible}
+.field rect{width:calc(100% - 75.5px);height:1.5px;fill:#000;stroke:none}
+.field label{position:absolute;left:34px;top:15px;font-size:13px;line-height:1.2}
+.field input{display:block;width:100%;height:82px;padding:26px 38px 6px 34px;border:0;border-radius:41px 0 0 41px;background:none;color:#000;font:inherit;font-size:17px;text-overflow:ellipsis;clip-path:polygon(0 0,calc(100% - 35px) 0,100% 50%,calc(100% - 35px) 100%,0 100%)}
+.field input:focus{outline:none}.field:focus-within svg{stroke-width:3}.field:focus-within rect{height:3px}
+.field input::placeholder{color:#767676;opacity:1}
+.field input:-webkit-autofill{-webkit-text-fill-color:#000;-webkit-box-shadow:inset 0 0 0 99px #fdfdfd;transition:background-color 99999s} /* no yellow from the browser */
+.pair button{flex:none;min-width:148px;border:0;padding:0 30px 0 44px;background:#000;color:#fff;font-size:17px;font-weight:600;border-radius:0 41px 41px 0;clip-path:polygon(35px 0,100% 0,100% 100%,35px 100%,0 50%)}
+.pair button:disabled{cursor:default}.pair button:focus-visible{text-decoration:underline;outline:none}
+#news #news-note{margin:14px 0 0;font-weight:600}#news #news-note:empty{display:none}
+#news .small{margin:14px 0 0;font-size:15px}#news .small a{text-decoration:underline;text-underline-offset:3px}
+#news.done .field label,#news.done .field input{visibility:hidden}
+.field b{position:absolute;inset:0 38px 0 34px;display:flex;align-items:center;font-size:19px;line-height:1.15;font-weight:600;text-wrap:balance}
+@media(prefers-reduced-motion:no-preference){.field b{animation:rise .35s cubic-bezier(.22,1,.36,1)}@keyframes rise{from{opacity:0;transform:translateY(12px)}}}
+@container shop (max-width:460px){.pair button{min-width:126px;font-size:16px;padding:0 20px 0 38px}.field label{left:28px}.field input{padding-left:28px;font-size:16px}.field b{left:28px;font-size:17px}}
 
 
 footer{background:var(--paper),#000;color:#fff;padding:90px var(--m) calc(84px + env(safe-area-inset-bottom));position:relative;font-size:15px;line-height:1.4}

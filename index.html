@@ -10,7 +10,7 @@
 <!-- as "fetch", not "font": Safari draws no new frame, so the string stands still, while it preloads a font and waits for a style -->
 <link rel="preload" as="fetch" href="fonts/chakra-petch-500.woff2" crossorigin>
 <link rel="preload" as="fetch" href="fonts/chakra-petch-600.woff2" crossorigin>
-<link rel="preload" as="style" href="css/shop.css?v=3bd8001d">
+<link rel="preload" as="style" href="css/shop.css?v=51549e40">
 <!-- The loading screen. Everything it needs is in this file: the logo as data, the shop name as outlines.
      These rules also place the logo in the finished page, so it can glide there without a jump; css/shop.css does not repeat them.
      Nothing else is visible while <html> has the class "wait". -->
@@ -81,7 +81,7 @@ html.wait{overflow:hidden;--paper:linear-gradient(#0000,#0000)}.wait .bar{height
   // Safari frames whatever a script focuses, also after a touch. So the page itself remembers whether the keyboard or a finger was last.
   addEventListener('keydown',e=>{if(e.key=='Tab'||(e.key=='Enter'||e.key==' ')&&!e.target.closest?.('input,select,textarea'))root.classList.add('keys')},true);
   for(const n of['pointerdown','mousedown','touchstart'])addEventListener(n,()=>root.classList.remove('keys'),{capture:true,passive:true});
-  const link=document.createElement('link');link.rel='stylesheet';link.href='css/shop.css?v=3bd8001d';link.media='print'; // for print until it is here: Safari draws nothing, not even the logo, while it waits for a screen style
+  const link=document.createElement('link');link.rel='stylesheet';link.href='css/shop.css?v=51549e40';link.media='print'; // for print until it is here: Safari draws nothing, not even the logo, while it waits for a screen style
   link.onload=()=>{link.onload=null;link.media='all';faces();styled();pb.set('css')};link.onerror=()=>{faces();pb.fail()};document.head.append(link);
   // the page starts to use the fonts after the style, for the same reason as their preload above
   function faces(){
@@ -105,14 +105,14 @@ html.wait{overflow:hidden;--paper:linear-gradient(#0000,#0000)}.wait .bar{height
   }
 })();
 </script>
-<link rel="modulepreload" href="js/app.js?v=3bd8001d">
-<link rel="modulepreload" href="js/cart.js?v=3bd8001d">
-<link rel="modulepreload" href="js/motion.js?v=3bd8001d">
-<link rel="modulepreload" href="js/sheet.js?v=3bd8001d">
-<link rel="modulepreload" href="js/wave.js?v=3bd8001d">
-<link rel="modulepreload" href="js/pencil.js?v=3bd8001d">
-<link rel="modulepreload" href="js/stores/preview.js?v=3bd8001d">
-<link rel="preload" as="fetch" href="data/products.json?v=3bd8001d" crossorigin>
+<link rel="modulepreload" href="js/app.js?v=51549e40">
+<link rel="modulepreload" href="js/cart.js?v=51549e40">
+<link rel="modulepreload" href="js/motion.js?v=51549e40">
+<link rel="modulepreload" href="js/sheet.js?v=51549e40">
+<link rel="modulepreload" href="js/wave.js?v=51549e40">
+<link rel="modulepreload" href="js/pencil.js?v=51549e40">
+<link rel="modulepreload" href="js/stores/preview.js?v=51549e40">
+<link rel="preload" as="fetch" href="data/products.json?v=51549e40" crossorigin>
 </head>
 <body>
 <div class="backdrop" aria-hidden="true"></div>
@@ -201,8 +201,9 @@ html.wait{overflow:hidden;--paper:linear-gradient(#0000,#0000)}.wait .bar{height
 <p>— Perthro Berkano</p>
 </div>
 <div class="words believe">
-<p>Subscribe to the newsletter so you don't miss anything new.</p>
-<form id="news" novalidate><label for="email">Email</label><div><input id="email" type="email" autocomplete="email" inputmode="email" placeholder="you@example.com"><button type="submit">Subscribe</button></div><p id="news-note" role="status"></p></form>
+<form id="news" novalidate><h2>Don’t miss anything&nbsp;new</h2>
+<div class="pair"><div class="field"><svg aria-hidden="true"><path d="M41 .75A40.25 40.25 0 0 0 41 81.25"/><rect x="40.5" y="0"/><rect x="40.5" y="80.5"/><svg x="100%" overflow="visible"><path d="M-36 .75H-35L0 41L-35 81.25H-36"/></svg></svg><label for="email">Your email</label><input id="email" type="email" autocomplete="email" inputmode="email" placeholder="you@example.com" aria-describedby="news-note"></div><button type="submit">Subscribe</button></div>
+<p id="news-note" role="status"></p><p class="small">New drawings and garments, by email. Unsubscribe any time. <a href="#privacy">Privacy</a></p></form>
 </div>
 </section>
 </main>
@@ -243,6 +244,6 @@ html.wait{overflow:hidden;--paper:linear-gradient(#0000,#0000)}.wait .bar{height
 
 <div id="toast" role="status"></div>
 <button id="up" type="button" aria-label="Back to top"></button>
-<script type="module" src="js/app.js?v=3bd8001d" onerror="pb.fail()"></script>
+<script type="module" src="js/app.js?v=51549e40" onerror="pb.fail()"></script>
 </body>
 </html>
