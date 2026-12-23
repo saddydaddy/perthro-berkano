@@ -107,11 +107,25 @@ footer img{display:block;width:100%;height:auto;margin:0 auto 28px}
 .grab{position:sticky;top:0;z-index:3;display:grid;place-items:center;width:100%;height:44px;border:0;background:none;padding:0}
 .grab i{width:44px;height:5px;border-radius:5px;background:#8a8a8a}
 .body{padding:0 0 44px;container:body/inline-size}
+/* back: a small plain triangle that inverts what is under it, the shape of #up lying on its side. The area that takes the tap is larger */
+.back{position:absolute;z-index:4;left:env(safe-area-inset-left);top:0;width:48px;height:48px;padding:0;border:0;background:none;color:#fff;mix-blend-mode:difference;touch-action:manipulation}
+.back::before,.turn::before{content:'';display:block;width:14px;height:24px;margin:auto;background:currentColor;clip-path:polygon(0 50%,100% 0,100% 100%)}
 /* the garment gets all the room that the grab line above and the .deal rows below leave, up to nearly the full width */
 #item{--deal:186px} /* its real height is set in js/app.js */
-.stage{position:relative;display:grid;place-items:center;margin:-10px 8px 0;height:max(230px,min(100vh - 34px - var(--deal),(min(100vw,var(--col)) - 16px)/var(--k)));height:max(230px,min(100svh - 34px - var(--deal),(min(100vw,var(--col)) - 16px)/var(--k)));touch-action:pan-y;cursor:grab}
+.stage{position:relative;margin:-10px 8px 0;height:max(230px,min(100vh - 34px - var(--deal),(min(100vw,var(--col)) - 16px)/var(--k)));height:max(230px,min(100svh - 34px - var(--deal),(min(100vw,var(--col)) - 16px)/var(--k)));touch-action:pan-y;cursor:grab}
 .stage{container-type:size}
-.stage img{grid-area:1/1;display:block;width:min(100cqw,100cqh*var(--k));height:auto;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+/* the photos: the browser's own sideways scroll, one photo a step. The strip is larger than the stage, so the shadow is not cut */
+.strip{--low:40px;position:absolute;inset:-12px -8px calc(-1*var(--low));display:flex;overflow:auto hidden;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none;touch-action:pan-x pan-y}.strip::-webkit-scrollbar{display:none}
+.strip.still{overflow:visible}.strip.still .more{visibility:hidden}
+.slide{flex:0 0 100%;position:relative;display:grid;place-items:center;padding:12px 8px var(--low);scroll-snap-align:center;scroll-snap-stop:always}.many .slide{padding-bottom:calc(var(--low) + 22px)}
+.stage .more img{position:absolute;left:8px;top:24px;width:calc(100% - 16px);height:calc(100% - 24px - var(--low) - 26px);object-fit:contain;opacity:0;transition:opacity .15s}.stage .more img.on{opacity:1}
+.stage .man img,.stage .woman img{height:calc(100% - 24px - var(--low) + 24px);object-position:50% 100%} /* people stand on the edge of the block with the name, which covers the cut */
+.dots,.turn{position:absolute;z-index:2;color:#fff;mix-blend-mode:difference}
+.dots{left:50%;bottom:0;translate:-50% 0;display:flex}.dots button{width:26px;height:26px;padding:0;border:0;background:none;display:grid;place-items:center;touch-action:manipulation}
+.dots button::before{content:'';width:8px;height:8px;border-radius:50%;border:1.5px solid #fff}.dots button[aria-current=true]::before{background:#fff}
+.turn{display:none;top:calc(50% - 40px);width:56px;height:80px;padding:0;border:0;background:none}.prev{left:0}.next{right:0}.next::before{transform:scaleX(-1)}
+@media(hover:hover) and (pointer:fine){.many .turn{display:block}.stage.first .prev,.stage.last .next{display:none}}
+.stage img{grid-area:1/1;display:block;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}.stage .fly,.stage .shade{width:min(100cqw,(100cqh - 22px)*var(--k));height:auto;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 .stage .fly,.info{position:relative;z-index:1}.stage .fly{will-change:transform}.info{padding:0 max(16px,var(--safe))}
 .stage .shade{filter:brightness(0) blur(16px);opacity:.42;transform:translateY(20px)}
 .dark .stage .shade{opacity:.95}
@@ -139,7 +153,7 @@ footer img{display:block;width:100%;height:auto;margin:0 auto 28px}
 .text p{margin:0 0 .8em}
 .chart{width:100%;max-width:340px;margin:6px 0 12px;border-collapse:collapse;font-variant-numeric:tabular-nums}.chart caption{text-align:left;font-weight:600;padding-bottom:4px}.chart th,.chart td{text-align:left;padding:5px 12px 5px 0;border-bottom:1px solid;font-weight:400}.chart th[scope=row],.chart th[scope=col]{font-weight:600}
 
-.cartbody{max-width:760px;margin:auto;padding:0 max(16px,var(--safe)) 60px}
+.cartbody{max-width:760px;margin:auto;padding:8px max(16px,var(--safe)) 60px}
 .cartbody h2{margin:0;font-size:38px;line-height:1.1;font-weight:600}
 .cartbody h3{margin:34px 0 0;font-size:24px;line-height:1.2;font-weight:600}
 .cartbody .sub{margin:4px 0 0;font-size:15px}
@@ -202,12 +216,12 @@ footer .mark{margin:0 auto 20px}
 .eight .in>.like{right:12px}.eight .white .in>.like{left:12px}
 .words{padding:56px max(48px,var(--safe)) 48px;max-width:none}.words.believe{padding-top:0;padding-bottom:72px}
 }
-@media(min-width:760px){.rest .art{height:240px}.scroll{scrollbar-width:thin}.body{padding:0 40px 44px}.cartbody{padding:0 max(32px,var(--safe)) 60px}.sheet .bg{box-shadow:0 0 50px #0006}}
+@media(min-width:760px){.rest .art{height:240px}.scroll{scrollbar-width:thin}.body{padding:0 40px 44px}.cartbody{padding:8px max(32px,var(--safe)) 60px}.sheet .bg{box-shadow:0 0 50px #0006}}
 @media(hover:hover){.card a:hover .cap{text-decoration:underline;text-underline-offset:4px}}
 /* a phone lying on its side: the opened garment on the left, name, price, sizes and Add on the right */
 @media(max-height:500px) and (min-width:520px){
 .body{display:grid;grid-template-columns:1fr 1fr;padding:0 max(16px,var(--safe))}#item .grab{height:40px;margin-bottom:-40px}
-.stage{position:sticky;top:0;margin:0;height:100vh;height:100svh;padding:0}.stage img{width:min(100cqw,(100cqh - 34px)*var(--k))}
+.stage{position:sticky;top:0;margin:0;height:100vh;height:100svh;padding:0}.stage .fly,.stage .shade{width:min(100cqw,(100cqh - 44px)*var(--k))}.strip{inset:0;--low:0px}
 .info{padding:0 0 0 20px}.deal{position:relative;margin:0;padding:44px 0 20px;min-height:100vh;min-height:100svh;align-content:center}.deal::before{display:none}
 .hint{bottom:auto;top:10px;right:0}.info .calm{margin-top:0}.text{padding-bottom:30px}
 .fav.top{display:grid;grid-template-columns:1fr 1fr;column-gap:20px}.fav.top .art{grid-row:1/3;height:calc(100vh - 110px)}.fav.top .n{margin:0;align-self:end}.fav.top .c{align-self:start}

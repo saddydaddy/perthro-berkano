@@ -1,5 +1,5 @@
 // A full-screen sheet that follows the finger down and either springs back or closes.
-import {lite} from './motion.js?v=2e807190';
+import {lite} from './motion.js?v=46205d0e';
 export function sheet(el,onClose){
   const scroll=el.querySelector('.scroll');let x0,y0,mode='',y=0,trail=[];
   const reset=()=>{el.style.transform='';el.classList.remove('drag');y=0};
@@ -35,10 +35,11 @@ export function sheet(el,onClose){
   el.addEventListener('touchcancel',()=>{if(mode=='pull'){trail=[[0,0]];y=0;end(1e9)}mode=''});
   // the same with a mouse, by the garment or the top edge
   let dragged=false;
-  el.addEventListener('pointerdown',e=>{if(e.pointerType!='mouse'||e.button||!e.target.closest('.stage,.grab'))return;
+  el.addEventListener('pointerdown',e=>{if(e.pointerType!='mouse'||e.button||!e.target.closest('.stage,.grab')||e.target.closest('.turn,.dots'))return;
     dragged=false;start(e.clientX,e.clientY,e.timeStamp);
     const mv=e=>{if(move(e.clientX,e.clientY,e.timeStamp)&&y>5)dragged=true},up=e=>{removeEventListener('pointermove',mv);end(e.timeStamp)};
     addEventListener('pointermove',mv);addEventListener('pointerup',up,{once:true})});
+  el.querySelector('.back').addEventListener('click',()=>onClose());
   el.querySelector('.grab').addEventListener('click',()=>{if(dragged){dragged=false;return}onClose()});
   return {el,scroll,reset};
 }

@@ -1,9 +1,9 @@
-import * as shop from './stores/shopify.js?v=2e807190';
-import * as cart from './cart.js?v=2e807190';
-import {lite,start as startMotion} from './motion.js?v=2e807190';
-import {sheet} from './sheet.js?v=2e807190';
-import {wave} from './wave.js?v=2e807190';
-import {pencil} from './pencil.js?v=2e807190';
+import * as shop from './stores/shopify.js?v=46205d0e';
+import * as cart from './cart.js?v=46205d0e';
+import {lite,start as startMotion} from './motion.js?v=46205d0e';
+import {sheet} from './sheet.js?v=46205d0e';
+import {wave} from './wave.js?v=46205d0e';
+import {pencil} from './pencil.js?v=46205d0e';
 
 const pb=window.pb;pb.set('code'); // the loading screen in index.html
 const $=s=>document.querySelector(s),root=document.documentElement;
@@ -44,8 +44,31 @@ let policies={},firm=null;
 
 const item=sheet($('#item'),()=>leave()),panes={cart:sheet($('#cart'),()=>leave()),favourites:sheet($('#favourites'),()=>leave())};
 for(const k in INFO)panes[k]=sheet($('#'+k),()=>leave());
+const stage=$('#item .stage'),strip=$('#item .strip'),dots=$('#item .dots');
 const fly=$('#item .fly'),shade=$('#item .shade'),info=$('#item .info');
 let open=null,size='',source=null,added=false,picked=false,panel='',focusBack=null;
+
+// More photos beside the first one: on a man, on a woman, folded or on a hanger (tools/make-shots.py). They load once the garment has landed.
+// "still": the first photo, nothing cut at the edges of the strip. Used while the garment flies.
+const SHOTS={man:'worn by a man',woman:'worn by a woman',fold:'folded',hanger:'on a hanger'};
+function still(on){strip.classList.toggle('still',on);if(on){strip.scrollLeft=0;mark()}}
+function shots(p){
+  still(true);for(const s of strip.querySelectorAll('.more'))s.remove();
+  const all=p.shots||[];
+  strip.insertAdjacentHTML('beforeend',all.map(k=>`<div class="slide more ${k}"><img alt="${esc(p.name)}, ${SHOTS[k]}" draggable="false" data-src="img/m/${p.img}-${k}.webp"></div>`).join(''));
+  dots.innerHTML=all.length?[0,...all].map((k,i)=>`<button type="button" aria-label="Photo ${i+1}"></button>`).join(''):'';
+  stage.classList.toggle('many',all.length>0);mark();
+}
+function landed(){
+  still(false);
+  for(const i of strip.querySelectorAll('[data-src]')){i.src=i.dataset.src;i.removeAttribute('data-src');i.decode().then(()=>i.classList.add('on')).catch(()=>{})}
+}
+const spot=()=>Math.round(strip.scrollLeft/(strip.clientWidth||1));
+function mark(){const n=spot();[...dots.children].forEach((d,i)=>d.setAttribute('aria-current',i==n));stage.classList.toggle('first',n<1);stage.classList.toggle('last',n>=strip.children.length-1)}
+const turn=n=>strip.scrollTo({left:Math.max(0,Math.min(strip.children.length-1,n))*strip.clientWidth,behavior:lite()?'auto':'smooth'});
+strip.addEventListener('scroll',mark,{passive:true});
+stage.addEventListener('click',e=>{const t=e.target.closest('.turn'),d=e.target.closest('.dots button');if(t)turn(spot()+(t.classList.contains('next')?1:-1));else if(d)turn([...dots.children].indexOf(d))});
+addEventListener('keydown',e=>{if(open&&!panel&&!e.target.closest('input,select')&&(e.key=='ArrowRight'||e.key=='ArrowLeft'))turn(spot()+(e.key=='ArrowRight'?1:-1))});
 
 const chart=p=>`<table class="chart"><caption>Size chart, cm</caption><tr><th scope="col">Size</th><th scope="col">Length</th><th scope="col">Width</th></tr>${p.variants.map(v=>`<tr><th scope="row">${esc(v.size)}</th><td>${v.cm[0]}</td><td>${v.cm[1]}</td></tr>`).join('')}</table><p>Measured flat. Width is from armpit to armpit. Real garments may differ by up to 5 cm.</p>`;
 function fill(p){
@@ -53,7 +76,7 @@ function fill(p){
   size=cart.fav(p.id)?.size||(p.variants.length==1?p.variants[0].size:'');
   item.el.classList.toggle('dark',p.tone=='white');
   for(const i of[fly,shade]){i.width=p.w;i.height=p.h;i.src=source?.currentSrc||small(p)} // the picture already on the wall: nothing to load during the flight
-  fly.parentNode.style.setProperty('--k',p.w/p.h);
+  stage.style.setProperty('--k',p.w/p.h);shots(p);
   fly.alt=p.name;item.scroll.scrollTop=0;
   info.innerHTML=`<div class="deal"><h2 id="item-name">${esc(p.name)}</h2><p class="price"></p><div class="sizes" role="group" aria-label="Size">${p.variants.map(v=>`<button type="button" data-size="${esc(v.size)}"${v.available?'':' disabled'}>${esc(v.size)}</button>`).join('')}</div><div class="buy"><button class="main" type="button" id="add"></button>${like(p)}</div><p class="hint" role="status"></p></div>${CALM}<div class="text">${p.text.map(t=>`<p>${esc(t)}</p>`).join('')}${chart(p)}</div>`;
   paint();
@@ -81,7 +104,7 @@ const room=()=>{const d=info.firstElementChild;if(d&&open)item.el.style.setPrope
 new ResizeObserver(room).observe(info);
 function showItem(p){
   const already=!!open;if(!already)source=source&&source.closest('a').dataset.id==p.id?source:cardOf(p.id,true);fill(p);
-  if(already){room();swapBig(p);return}
+  if(already){room();swapBig(p);landed();return}
   lock(true);item.reset();item.el.hidden=false;room();
   let done=Promise.resolve();
   if(!lite()){
@@ -96,14 +119,14 @@ function showItem(p){
     info.animate([{opacity:0,transform:'translateY(26px)'},{opacity:1,transform:'none'}],{duration:320,delay:250,easing:EASE,fill:'backwards'});
     done=Promise.allSettled(all.map(a=>a.finished));
   }
-  done.then(()=>{if(open==p){swapBig(p);if(!panel)item.scroll.focus({preventScroll:true})}});
+  done.then(()=>{if(open==p){swapBig(p);landed();if(!panel)item.scroll.focus({preventScroll:true})}});
 }
 function swapBig(p){const i=new Image;i.src=big(p);i.decode().then(()=>{if(open==p)fly.src=i.src}).catch(()=>{})}
 
 function hideItem(){
   const p=open;if(!p)return;
   if(picked&&cart.fav(p.id))toast(`Saved to favourites: ${p.name}, ${size}`);
-  open=null;
+  open=null;still(true); // back to the first photo at once: that is the one that flies home
   const back=cardOf(p.id,true)&&(source?.isConnected&&inView(source)?source:cardOf(p.id,true)),old=source;source=null;
   const finish=()=>{old?.classList.remove('away');back?.classList.remove('away');if(!open){item.el.hidden=true;item.reset()}};
   lock(!!panel);
@@ -276,7 +299,7 @@ function keepPlace(){
 
 /* ---------- start ---------- */
 try{
-  const json=f=>fetch(`data/${f}.json?v=2e807190`).then(r=>r.ok?r.json():null).catch(()=>null);
+  const json=f=>fetch(`data/${f}.json?v=46205d0e`).then(r=>r.ok?r.json():null).catch(()=>null);
   [list,policies,firm]=await Promise.all([shop.products(),json('policies').then(p=>p||{}),json('company')]);for(const p of list)byId.set(p.id,p);
   const lead=['line-duck-tee','skeleton-duck-tee'].map(i=>byId.get(i)).filter(Boolean);
   $('#lead').innerHTML=lead.map((p,i)=>card(p,i)).join('');

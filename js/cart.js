@@ -5,7 +5,7 @@ const CART='pb-cart-v1',FAVS='pb-favourites-v1';
 try{for(const[o,n]of[['forgotten-cart-v1',CART],['forgotten-favourites-v1',FAVS]]){const v=localStorage.getItem(o);if(v!==null){if(localStorage.getItem(n)===null)localStorage.setItem(n,v);localStorage.removeItem(o)}}}catch{}
 let lines=[],favs=[],valid=()=>true;const subs=new Set();
 // garments renamed since: old saved lists and old links still find them
-const RENAMED={'forgotten-eye-tee':'eye-tee','forgotten-eye-hoodie':'eye-hoodie'};
+const RENAMED={'forgotten-eye-tee':'eye-tee','forgotten-eye-hoodie':'eye-hoodie','t3r-p-tram-blueprint-tee':'tram-blueprint-tee','t3r-p-tram-blueprint-hoodie':'tram-blueprint-hoodie'};
 export const current=id=>Object.hasOwn(RENAMED,id)?RENAMED[id]:id;
 const load=k=>{try{const v=JSON.parse(localStorage.getItem(k));return Array.isArray(v)?v.map(l=>l&&typeof l.id=='string'?{...l,id:current(l.id)}:l):null}catch{return null}};
 const put=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
