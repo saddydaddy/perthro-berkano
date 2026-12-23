@@ -606,6 +606,76 @@
   ]
  },
  {
+  "id": "s-happens-tee",
+  "name": "Š-Happens Tee",
+  "kind": "tee",
+  "tone": "white",
+  "img": "happens",
+  "w": 934,
+  "h": 916,
+  "shots": [
+   "man",
+   "woman"
+  ],
+  "text": [
+   "Oversized organic high-neck shirt with dropped shoulders and a wide collar.",
+   "100% organic combed ring-spun cotton, 200 g/m². Runs large for many EU shoppers. Made to order.",
+   "Shipped across the EU. Wash inside out at 30°C."
+  ],
+  "variants": [
+   {
+    "size": "S",
+    "price": 29,
+    "available": true,
+    "ref": "64597746712906",
+    "cm": [
+     73,
+     63
+    ]
+   },
+   {
+    "size": "M",
+    "price": 29,
+    "available": true,
+    "ref": "64597746745674",
+    "cm": [
+     75,
+     67
+    ]
+   },
+   {
+    "size": "L",
+    "price": 29,
+    "available": true,
+    "ref": "64597746778442",
+    "cm": [
+     77,
+     71
+    ]
+   },
+   {
+    "size": "XL",
+    "price": 29,
+    "available": true,
+    "ref": "64597746811210",
+    "cm": [
+     80,
+     76
+    ]
+   },
+   {
+    "size": "2XL",
+    "price": 29,
+    "available": true,
+    "ref": "64597746843978",
+    "cm": [
+     82.5,
+     81
+    ]
+   }
+  ]
+ },
+ {
   "id": "eye-tee",
   "name": "Eye Tee",
   "kind": "tee",
