@@ -129,6 +129,8 @@ footer img{display:block;width:100%;height:auto;margin:0 auto 28px}
 .stage .shade{filter:brightness(0) blur(16px);opacity:.42;transform:translateY(20px)}
 .dark .stage .shade{opacity:.95}
 .lite .shade{display:none}
+/* sold out: the garment is see-through, at 70% opacity, the same on the wall, opened and in favourites */
+.gone .pic,.gone .stage .fly,.gone .art img{opacity:.7}.gone .stage .shade{display:none}
 /* name, price, sizes and Add in one block that never leaves the screen */
 .deal{position:sticky;bottom:0;z-index:2;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;margin:0 calc(-1*max(16px,var(--safe)));padding:12px max(16px,var(--safe)) calc(12px + env(safe-area-inset-bottom))}
 .deal::before{content:'';position:absolute;z-index:-1;inset:0;background:var(--paper),#fff;-webkit-mask:linear-gradient(#0000,#000 26px);mask:linear-gradient(#0000,#000 26px)} /* soft top: the garment's shadow is not cut */

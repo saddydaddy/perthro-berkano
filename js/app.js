@@ -1,9 +1,9 @@
-import * as shop from './stores/shopify.js?v=ce26420c';
-import * as cart from './cart.js?v=ce26420c';
-import {lite,start as startMotion} from './motion.js?v=ce26420c';
-import {sheet} from './sheet.js?v=ce26420c';
-import {wave} from './wave.js?v=ce26420c';
-import {pencil} from './pencil.js?v=ce26420c';
+import * as shop from './stores/shopify.js?v=3bd8001d';
+import * as cart from './cart.js?v=3bd8001d';
+import {lite,start as startMotion} from './motion.js?v=3bd8001d';
+import {sheet} from './sheet.js?v=3bd8001d';
+import {wave} from './wave.js?v=3bd8001d';
+import {pencil} from './pencil.js?v=3bd8001d';
 
 const pb=window.pb;pb.set('code'); // the loading screen in index.html
 const $=s=>document.querySelector(s),root=document.documentElement;
@@ -24,7 +24,7 @@ const variant=(p,size)=>p.variants.find(v=>v.size==size);
 /* ---------- the wall of garments ---------- */
 // Half of the thin figure 8 around a pair of captions: outer curve, two straight lines, diagonals to the border (white is mirrored in the CSS)
 const LOOP='<svg class="loop" aria-hidden="true"><path d="M41 .75A40.25 40.25 0 0 0 41 81.25"/><rect x="40.5" y="0"/><rect x="40.5" y="80.5"/><svg x="100%" overflow="visible"><path d="M-36 .75H-35L0 41L-35 81.25H-36"/></svg></svg>';
-const card=(p,i,solo=false)=>`<li class="card ${p.tone}${solo?' solo':''}"><div class="in"><a href="#${p.id}" data-id="${p.id}"><span class="pic"><img src="${small(p)}" srcset="${small(p)} 560w, ${big(p)} ${p.w}w" sizes="(pointer:coarse) 47vw, (max-height:500px) 47vw, min(47vw, max(164px, 80vh - 174px))" alt="" width="${p.w}" height="${p.h}" decoding="async" draggable="false"${i>3?' loading="lazy"':''}></span><span class="cap"><span>${esc(p.name)}</span><b>${gone(p)?'Sold out':money(from(p))}</b>${LOOP}</span></a>${like(p)}</div></li>`;
+const card=(p,i,solo=false)=>`<li class="card ${p.tone}${solo?' solo':''}${gone(p)?' gone':''}"><div class="in"><a href="#${p.id}" data-id="${p.id}"><span class="pic"><img src="${small(p)}" srcset="${small(p)} 560w, ${big(p)} ${p.w}w" sizes="(pointer:coarse) 47vw, (max-height:500px) 47vw, min(47vw, max(164px, 80vh - 174px))" alt="" width="${p.w}" height="${p.h}" decoding="async" draggable="false"${i>3?' loading="lazy"':''}></span><span class="cap"><span>${esc(p.name)}</span><b>${gone(p)?'Sold out':money(from(p))}</b>${LOOP}</span></a>${like(p)}</div></li>`;
 // always two in a row: black on the left, white on the right
 function wall(el,items){
   items=[...items.filter(p=>!gone(p)),...items.filter(gone)]; // what can be bought comes first
@@ -89,7 +89,7 @@ const chart=p=>`<table class="chart"><caption>Size chart, cm</caption><tr><th sc
 function fill(p){
   open=p;added=false;picked=false;
   size=cart.fav(p.id)?.size||(p.variants.length==1?p.variants[0].size:'');
-  item.el.classList.toggle('dark',p.tone=='white');
+  item.el.classList.toggle('dark',p.tone=='white');item.el.classList.toggle('gone',gone(p));
   for(const i of[fly,shade]){i.width=p.w;i.height=p.h;i.src=source?.currentSrc||small(p)} // the picture already on the wall: nothing to load during the flight
   stage.style.setProperty('--k',p.w/p.h);shots(p);
   fly.alt=p.name;item.scroll.scrollTop=0;
@@ -149,7 +149,7 @@ function hideItem(){
   if(back){
     const f=fly.getBoundingClientRect(),t=drawn(back,p),c=fly.cloneNode();
     if(old&&old!=back)old.classList.remove('away');back.classList.add('away');
-    c.className='clone';c.alt='';c.style.cssText=`width:${f.width}px;height:${f.height}px`;document.body.append(c);fly.style.visibility='hidden';
+    c.className='clone';c.alt='';c.style.cssText=`width:${f.width}px;height:${f.height}px;opacity:${getComputedStyle(fly).opacity}`;document.body.append(c);fly.style.visibility='hidden';
     c.animate([{transform:`translate(${f.left}px,${f.top}px)`},{transform:`translate(${t.x}px,${t.y}px) scale(${t.w/f.width})`}],{...FLY,fill:'forwards'}).finished.catch(()=>{}).then(()=>{back.classList.remove('away');requestAnimationFrame(()=>c.remove())});
     item.el.animate([{opacity:1},{opacity:0}],{duration:200,easing:'ease-out',fill:'forwards'}).finished.catch(()=>{}).then(a=>{fly.style.visibility='';if(!open){item.el.hidden=true;item.reset()}a?.cancel()});
   }else slideAway(item,()=>{finish()});
@@ -169,7 +169,7 @@ const row=l=>{const p=byId.get(l.id),v=variant(p,l.size);
   return `<div class="line" data-id="${l.id}" data-size="${esc(l.size)}"><a class="th ${p.tone}" href="#${p.id}" aria-label="Open ${esc(p.name)}">${pic(p)}</a><div><div class="n"><a href="#${p.id}">${esc(p.name)}</a><b>${money(v.price*l.qty)}</b></div><div class="c"><select aria-label="Size of ${esc(p.name)}">${sizes(p,l.size)}</select><span class="q"><button type="button" data-do="less" aria-label="One less ${esc(p.name)}">−</button><output>${l.qty}</output><button type="button" data-do="more" aria-label="One more ${esc(p.name)}">+</button></span></div></div></div>`};
 // every favourite has its own Add; nothing adds them all at once
 const favCard=(f,i)=>{const p=byId.get(f.id),there=cart.inBag(f.id,f.size);
-  return `<article class="fav${i?'':' top'}" data-id="${p.id}"><a class="art ${p.tone}" href="#${p.id}" aria-label="Open ${esc(p.name)}">${pic(p)}</a><div class="n"><a href="#${p.id}">${esc(p.name)}<b>${gone(p)?'Sold out':money(variant(p,f.size)?.price??from(p))}</b></a>${like(p)}</div>${gone(p)?'':`<div class="c"><select aria-label="Size of ${esc(p.name)}">${f.size?'':'<option value="">Size</option>'}${sizes(p,f.size)}</select><button type="button" data-do="${there?'open':'add'}"${there?' class="done"':''} aria-label="${there?`View cart, ${esc(p.name)} is in it`:`Add to cart: ${esc(p.name)}`}">${there?'View cart':'Add to cart'}</button></div>`}</article>`};
+  return `<article class="fav${i?'':' top'}${gone(p)?' gone':''}" data-id="${p.id}"><a class="art ${p.tone}" href="#${p.id}" aria-label="Open ${esc(p.name)}">${pic(p)}</a><div class="n"><a href="#${p.id}">${esc(p.name)}<b>${gone(p)?'Sold out':money(variant(p,f.size)?.price??from(p))}</b></a>${like(p)}</div>${gone(p)?'':`<div class="c"><select aria-label="Size of ${esc(p.name)}">${f.size?'':'<option value="">Size</option>'}${sizes(p,f.size)}</select><button type="button" data-do="${there?'open':'add'}"${there?' class="done"':''} aria-label="${there?`View cart, ${esc(p.name)} is in it`:`Add to cart: ${esc(p.name)}`}">${there?'View cart':'Add to cart'}</button></div>`}</article>`};
 function paintAll(){
   const n=cart.count(),fs=cart.favourites();
   $('#count').textContent=`(${n})`;$('#favs').textContent=fs.length;
@@ -314,7 +314,7 @@ function keepPlace(){
 
 /* ---------- start ---------- */
 try{
-  const json=f=>fetch(`data/${f}.json?v=ce26420c`).then(r=>r.ok?r.json():null).catch(()=>null);
+  const json=f=>fetch(`data/${f}.json?v=3bd8001d`).then(r=>r.ok?r.json():null).catch(()=>null);
   [list,policies,firm]=await Promise.all([shop.products(),json('policies').then(p=>p||{}),json('company')]);for(const p of list)byId.set(p.id,p);
   const lead=['line-duck-tee','skeleton-duck-tee'].map(i=>byId.get(i)).filter(Boolean);
   $('#lead').innerHTML=lead.map((p,i)=>card(p,i)).join('');
