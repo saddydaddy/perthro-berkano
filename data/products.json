@@ -352,7 +352,7 @@
   "w": 844,
   "h": 926,
   "text": [
-   "A white-line technical drawing of a Tatra T3R.P tram, route 12 Lehovec, car 8375.",
+   "A white-line technical drawing of a T3R.P tram, route 12 Lehovec, car 8375.",
    "Printed on demand on a soft organic cotton Creator 2.0 tee with a classic unisex fit.",
    "Shipped across the EU. Wash inside out at 30°C."
   ],
@@ -432,102 +432,6 @@
     "price": 29,
     "available": true,
     "ref": "64540830040394",
-    "cm": [
-     84,
-     77.5
-    ]
-   }
-  ]
- },
- {
-  "id": "talon-glove-blueprint-tee",
-  "name": "He Is Back Tee",
-  "kind": "tee",
-  "tone": "black",
-  "img": "talon",
-  "w": 844,
-  "h": 926,
-  "text": [
-   "A mirrored schematic of a reinforced talon glove with blade callouts, rivets and grid.",
-   "Printed on demand on a soft organic cotton Creator 2.0 tee with a classic unisex fit.",
-   "Shipped across the EU. Wash inside out at 30°C."
-  ],
-  "variants": [
-   {
-    "size": "S",
-    "price": 29,
-    "available": true,
-    "ref": "64540840460618",
-    "cm": [
-     69,
-     49.5
-    ]
-   },
-   {
-    "size": "M",
-    "price": 29,
-    "available": true,
-    "ref": "64540840493386",
-    "cm": [
-     73,
-     53.5
-    ]
-   },
-   {
-    "size": "L",
-    "price": 29,
-    "available": true,
-    "ref": "64540840526154",
-    "cm": [
-     75,
-     56.5
-    ]
-   },
-   {
-    "size": "XL",
-    "price": 29,
-    "available": true,
-    "ref": "64540840558922",
-    "cm": [
-     77,
-     59.5
-    ]
-   },
-   {
-    "size": "2XL",
-    "price": 29,
-    "available": true,
-    "ref": "64540840591690",
-    "cm": [
-     79,
-     63.5
-    ]
-   },
-   {
-    "size": "3XL",
-    "price": 29,
-    "available": true,
-    "ref": "64540840624458",
-    "cm": [
-     81,
-     67.5
-    ]
-   },
-   {
-    "size": "4XL",
-    "price": 29,
-    "available": true,
-    "ref": "64540840657226",
-    "cm": [
-     83,
-     72.5
-    ]
-   },
-   {
-    "size": "5XL",
-    "price": 29,
-    "available": true,
-    "ref": "64540840689994",
     "cm": [
      84,
      77.5
@@ -915,72 +819,6 @@
     "cm": [
      84,
      77.5
-    ]
-   }
-  ]
- },
- {
-  "id": "s-happens-tee",
-  "name": "Š-Happens Tee",
-  "kind": "tee",
-  "tone": "white",
-  "img": "happens",
-  "w": 933,
-  "h": 915,
-  "text": [
-   "Oversized organic high-neck shirt with dropped shoulders and a wide collar.",
-   "100% organic combed ring-spun cotton, 200 g/m². Runs large for many EU shoppers. Made to order.",
-   "Shipped across the EU. Wash inside out at 30°C."
-  ],
-  "variants": [
-   {
-    "size": "S",
-    "price": 29,
-    "available": true,
-    "ref": "64597746712906",
-    "cm": [
-     73,
-     63
-    ]
-   },
-   {
-    "size": "M",
-    "price": 29,
-    "available": true,
-    "ref": "64597746745674",
-    "cm": [
-     75,
-     67
-    ]
-   },
-   {
-    "size": "L",
-    "price": 29,
-    "available": true,
-    "ref": "64597746778442",
-    "cm": [
-     77,
-     71
-    ]
-   },
-   {
-    "size": "XL",
-    "price": 29,
-    "available": true,
-    "ref": "64597746811210",
-    "cm": [
-     80,
-     76
-    ]
-   },
-   {
-    "size": "2XL",
-    "price": 29,
-    "available": true,
-    "ref": "64597746843978",
-    "cm": [
-     82.5,
-     81
     ]
    }
   ]
@@ -1474,7 +1312,7 @@
   "w": 717,
   "h": 928,
   "text": [
-   "A white-line technical drawing of a Tatra T3R.P tram, route 12 Lehovec, car 8375.",
+   "A white-line technical drawing of a T3R.P tram, route 12 Lehovec, car 8375.",
    "Printed on demand on a heavy blend hoodie with a soft fleece interior, pouch pocket and classic unisex fit.",
    "Shipped across the EU. Wash inside out at 30°C."
   ],
@@ -1554,102 +1392,6 @@
     "price": 47,
     "available": true,
     "ref": "64540917334346",
-    "cm": [
-     86.5,
-     86.5
-    ]
-   }
-  ]
- },
- {
-  "id": "talon-glove-blueprint-hoodie",
-  "name": "He Is Back Hoodie",
-  "kind": "hoodie",
-  "tone": "black",
-  "img": "h-talon",
-  "w": 717,
-  "h": 928,
-  "text": [
-   "A mirrored schematic of a reinforced talon glove with blade callouts, rivets and grid.",
-   "Printed on demand on a heavy blend hoodie with a soft fleece interior, pouch pocket and classic unisex fit.",
-   "Shipped across the EU. Wash inside out at 30°C."
-  ],
-  "variants": [
-   {
-    "size": "S",
-    "price": 47,
-    "available": true,
-    "ref": "64540928737610",
-    "cm": [
-     68.5,
-     51
-    ]
-   },
-   {
-    "size": "M",
-    "price": 47,
-    "available": true,
-    "ref": "64540928770378",
-    "cm": [
-     71,
-     56
-    ]
-   },
-   {
-    "size": "L",
-    "price": 47,
-    "available": true,
-    "ref": "64540928803146",
-    "cm": [
-     73.5,
-     61
-    ]
-   },
-   {
-    "size": "XL",
-    "price": 47,
-    "available": true,
-    "ref": "64540928835914",
-    "cm": [
-     76,
-     66
-    ]
-   },
-   {
-    "size": "2XL",
-    "price": 47,
-    "available": true,
-    "ref": "64540928868682",
-    "cm": [
-     78.5,
-     71
-    ]
-   },
-   {
-    "size": "3XL",
-    "price": 47,
-    "available": true,
-    "ref": "64540928901450",
-    "cm": [
-     81.5,
-     76
-    ]
-   },
-   {
-    "size": "4XL",
-    "price": 47,
-    "available": true,
-    "ref": "64540928934218",
-    "cm": [
-     84,
-     81.5
-    ]
-   },
-   {
-    "size": "5XL",
-    "price": 47,
-    "available": true,
-    "ref": "64540928966986",
     "cm": [
      86.5,
      86.5
