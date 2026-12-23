@@ -1,9 +1,9 @@
-import * as shop from './stores/preview.js?v=2509fbe1';
-import * as cart from './cart.js?v=2509fbe1';
-import {lite,start as startMotion} from './motion.js?v=2509fbe1';
-import {sheet} from './sheet.js?v=2509fbe1';
-import {wave} from './wave.js?v=2509fbe1';
-import {pencil} from './pencil.js?v=2509fbe1';
+import * as shop from './stores/shopify.js?v=0a66a3ef';
+import * as cart from './cart.js?v=0a66a3ef';
+import {lite,start as startMotion} from './motion.js?v=0a66a3ef';
+import {sheet} from './sheet.js?v=0a66a3ef';
+import {wave} from './wave.js?v=0a66a3ef';
+import {pencil} from './pencil.js?v=0a66a3ef';
 
 const pb=window.pb;pb.set('code'); // the loading screen in index.html
 const $=s=>document.querySelector(s),root=document.documentElement;
@@ -153,9 +153,9 @@ const mailTo=()=>firm?.email?`<a href="mailto:${esc(firm.email)}">${esc(firm.ema
 function paintInfo(k,data){
   const ps=a=>a.map(t=>`<p>${t}</p>`).join(''),place=firm?.address?esc(firm.address)+(firm.placeholder?' (placeholder)':''):'to be added';let h='';
   if(policies[k])h=ps(policies[k].text.map(t=>esc(t).replaceAll('{email}',mailTo())));
-  else if(k=='privacy')h=ps(['The full privacy policy comes with the opening of the shop.','This preview does not send anything you type. Your favourites and cart stay on this device.']);
-  else if(k=='contact')h=ps([`Email: ${mailTo()}`,`Address: ${place}`,'These details are placeholders. The real ones will be here before the shop opens.']);
-  else if(k=='legal')h=ps([`Shop: ${esc(firm?.shop||'Perthro Berkano Store')}`,`Seller: ${firm?.showName?esc(firm.name):'to be added before opening'}`,'Registration number: to be added before opening',`Address: ${place}`,`Email: ${mailTo()}`,'These details are placeholders. Nothing can be bought here yet.']);
+  else if(k=='privacy')h=ps(['Your favourites and cart stay on this device.','You pay on Shopify’s checkout. What you enter there is handled as described in the <a href="https://perthroberkano.myshopify.com/policies/privacy-policy">privacy policy of the shop</a>.']);
+  else if(k=='contact')h=ps([`Email: ${mailTo()}`,`Address: ${place}`,'These details are placeholders. The real ones are coming.']);
+  else if(k=='legal')h=ps([`Shop: ${esc(firm?.shop||'Perthro Berkano Store')}`,`Seller: ${firm?.showName?esc(firm.name):'to be added before opening'}`,'Registration number: to be added before opening',`Address: ${place}`,`Email: ${mailTo()}`,'These details are placeholders. The real ones are coming.']);
   else if(k=='withdraw'){
     const row=(n,l,t,a)=>`<label>${l}<input name="${n}" type="${t}" autocomplete="${a}" required maxlength="120" value="${esc(data?.[n]||'')}"></label>`;
     h=(data?.done?'<p role="status"><b>Not connected yet.</b> Nothing was sent.</p>'
@@ -282,7 +282,7 @@ function keepPlace(){
 
 /* ---------- start ---------- */
 try{
-  const json=f=>fetch(`data/${f}.json?v=2509fbe1`).then(r=>r.ok?r.json():null).catch(()=>null);
+  const json=f=>fetch(`data/${f}.json?v=0a66a3ef`).then(r=>r.ok?r.json():null).catch(()=>null);
   [list,policies,firm]=await Promise.all([shop.products(),json('policies').then(p=>p||{}),json('company')]);for(const p of list)byId.set(p.id,p);
   const lead=['heavyweight-long-sleeve','skeleton-duck-tee'].map(i=>byId.get(i)).filter(Boolean);
   $('#lead').innerHTML=lead.map((p,i)=>card(p,i)).join('');
