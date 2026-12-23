@@ -1,9 +1,9 @@
-import * as shop from './stores/shopify.js?v=60e1c3be';
-import * as cart from './cart.js?v=60e1c3be';
-import {lite,start as startMotion} from './motion.js?v=60e1c3be';
-import {sheet} from './sheet.js?v=60e1c3be';
-import {wave} from './wave.js?v=60e1c3be';
-import {pencil} from './pencil.js?v=60e1c3be';
+import * as shop from './stores/shopify.js?v=6cb840fe';
+import * as cart from './cart.js?v=6cb840fe';
+import {lite,start as startMotion} from './motion.js?v=6cb840fe';
+import {sheet} from './sheet.js?v=6cb840fe';
+import {wave} from './wave.js?v=6cb840fe';
+import {pencil} from './pencil.js?v=6cb840fe';
 
 const pb=window.pb;pb.set('code'); // the loading screen in index.html
 const $=s=>document.querySelector(s),root=document.documentElement;
@@ -39,7 +39,7 @@ function wall(el,items){
 const INFO={returns:'Returns & refunds',shipping:'Shipping',terms:'Terms',privacy:'Privacy',contact:'Contact',legal:'Legal notice',withdraw:'Withdraw from a contract'};
 for(const k in INFO){const n=$('#cart').cloneNode(true);n.id=k;n.classList.add('info-sheet');n.setAttribute('aria-labelledby',k+'-name');$('#favourites').after(n)}
 $('#policies').innerHTML=Object.entries(INFO).map(([k,t])=>`${k=='legal'?'<i></i>':''}<a href="#${k}">${esc(t)}</a>`).join(''); // <i>: the second row begins here on a computer
-const CALM='<p class="calm"><a href="#returns">14-day returns</a> in the EU. Made to order, usually <a href="#shipping">sent in 2–7 business days</a>. <a href="#shipping">Shipping</a> calculated at checkout.</p>';
+const CALM='<p class="calm"><a href="#returns">14-day returns</a> in the EU. Made to order, usually <a href="#shipping">sent in 2–7 business days</a>. <a href="#shipping">Free shipping</a> in the EU.</p>';
 let policies={},firm=null;
 
 const item=sheet($('#item'),()=>leave()),panes={cart:sheet($('#cart'),()=>leave()),favourites:sheet($('#favourites'),()=>leave())};
@@ -51,7 +51,10 @@ let open=null,size='',source=null,added=false,picked=false,panel='',focusBack=nu
 // More photos beside the first one: on a man, on a woman, folded or on a hanger (tools/make-shots.py). They load once the garment has landed.
 // "still": the first photo, nothing cut at the edges of the strip. Used while the garment flies.
 const SHOTS={man:'worn by a man',woman:'worn by a woman',fold:'folded',hanger:'on a hanger'};
-function still(on){strip.classList.toggle('still',on);if(on){strip.scrollLeft=0;mark()}}
+// The browser remembers how far the strip was scrolled when it stops being scrollable or visible, and brings that back later:
+// so it goes to the first photo while it still scrolls, and once more when it scrolls again.
+const first=()=>{aim=null;strip.scrollTo({left:0,behavior:'instant'})};
+function still(on){if(on)first();strip.classList.toggle('still',on);if(!on)first();mark()}
 function shots(p){
   still(true);for(const s of strip.querySelectorAll('.more'))s.remove();
   const all=p.shots||[];
@@ -63,12 +66,22 @@ function landed(){
   still(false);
   for(const i of strip.querySelectorAll('[data-src]')){i.src=i.dataset.src;i.removeAttribute('data-src');i.decode().then(()=>i.classList.add('on')).catch(()=>{})}
 }
+let aim=null,aimed=0; // the photo an arrow is on its way to
 const spot=()=>Math.round(strip.scrollLeft/(strip.clientWidth||1));
 function mark(){const n=spot();[...dots.children].forEach((d,i)=>d.setAttribute('aria-current',i==n));stage.classList.toggle('first',n<1);stage.classList.toggle('last',n>=strip.children.length-1)}
-const turn=n=>strip.scrollTo({left:Math.max(0,Math.min(strip.children.length-1,n))*strip.clientWidth,behavior:lite()?'auto':'smooth'});
+function turn(n){aim=Math.max(0,Math.min(strip.children.length-1,n));strip.scrollTo({left:aim*strip.clientWidth,behavior:lite()?'instant':'smooth'});clearTimeout(aimed);aimed=setTimeout(()=>aim=null,500)}
+const step=d=>turn((aim??spot())+d);
 strip.addEventListener('scroll',mark,{passive:true});
-stage.addEventListener('click',e=>{const t=e.target.closest('.turn'),d=e.target.closest('.dots button');if(t)turn(spot()+(t.classList.contains('next')?1:-1));else if(d)turn([...dots.children].indexOf(d))});
-addEventListener('keydown',e=>{if(open&&!panel&&!e.target.closest('input,select')&&(e.key=='ArrowRight'||e.key=='ArrowLeft'))turn(spot()+(e.key=='ArrowRight'?1:-1))});
+stage.addEventListener('click',e=>{const t=e.target.closest('.turn'),d=e.target.closest('.dots button');if(t)step(t.classList.contains('next')?1:-1);else if(d)turn([...dots.children].indexOf(d))});
+addEventListener('keydown',e=>{if(open&&!panel&&!e.target.closest('input,select')&&(e.key=='ArrowRight'||e.key=='ArrowLeft'))step(e.key=='ArrowRight'?1:-1)});
+// two fingers sideways on a trackpad: one photo for one move, however long it runs on by itself
+let wheelAt=0,wheelStep=0,wheelWas=0;
+stage.addEventListener('wheel',e=>{
+  const x=e.shiftKey&&!e.deltaX?e.deltaY:e.deltaX,n=Math.abs(x),t=e.timeStamp;if(n<=(e.shiftKey?0:Math.abs(e.deltaY)))return;
+  e.preventDefault();
+  if(n>3&&(t-wheelAt>150||t-wheelStep>450&&n>wheelWas*1.6+6)){step(x>0?1:-1);wheelStep=t}
+  wheelAt=t;wheelWas=n;
+},{passive:false});
 
 const chart=p=>`<table class="chart"><caption>Size chart, cm</caption><tr><th scope="col">Size</th><th scope="col">Length</th><th scope="col">Width</th></tr>${p.variants.map(v=>`<tr><th scope="row">${esc(v.size)}</th><td>${v.cm[0]}</td><td>${v.cm[1]}</td></tr>`).join('')}</table><p>Measured flat. Width is from armpit to armpit. Real garments may differ by up to 5 cm.</p>`;
 function fill(p){
@@ -299,7 +312,7 @@ function keepPlace(){
 
 /* ---------- start ---------- */
 try{
-  const json=f=>fetch(`data/${f}.json?v=60e1c3be`).then(r=>r.ok?r.json():null).catch(()=>null);
+  const json=f=>fetch(`data/${f}.json?v=6cb840fe`).then(r=>r.ok?r.json():null).catch(()=>null);
   [list,policies,firm]=await Promise.all([shop.products(),json('policies').then(p=>p||{}),json('company')]);for(const p of list)byId.set(p.id,p);
   const lead=['line-duck-tee','skeleton-duck-tee'].map(i=>byId.get(i)).filter(Boolean);
   $('#lead').innerHTML=lead.map((p,i)=>card(p,i)).join('');
