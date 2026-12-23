@@ -1,9 +1,9 @@
-import * as shop from './stores/shopify.js?v=6c9bb58c';
-import * as cart from './cart.js?v=6c9bb58c';
-import {lite,start as startMotion} from './motion.js?v=6c9bb58c';
-import {sheet} from './sheet.js?v=6c9bb58c';
-import {wave} from './wave.js?v=6c9bb58c';
-import {pencil} from './pencil.js?v=6c9bb58c';
+import * as shop from './stores/shopify.js?v=1f2eb822';
+import * as cart from './cart.js?v=1f2eb822';
+import {lite,start as startMotion} from './motion.js?v=1f2eb822';
+import {sheet} from './sheet.js?v=1f2eb822';
+import {wave} from './wave.js?v=1f2eb822';
+import {pencil} from './pencil.js?v=1f2eb822';
 
 const pb=window.pb;pb.set('code'); // the loading screen in index.html
 const $=s=>document.querySelector(s),root=document.documentElement;
@@ -47,6 +47,7 @@ for(const k in INFO)panes[k]=sheet($('#'+k),()=>leave());
 const fly=$('#item .fly'),shade=$('#item .shade'),info=$('#item .info');
 let open=null,size='',source=null,added=false,picked=false,panel='',focusBack=null;
 
+const chart=p=>`<table class="chart"><caption>Size chart, cm</caption><tr><th scope="col">Size</th><th scope="col">Length</th><th scope="col">Width</th></tr>${p.variants.map(v=>`<tr><th scope="row">${esc(v.size)}</th><td>${v.cm[0]}</td><td>${v.cm[1]}</td></tr>`).join('')}</table><p>Measured flat. Width is from armpit to armpit. Real garments may differ by up to 5 cm.</p>`;
 function fill(p){
   open=p;added=false;picked=false;
   size=cart.fav(p.id)?.size||(p.variants.length==1?p.variants[0].size:'');
@@ -54,7 +55,7 @@ function fill(p){
   for(const i of[fly,shade]){i.width=p.w;i.height=p.h;i.src=source?.currentSrc||small(p)} // the picture already on the wall: nothing to load during the flight
   fly.parentNode.style.setProperty('--k',p.w/p.h);
   fly.alt=p.name;item.scroll.scrollTop=0;
-  info.innerHTML=`<div class="deal"><h2 id="item-name">${esc(p.name)}</h2><p class="price"></p><div class="sizes" role="group" aria-label="Size">${p.variants.map(v=>`<button type="button" data-size="${esc(v.size)}"${v.available?'':' disabled'}>${esc(v.size)}</button>`).join('')}</div><div class="buy"><button class="main" type="button" id="add"></button>${like(p)}</div><p class="hint" role="status"></p></div>${CALM}<div class="text">${p.text.map(t=>`<p>${esc(t)}</p>`).join('')}</div>`;
+  info.innerHTML=`<div class="deal"><h2 id="item-name">${esc(p.name)}</h2><p class="price"></p><div class="sizes" role="group" aria-label="Size">${p.variants.map(v=>`<button type="button" data-size="${esc(v.size)}"${v.available?'':' disabled'}>${esc(v.size)}</button>`).join('')}</div><div class="buy"><button class="main" type="button" id="add"></button>${like(p)}</div><p class="hint" role="status"></p></div>${CALM}<div class="text">${p.text.map(t=>`<p>${esc(t)}</p>`).join('')}${chart(p)}</div>`;
   paint();
 }
 function paint(){
@@ -156,7 +157,7 @@ function paintInfo(k){
   else if(k=='privacy')h=ps(['Your favourites and cart stay on this device.','You pay on Shopify’s checkout. What you enter there is handled as described in the <a href="https://perthroberkano.myshopify.com/policies/privacy-policy">privacy policy of the shop</a>.']);
   else if(k=='contact')h=ps([`Email: ${mailTo()}`,`Address: ${place}`,'These details are placeholders. The real ones are coming.']);
   else if(k=='legal')h=ps([`Shop: ${esc(firm?.shop||'Perthro Berkano Store')}`,`Seller: ${firm?.showName?esc(firm.name):'to be added before opening'}`,'Registration number: to be added before opening',`Address: ${place}`,`Email: ${mailTo()}`,'These details are placeholders. The real ones are coming.']);
-  else if(k=='withdraw')h=ps(['In the EU you can withdraw within 14 days of receiving your order. See <a href="#returns">Returns &amp; refunds</a>.','Sign in with the email you ordered with; a code comes by email, no password. Open your order and choose Return, or Cancel if it has not been sent yet. You get a confirmation by email.'])+`<a class="main" href="${shop.account}">Withdraw from contract here</a>`;
+  else if(k=='withdraw')h=ps(['In the EU you can withdraw within 14 days of receiving your order. See <a href="#returns">Returns &amp; refunds</a>.','Sign in with the email you ordered with; a code comes by email, no password. Open your order and choose Return, or Cancel if it has not been sent yet. You get a confirmation by email.','If you simply changed your mind, you pay for sending the garment back. If it is faulty, damaged or the wrong one, we pay.'])+`<a class="main" href="${shop.account}">Withdraw from contract here</a>`;
   else h=ps(['This text did not load. Please reload the page.']);
   body[k].innerHTML=`<h2 id="${k}-name">${esc(INFO[k])}</h2><div class="policy">${h}</div>`;
 }
@@ -275,7 +276,7 @@ function keepPlace(){
 
 /* ---------- start ---------- */
 try{
-  const json=f=>fetch(`data/${f}.json?v=6c9bb58c`).then(r=>r.ok?r.json():null).catch(()=>null);
+  const json=f=>fetch(`data/${f}.json?v=1f2eb822`).then(r=>r.ok?r.json():null).catch(()=>null);
   [list,policies,firm]=await Promise.all([shop.products(),json('policies').then(p=>p||{}),json('company')]);for(const p of list)byId.set(p.id,p);
   const lead=['heavyweight-long-sleeve','skeleton-duck-tee'].map(i=>byId.get(i)).filter(Boolean);
   $('#lead').innerHTML=lead.map((p,i)=>card(p,i)).join('');

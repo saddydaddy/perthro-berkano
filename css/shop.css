@@ -137,6 +137,7 @@ footer img{display:block;width:100%;height:auto;margin:0 auto 28px}
 .hint{position:absolute;right:16px;bottom:100%;margin:0;padding:8px 16px;border-radius:20px;background:#000;color:#fff;font-size:15px}.hint:empty{display:none}.dark .hint{background:#fff;color:#000}
 .info .calm{margin-top:14px}.text{margin-top:14px;max-width:62ch;line-height:1.5}
 .text p{margin:0 0 .8em}
+.chart{width:100%;max-width:340px;margin:6px 0 12px;border-collapse:collapse;font-variant-numeric:tabular-nums}.chart caption{text-align:left;font-weight:600;padding-bottom:4px}.chart th,.chart td{text-align:left;padding:5px 12px 5px 0;border-bottom:1px solid;font-weight:400}.chart th[scope=row],.chart th[scope=col]{font-weight:600}
 
 .cartbody{max-width:760px;margin:auto;padding:0 max(16px,var(--safe)) 60px}
 .cartbody h2{margin:0;font-size:38px;line-height:1.1;font-weight:600}
