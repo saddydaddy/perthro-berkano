@@ -1,9 +1,9 @@
-import * as shop from './stores/shopify.js?v=0a66a3ef';
-import * as cart from './cart.js?v=0a66a3ef';
-import {lite,start as startMotion} from './motion.js?v=0a66a3ef';
-import {sheet} from './sheet.js?v=0a66a3ef';
-import {wave} from './wave.js?v=0a66a3ef';
-import {pencil} from './pencil.js?v=0a66a3ef';
+import * as shop from './stores/shopify.js?v=6c9bb58c';
+import * as cart from './cart.js?v=6c9bb58c';
+import {lite,start as startMotion} from './motion.js?v=6c9bb58c';
+import {sheet} from './sheet.js?v=6c9bb58c';
+import {wave} from './wave.js?v=6c9bb58c';
+import {pencil} from './pencil.js?v=6c9bb58c';
 
 const pb=window.pb;pb.set('code'); // the loading screen in index.html
 const $=s=>document.querySelector(s),root=document.documentElement;
@@ -150,23 +150,16 @@ function paintPane(name){
   body.cart.innerHTML=`<h2 id="cart-name">Cart</h2>${bag.length?bag.map(row).join('')+`<p class="sum"><span>Total</span><span>${money(sum)}</span></p>`+(ready?`<div class="panel" role="status"><p><b>Not connected yet.</b> Nothing was ordered or charged.</p><button class="main" type="button" data-do="back">Back to cart</button></div>`:`<button class="main" type="button" data-do="prepare">Checkout</button>`)+CALM:`<p class="sub">Nothing to buy yet.</p>`}${fs?`<button class="second" type="button" data-do="favs">Favourites (${fs})</button>`:''}`;
 }
 const mailTo=()=>firm?.email?`<a href="mailto:${esc(firm.email)}">${esc(firm.email)}</a>`:'<b>[email coming soon]</b>';
-function paintInfo(k,data){
+function paintInfo(k){
   const ps=a=>a.map(t=>`<p>${t}</p>`).join(''),place=firm?.address?esc(firm.address)+(firm.placeholder?' (placeholder)':''):'to be added';let h='';
   if(policies[k])h=ps(policies[k].text.map(t=>esc(t).replaceAll('{email}',mailTo())));
   else if(k=='privacy')h=ps(['Your favourites and cart stay on this device.','You pay on Shopify’s checkout. What you enter there is handled as described in the <a href="https://perthroberkano.myshopify.com/policies/privacy-policy">privacy policy of the shop</a>.']);
   else if(k=='contact')h=ps([`Email: ${mailTo()}`,`Address: ${place}`,'These details are placeholders. The real ones are coming.']);
   else if(k=='legal')h=ps([`Shop: ${esc(firm?.shop||'Perthro Berkano Store')}`,`Seller: ${firm?.showName?esc(firm.name):'to be added before opening'}`,'Registration number: to be added before opening',`Address: ${place}`,`Email: ${mailTo()}`,'These details are placeholders. The real ones are coming.']);
-  else if(k=='withdraw'){
-    const row=(n,l,t,a)=>`<label>${l}<input name="${n}" type="${t}" autocomplete="${a}" required maxlength="120" value="${esc(data?.[n]||'')}"></label>`;
-    h=(data?.done?'<p role="status"><b>Not connected yet.</b> Nothing was sent.</p>'
-      :data?.check?`<p>You want to withdraw from this contract:</p><p>${esc(data.name)}<br>Order ${esc(data.order)}<br>${esc(data.email)}</p><button class="main" type="button" data-step="done">Confirm withdrawal</button><button class="second" type="button" data-step="edit">Change details</button>`
-      :`<p>In the EU you can withdraw within 14 days of receiving your order. See <a href="#returns">Returns &amp; refunds</a>.</p><form>${row('name','Name','text','name')}${row('order','Order number','text','off')}${row('email','Email','email','email')}<button class="main">Continue</button></form>`);
-  }else h=ps(['This text did not load. Please reload the page.']);
+  else if(k=='withdraw')h=ps(['In the EU you can withdraw within 14 days of receiving your order. See <a href="#returns">Returns &amp; refunds</a>.','Sign in with the email you ordered with; a code comes by email, no password. Open your order and choose Return, or Cancel if it has not been sent yet. You get a confirmation by email.'])+`<a class="main" href="${shop.account}">Withdraw from contract here</a>`;
+  else h=ps(['This text did not load. Please reload the page.']);
   body[k].innerHTML=`<h2 id="${k}-name">${esc(INFO[k])}</h2><div class="policy">${h}</div>`;
 }
-{let kept=null;const b=body.withdraw,show=d=>{paintInfo('withdraw',d);panes.withdraw.scroll.scrollTop=0;panes.withdraw.scroll.focus({preventScroll:true})};
- b.addEventListener('submit',e=>{e.preventDefault();kept=Object.fromEntries(new FormData(e.target));show({...kept,check:true})});
- b.addEventListener('click',e=>{const s=e.target.closest('[data-step]')?.dataset.step;if(s=='edit')show(kept);if(s=='done'){kept=null;show({done:true})}})}
 body.cart.addEventListener('click',async e=>{
   const b=e.target.closest('[data-do]');if(!b)return;const d=b.dataset.do;
   if(d=='favs')return go('favourites');
@@ -282,7 +275,7 @@ function keepPlace(){
 
 /* ---------- start ---------- */
 try{
-  const json=f=>fetch(`data/${f}.json?v=0a66a3ef`).then(r=>r.ok?r.json():null).catch(()=>null);
+  const json=f=>fetch(`data/${f}.json?v=6c9bb58c`).then(r=>r.ok?r.json():null).catch(()=>null);
   [list,policies,firm]=await Promise.all([shop.products(),json('policies').then(p=>p||{}),json('company')]);for(const p of list)byId.set(p.id,p);
   const lead=['heavyweight-long-sleeve','skeleton-duck-tee'].map(i=>byId.get(i)).filter(Boolean);
   $('#lead').innerHTML=lead.map((p,i)=>card(p,i)).join('');
