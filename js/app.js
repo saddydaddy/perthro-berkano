@@ -1,9 +1,9 @@
-import * as shop from './stores/preview.js?v=cc8b74e0';
-import * as cart from './cart.js?v=cc8b74e0';
-import {lite,start as startMotion} from './motion.js?v=cc8b74e0';
-import {sheet} from './sheet.js?v=cc8b74e0';
-import {wave} from './wave.js?v=cc8b74e0';
-import {pencil} from './pencil.js?v=cc8b74e0';
+import * as shop from './stores/preview.js?v=2509fbe1';
+import * as cart from './cart.js?v=2509fbe1';
+import {lite,start as startMotion} from './motion.js?v=2509fbe1';
+import {sheet} from './sheet.js?v=2509fbe1';
+import {wave} from './wave.js?v=2509fbe1';
+import {pencil} from './pencil.js?v=2509fbe1';
 
 const pb=window.pb;pb.set('code'); // the loading screen in index.html
 const $=s=>document.querySelector(s),root=document.documentElement;
@@ -282,7 +282,7 @@ function keepPlace(){
 
 /* ---------- start ---------- */
 try{
-  const json=f=>fetch(`data/${f}.json?v=cc8b74e0`).then(r=>r.ok?r.json():null).catch(()=>null);
+  const json=f=>fetch(`data/${f}.json?v=2509fbe1`).then(r=>r.ok?r.json():null).catch(()=>null);
   [list,policies,firm]=await Promise.all([shop.products(),json('policies').then(p=>p||{}),json('company')]);for(const p of list)byId.set(p.id,p);
   const lead=['heavyweight-long-sleeve','skeleton-duck-tee'].map(i=>byId.get(i)).filter(Boolean);
   $('#lead').innerHTML=lead.map((p,i)=>card(p,i)).join('');
