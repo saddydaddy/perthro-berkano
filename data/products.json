@@ -1,5 +1,179 @@
 [
  {
+  "id": "heavyweight-long-sleeve",
+  "name": "Heavyweight Long Sleeve",
+  "kind": "tee",
+  "tone": "black",
+  "img": "long",
+  "w": 831,
+  "h": 958,
+  "shots": [],
+  "text": [
+   "A substantial cotton long sleeve: heavy fabric, relaxed fit.",
+   "8.2 oz carded cotton, preshrunk, with wide neck and cuff ribbing. Made to order.",
+   "Shipped across the EU. Wash inside out at 30°C."
+  ],
+  "variants": [
+   {
+    "size": "S",
+    "price": 53,
+    "available": false,
+    "ref": "64595238781258",
+    "cm": [
+     70.5,
+     52
+    ]
+   },
+   {
+    "size": "M",
+    "price": 53,
+    "available": false,
+    "ref": "64595238814026",
+    "cm": [
+     73.5,
+     56
+    ]
+   },
+   {
+    "size": "L",
+    "price": 53,
+    "available": false,
+    "ref": "64595238846794",
+    "cm": [
+     76,
+     59.5
+    ]
+   },
+   {
+    "size": "XL",
+    "price": 53,
+    "available": false,
+    "ref": "64595238879562",
+    "cm": [
+     79.5,
+     63.5
+    ]
+   },
+   {
+    "size": "2XL",
+    "price": 53,
+    "available": false,
+    "ref": "64595238912330",
+    "cm": [
+     82.5,
+     68
+    ]
+   },
+   {
+    "size": "3XL",
+    "price": 53,
+    "available": false,
+    "ref": "64595238945098",
+    "cm": [
+     85,
+     72
+    ]
+   }
+  ]
+ },
+ {
+  "id": "skeleton-bear-tee",
+  "name": "Dancing Bones Tee",
+  "kind": "tee",
+  "tone": "black",
+  "img": "bear",
+  "w": 844,
+  "h": 926,
+  "shots": [],
+  "text": [
+   "A dancing bear drawn as an X-ray skeleton in clean white lines.",
+   "Printed on demand on a soft organic cotton Creator 2.0 tee with a classic unisex fit.",
+   "Shipped across the EU. Wash inside out at 30°C."
+  ],
+  "variants": [
+   {
+    "size": "S",
+    "price": 33,
+    "available": false,
+    "ref": "64540877652298",
+    "cm": [
+     69,
+     49.5
+    ]
+   },
+   {
+    "size": "M",
+    "price": 33,
+    "available": false,
+    "ref": "64540877685066",
+    "cm": [
+     73,
+     53.5
+    ]
+   },
+   {
+    "size": "L",
+    "price": 33,
+    "available": false,
+    "ref": "64540877717834",
+    "cm": [
+     75,
+     56.5
+    ]
+   },
+   {
+    "size": "XL",
+    "price": 33,
+    "available": false,
+    "ref": "64540877750602",
+    "cm": [
+     77,
+     59.5
+    ]
+   },
+   {
+    "size": "2XL",
+    "price": 33,
+    "available": false,
+    "ref": "64540877783370",
+    "cm": [
+     79,
+     63.5
+    ]
+   },
+   {
+    "size": "3XL",
+    "price": 33,
+    "available": false,
+    "ref": "64540877816138",
+    "cm": [
+     81,
+     67.5
+    ]
+   },
+   {
+    "size": "4XL",
+    "price": 33,
+    "available": false,
+    "ref": "64540877848906",
+    "cm": [
+     83,
+     72.5
+    ]
+   },
+   {
+    "size": "5XL",
+    "price": 33,
+    "available": false,
+    "ref": "64540877881674",
+    "cm": [
+     84,
+     77.5
+    ]
+   }
+  ]
+ },
+ {
   "id": "line-duck-tee",
   "name": "Party Time Tee",
   "kind": "tee",
@@ -96,6 +270,83 @@
     "cm": [
      84,
      77.5
+    ]
+   }
+  ]
+ },
+ {
+  "id": "premium-long-sleeve",
+  "name": "Premium Long Sleeve",
+  "kind": "tee",
+  "tone": "black",
+  "img": "beach",
+  "w": 824,
+  "h": 963,
+  "shots": [],
+  "text": [
+   "Heavy 278 g/m² cotton long sleeve with a relaxed fit and wide ribbing. Enough body to wear as a light sweatshirt.",
+   "Preshrunk carded cotton, side-seamed. Made to order.",
+   "Shipped across the EU. Wash inside out at 30°C."
+  ],
+  "variants": [
+   {
+    "size": "S",
+    "price": 53,
+    "available": false,
+    "ref": "64607987237194",
+    "cm": [
+     70.5,
+     52
+    ]
+   },
+   {
+    "size": "M",
+    "price": 53,
+    "available": false,
+    "ref": "64607987269962",
+    "cm": [
+     73.5,
+     56
+    ]
+   },
+   {
+    "size": "L",
+    "price": 53,
+    "available": false,
+    "ref": "64607987302730",
+    "cm": [
+     76,
+     59.5
+    ]
+   },
+   {
+    "size": "XL",
+    "price": 53,
+    "available": false,
+    "ref": "64607987335498",
+    "cm": [
+     79.5,
+     63.5
+    ]
+   },
+   {
+    "size": "2XL",
+    "price": 53,
+    "available": false,
+    "ref": "64607987368266",
+    "cm": [
+     82.5,
+     68
+    ]
+   },
+   {
+    "size": "3XL",
+    "price": 53,
+    "available": false,
+    "ref": "64607987401034",
+    "cm": [
+     85,
+     72
     ]
    }
   ]
@@ -295,6 +546,156 @@
     "price": 33,
     "available": true,
     "ref": "64540830040394",
+    "cm": [
+     84,
+     77.5
+    ]
+   }
+  ]
+ },
+ {
+  "id": "garment-dyed-long-sleeve",
+  "name": "Acid Tears Long Sleeve",
+  "kind": "tee",
+  "tone": "black",
+  "img": "acid",
+  "w": 992,
+  "h": 916,
+  "shots": [],
+  "text": [
+   "Garment dye gives this heavy long sleeve a washed, personal colour that still feels substantial.",
+   "Ring-spun cotton, relaxed fit, rib cuffs, pre-shrunk. Made to order.",
+   "Shipped across the EU. Wash inside out at 30°C."
+  ],
+  "variants": [
+   {
+    "size": "S",
+    "price": 67,
+    "available": false,
+    "ref": "64599564550474"
+   },
+   {
+    "size": "M",
+    "price": 67,
+    "available": false,
+    "ref": "64599564583242"
+   },
+   {
+    "size": "L",
+    "price": 67,
+    "available": false,
+    "ref": "64599564616010"
+   },
+   {
+    "size": "XL",
+    "price": 67,
+    "available": false,
+    "ref": "64599564648778"
+   },
+   {
+    "size": "2XL",
+    "price": 67,
+    "available": false,
+    "ref": "64599564681546"
+   },
+   {
+    "size": "3XL",
+    "price": 67,
+    "available": false,
+    "ref": "64599564714314"
+   }
+  ]
+ },
+ {
+  "id": "talon-glove-blueprint-tee",
+  "name": "He Is Back Tee",
+  "kind": "tee",
+  "tone": "black",
+  "img": "talon",
+  "w": 844,
+  "h": 926,
+  "shots": [],
+  "text": [
+   "A mirrored schematic of a reinforced talon glove with blade callouts, rivets and grid.",
+   "Printed on demand on a soft organic cotton Creator 2.0 tee with a classic unisex fit.",
+   "Shipped across the EU. Wash inside out at 30°C."
+  ],
+  "variants": [
+   {
+    "size": "S",
+    "price": 33,
+    "available": false,
+    "ref": "64540840460618",
+    "cm": [
+     69,
+     49.5
+    ]
+   },
+   {
+    "size": "M",
+    "price": 33,
+    "available": false,
+    "ref": "64540840493386",
+    "cm": [
+     73,
+     53.5
+    ]
+   },
+   {
+    "size": "L",
+    "price": 33,
+    "available": false,
+    "ref": "64540840526154",
+    "cm": [
+     75,
+     56.5
+    ]
+   },
+   {
+    "size": "XL",
+    "price": 33,
+    "available": false,
+    "ref": "64540840558922",
+    "cm": [
+     77,
+     59.5
+    ]
+   },
+   {
+    "size": "2XL",
+    "price": 33,
+    "available": false,
+    "ref": "64540840591690",
+    "cm": [
+     79,
+     63.5
+    ]
+   },
+   {
+    "size": "3XL",
+    "price": 33,
+    "available": false,
+    "ref": "64540840624458",
+    "cm": [
+     81,
+     67.5
+    ]
+   },
+   {
+    "size": "4XL",
+    "price": 33,
+    "available": false,
+    "ref": "64540840657226",
+    "cm": [
+     83,
+     72.5
+    ]
+   },
+   {
+    "size": "5XL",
+    "price": 33,
+    "available": false,
+    "ref": "64540840689994",
     "cm": [
      84,
      77.5
@@ -1585,6 +1986,162 @@
   ]
  },
  {
+  "id": "skeleton-bear-hoodie",
+  "name": "Dancing Bones Hoodie",
+  "kind": "hoodie",
+  "tone": "black",
+  "img": "h-bear",
+  "w": 717,
+  "h": 928,
+  "shots": [],
+  "text": [
+   "A dancing bear drawn as an X-ray skeleton in clean white lines.",
+   "Printed on demand on a heavy blend hoodie with a soft fleece interior, pouch pocket and classic unisex fit.",
+   "Shipped across the EU. Wash inside out at 30°C."
+  ],
+  "variants": [
+   {
+    "size": "S",
+    "price": 47,
+    "available": false,
+    "ref": "64540976808266",
+    "cm": [
+     68.5,
+     51
+    ]
+   },
+   {
+    "size": "M",
+    "price": 47,
+    "available": false,
+    "ref": "64540976841034",
+    "cm": [
+     71,
+     56
+    ]
+   },
+   {
+    "size": "L",
+    "price": 47,
+    "available": false,
+    "ref": "64540976873802",
+    "cm": [
+     73.5,
+     61
+    ]
+   },
+   {
+    "size": "XL",
+    "price": 47,
+    "available": false,
+    "ref": "64540976906570",
+    "cm": [
+     76,
+     66
+    ]
+   },
+   {
+    "size": "2XL",
+    "price": 47,
+    "available": false,
+    "ref": "64540976939338",
+    "cm": [
+     78.5,
+     71
+    ]
+   },
+   {
+    "size": "3XL",
+    "price": 47,
+    "available": false,
+    "ref": "64540976972106",
+    "cm": [
+     81.5,
+     76
+    ]
+   },
+   {
+    "size": "4XL",
+    "price": 47,
+    "available": false,
+    "ref": "64540977004874",
+    "cm": [
+     84,
+     81.5
+    ]
+   },
+   {
+    "size": "5XL",
+    "price": 47,
+    "available": false,
+    "ref": "64540977037642",
+    "cm": [
+     86.5,
+     86.5
+    ]
+   }
+  ]
+ },
+ {
+  "id": "sculpted-heavyweight-hoodie",
+  "name": "Mad Frog Hoodie",
+  "kind": "hoodie",
+  "tone": "black",
+  "img": "frog",
+  "w": 958,
+  "h": 966,
+  "shots": [],
+  "text": [
+   "The dense winter layer: 500 g/m² fleece, a double-lined hood and a sculpted everyday shape.",
+   "Organic cotton face with recycled polyester in the blend. Made to order.",
+   "Shipped across the EU. Wash inside out at 30°C."
+  ],
+  "variants": [
+   {
+    "size": "XS",
+    "price": 127,
+    "available": false,
+    "ref": "64611074277706"
+   },
+   {
+    "size": "S",
+    "price": 127,
+    "available": false,
+    "ref": "64611074310474"
+   },
+   {
+    "size": "M",
+    "price": 127,
+    "available": false,
+    "ref": "64611074343242"
+   },
+   {
+    "size": "L",
+    "price": 127,
+    "available": false,
+    "ref": "64611074376010"
+   },
+   {
+    "size": "XL",
+    "price": 127,
+    "available": false,
+    "ref": "64611074408778"
+   },
+   {
+    "size": "2XL",
+    "price": 127,
+    "available": false,
+    "ref": "64611074441546"
+   },
+   {
+    "size": "3XL",
+    "price": 127,
+    "available": false,
+    "ref": "64611074474314"
+   }
+  ]
+ },
+ {
   "id": "tram-blueprint-hoodie",
   "name": "Tram Blueprint Hoodie",
   "kind": "hoodie",
@@ -1678,6 +2235,103 @@
     "price": 47,
     "available": true,
     "ref": "64540917334346",
+    "cm": [
+     86.5,
+     86.5
+    ]
+   }
+  ]
+ },
+ {
+  "id": "talon-glove-blueprint-hoodie",
+  "name": "He Is Back Hoodie",
+  "kind": "hoodie",
+  "tone": "black",
+  "img": "h-talon",
+  "w": 717,
+  "h": 928,
+  "shots": [],
+  "text": [
+   "A mirrored schematic of a reinforced talon glove with blade callouts, rivets and grid.",
+   "Printed on demand on a heavy blend hoodie with a soft fleece interior, pouch pocket and classic unisex fit.",
+   "Shipped across the EU. Wash inside out at 30°C."
+  ],
+  "variants": [
+   {
+    "size": "S",
+    "price": 47,
+    "available": false,
+    "ref": "64540928737610",
+    "cm": [
+     68.5,
+     51
+    ]
+   },
+   {
+    "size": "M",
+    "price": 47,
+    "available": false,
+    "ref": "64540928770378",
+    "cm": [
+     71,
+     56
+    ]
+   },
+   {
+    "size": "L",
+    "price": 47,
+    "available": false,
+    "ref": "64540928803146",
+    "cm": [
+     73.5,
+     61
+    ]
+   },
+   {
+    "size": "XL",
+    "price": 47,
+    "available": false,
+    "ref": "64540928835914",
+    "cm": [
+     76,
+     66
+    ]
+   },
+   {
+    "size": "2XL",
+    "price": 47,
+    "available": false,
+    "ref": "64540928868682",
+    "cm": [
+     78.5,
+     71
+    ]
+   },
+   {
+    "size": "3XL",
+    "price": 47,
+    "available": false,
+    "ref": "64540928901450",
+    "cm": [
+     81.5,
+     76
+    ]
+   },
+   {
+    "size": "4XL",
+    "price": 47,
+    "available": false,
+    "ref": "64540928934218",
+    "cm": [
+     84,
+     81.5
+    ]
+   },
+   {
+    "size": "5XL",
+    "price": 47,
+    "available": false,
+    "ref": "64540928966986",
     "cm": [
      86.5,
      86.5

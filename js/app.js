@@ -1,9 +1,9 @@
-import * as shop from './stores/shopify.js?v=6cb840fe';
-import * as cart from './cart.js?v=6cb840fe';
-import {lite,start as startMotion} from './motion.js?v=6cb840fe';
-import {sheet} from './sheet.js?v=6cb840fe';
-import {wave} from './wave.js?v=6cb840fe';
-import {pencil} from './pencil.js?v=6cb840fe';
+import * as shop from './stores/shopify.js?v=ce26420c';
+import * as cart from './cart.js?v=ce26420c';
+import {lite,start as startMotion} from './motion.js?v=ce26420c';
+import {sheet} from './sheet.js?v=ce26420c';
+import {wave} from './wave.js?v=ce26420c';
+import {pencil} from './pencil.js?v=ce26420c';
 
 const pb=window.pb;pb.set('code'); // the loading screen in index.html
 const $=s=>document.querySelector(s),root=document.documentElement;
@@ -18,14 +18,16 @@ const FLY={duration:430,easing:'cubic-bezier(.3,.72,.14,1)'}; // the garment bet
 
 let list=[];const byId=new Map();
 const from=p=>Math.min(...p.variants.map(v=>v.price));
+const gone=p=>!p.variants.some(v=>v.available); // sold out: stays on the wall, cannot be bought
 const variant=(p,size)=>p.variants.find(v=>v.size==size);
 
 /* ---------- the wall of garments ---------- */
 // Half of the thin figure 8 around a pair of captions: outer curve, two straight lines, diagonals to the border (white is mirrored in the CSS)
 const LOOP='<svg class="loop" aria-hidden="true"><path d="M41 .75A40.25 40.25 0 0 0 41 81.25"/><rect x="40.5" y="0"/><rect x="40.5" y="80.5"/><svg x="100%" overflow="visible"><path d="M-36 .75H-35L0 41L-35 81.25H-36"/></svg></svg>';
-const card=(p,i,solo=false)=>`<li class="card ${p.tone}${solo?' solo':''}"><div class="in"><a href="#${p.id}" data-id="${p.id}"><span class="pic"><img src="${small(p)}" srcset="${small(p)} 560w, ${big(p)} ${p.w}w" sizes="(pointer:coarse) 47vw, (max-height:500px) 47vw, min(47vw, max(164px, 80vh - 174px))" alt="" width="${p.w}" height="${p.h}" decoding="async" draggable="false"${i>3?' loading="lazy"':''}></span><span class="cap"><span>${esc(p.name)}</span><b>${money(from(p))}</b>${LOOP}</span></a>${like(p)}</div></li>`;
+const card=(p,i,solo=false)=>`<li class="card ${p.tone}${solo?' solo':''}"><div class="in"><a href="#${p.id}" data-id="${p.id}"><span class="pic"><img src="${small(p)}" srcset="${small(p)} 560w, ${big(p)} ${p.w}w" sizes="(pointer:coarse) 47vw, (max-height:500px) 47vw, min(47vw, max(164px, 80vh - 174px))" alt="" width="${p.w}" height="${p.h}" decoding="async" draggable="false"${i>3?' loading="lazy"':''}></span><span class="cap"><span>${esc(p.name)}</span><b>${gone(p)?'Sold out':money(from(p))}</b>${LOOP}</span></a>${like(p)}</div></li>`;
 // always two in a row: black on the left, white on the right
 function wall(el,items){
+  items=[...items.filter(p=>!gone(p)),...items.filter(gone)]; // what can be bought comes first
   const b=items.filter(p=>p.tone=='black'),w=items.filter(p=>p.tone=='white'),out=[];
   for(let i=0;i<Math.max(b.length,w.length);i++){
     if(b[i])out.push(card(b[i],i+4,!w[i]));
@@ -91,13 +93,13 @@ function fill(p){
   for(const i of[fly,shade]){i.width=p.w;i.height=p.h;i.src=source?.currentSrc||small(p)} // the picture already on the wall: nothing to load during the flight
   stage.style.setProperty('--k',p.w/p.h);shots(p);
   fly.alt=p.name;item.scroll.scrollTop=0;
-  info.innerHTML=`<div class="deal"><h2 id="item-name">${esc(p.name)}</h2><p class="price"></p><div class="sizes" role="group" aria-label="Size">${p.variants.map(v=>`<button type="button" data-size="${esc(v.size)}"${v.available?'':' disabled'}>${esc(v.size)}</button>`).join('')}</div><div class="buy"><button class="main" type="button" id="add"></button>${like(p)}</div><p class="hint" role="status"></p></div>${CALM}<div class="text">${p.text.map(t=>`<p>${esc(t)}</p>`).join('')}${chart(p)}</div>`;
+  info.innerHTML=`<div class="deal"><h2 id="item-name">${esc(p.name)}</h2><p class="price"></p><div class="sizes" role="group" aria-label="Size">${p.variants.map(v=>`<button type="button" data-size="${esc(v.size)}"${v.available?'':' disabled'}>${esc(v.size)}</button>`).join('')}</div><div class="buy"><button class="main" type="button" id="add"></button>${like(p)}</div><p class="hint" role="status"></p></div>${gone(p)?'':CALM}<div class="text">${p.text.map(t=>`<p>${esc(t)}</p>`).join('')}${p.variants[0].cm?chart(p):''}</div>`;
   paint();
 }
 function paint(){
   info.querySelector('.price').textContent=money(variant(open,size)?.price??from(open));
   for(const b of info.querySelectorAll('[data-size]'))b.setAttribute('aria-pressed',b.dataset.size==size);
-  $('#add').textContent=added?'View cart':'Add to cart';
+  $('#add').textContent=gone(open)?'Sold out':added?'View cart':'Add to cart';$('#add').disabled=gone(open);
 }
 info.addEventListener('click',e=>{
   const s=e.target.closest('[data-size]');
@@ -167,7 +169,7 @@ const row=l=>{const p=byId.get(l.id),v=variant(p,l.size);
   return `<div class="line" data-id="${l.id}" data-size="${esc(l.size)}"><a class="th ${p.tone}" href="#${p.id}" aria-label="Open ${esc(p.name)}">${pic(p)}</a><div><div class="n"><a href="#${p.id}">${esc(p.name)}</a><b>${money(v.price*l.qty)}</b></div><div class="c"><select aria-label="Size of ${esc(p.name)}">${sizes(p,l.size)}</select><span class="q"><button type="button" data-do="less" aria-label="One less ${esc(p.name)}">−</button><output>${l.qty}</output><button type="button" data-do="more" aria-label="One more ${esc(p.name)}">+</button></span></div></div></div>`};
 // every favourite has its own Add; nothing adds them all at once
 const favCard=(f,i)=>{const p=byId.get(f.id),there=cart.inBag(f.id,f.size);
-  return `<article class="fav${i?'':' top'}" data-id="${p.id}"><a class="art ${p.tone}" href="#${p.id}" aria-label="Open ${esc(p.name)}">${pic(p)}</a><div class="n"><a href="#${p.id}">${esc(p.name)}<b>${money(variant(p,f.size)?.price??from(p))}</b></a>${like(p)}</div><div class="c"><select aria-label="Size of ${esc(p.name)}">${f.size?'':'<option value="">Size</option>'}${sizes(p,f.size)}</select><button type="button" data-do="${there?'open':'add'}"${there?' class="done"':''} aria-label="${there?`View cart, ${esc(p.name)} is in it`:`Add to cart: ${esc(p.name)}`}">${there?'View cart':'Add to cart'}</button></div></article>`};
+  return `<article class="fav${i?'':' top'}" data-id="${p.id}"><a class="art ${p.tone}" href="#${p.id}" aria-label="Open ${esc(p.name)}">${pic(p)}</a><div class="n"><a href="#${p.id}">${esc(p.name)}<b>${gone(p)?'Sold out':money(variant(p,f.size)?.price??from(p))}</b></a>${like(p)}</div>${gone(p)?'':`<div class="c"><select aria-label="Size of ${esc(p.name)}">${f.size?'':'<option value="">Size</option>'}${sizes(p,f.size)}</select><button type="button" data-do="${there?'open':'add'}"${there?' class="done"':''} aria-label="${there?`View cart, ${esc(p.name)} is in it`:`Add to cart: ${esc(p.name)}`}">${there?'View cart':'Add to cart'}</button></div>`}</article>`};
 function paintAll(){
   const n=cart.count(),fs=cart.favourites();
   $('#count').textContent=`(${n})`;$('#favs').textContent=fs.length;
@@ -312,14 +314,14 @@ function keepPlace(){
 
 /* ---------- start ---------- */
 try{
-  const json=f=>fetch(`data/${f}.json?v=6cb840fe`).then(r=>r.ok?r.json():null).catch(()=>null);
+  const json=f=>fetch(`data/${f}.json?v=ce26420c`).then(r=>r.ok?r.json():null).catch(()=>null);
   [list,policies,firm]=await Promise.all([shop.products(),json('policies').then(p=>p||{}),json('company')]);for(const p of list)byId.set(p.id,p);
   const lead=['line-duck-tee','skeleton-duck-tee'].map(i=>byId.get(i)).filter(Boolean);
   $('#lead').innerHTML=lead.map((p,i)=>card(p,i)).join('');
   wall($('#tees'),list.filter(p=>p.kind=='tee'&&!lead.includes(p)));
   wall($('#hoodies'),list.filter(p=>p.kind=='hoodie'));
   cart.onChange(paintAll);
-  cart.init((id,size)=>byId.has(id)&&(!size||!!variant(byId.get(id),size)));
+  cart.init((id,size)=>byId.has(id)&&(!size||!!variant(byId.get(id),size)),(id,size)=>variant(byId.get(id),size).available);
   company();
   await pb.css; // from here on places on the page are measured
   startMotion([...document.querySelectorAll('.card')]);

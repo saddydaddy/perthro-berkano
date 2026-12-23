@@ -3,7 +3,7 @@
 const CART='pb-cart-v1',FAVS='pb-favourites-v1';
 // lists saved before the shop was renamed
 try{for(const[o,n]of[['forgotten-cart-v1',CART],['forgotten-favourites-v1',FAVS]]){const v=localStorage.getItem(o);if(v!==null){if(localStorage.getItem(n)===null)localStorage.setItem(n,v);localStorage.removeItem(o)}}}catch{}
-let lines=[],favs=[],valid=()=>true;const subs=new Set();
+let lines=[],favs=[],valid=()=>true,onSale=()=>true;const subs=new Set();
 // garments renamed since: old saved lists and old links still find them
 const RENAMED={'forgotten-eye-tee':'eye-tee','forgotten-eye-hoodie':'eye-hoodie','t3r-p-tram-blueprint-tee':'tram-blueprint-tee','t3r-p-tram-blueprint-hoodie':'tram-blueprint-hoodie'};
 export const current=id=>Object.hasOwn(RENAMED,id)?RENAMED[id]:id;
@@ -14,13 +14,14 @@ const tell=()=>subs.forEach(f=>f());
 const find=(id,size)=>lines.find(l=>l.id==id&&l.size==size);
 function read(){
   const all=(load(CART)??[]).filter(l=>l&&typeof l.id=='string'&&l.size&&valid(l.id,l.size)&&Number.isInteger(l.qty)&&l.qty>=0&&l.qty<100);
-  lines=all.filter(l=>l.qty>0);
+  lines=all.filter(l=>l.qty>0&&onSale(l.id,l.size));
   // earlier versions kept "watched" things in the cart with quantity 0
-  const old=all.filter(l=>!l.qty).map(l=>({id:l.id,size:l.size}));
+  // and what has been sold out since goes to favourites
+  const old=all.filter(l=>!lines.includes(l)).map(l=>({id:l.id,size:l.size}));
   const seen=new Set();
   favs=[...old,...(load(FAVS)??[])].filter(f=>f&&typeof f.id=='string'&&valid(f.id,f.size||'')&&!seen.has(f.id)&&seen.add(f.id)).map(f=>({id:f.id,size:f.size||'',...(f.auto?{auto:true}:{})}));
 }
-export function init(isValid){valid=isValid;read();addEventListener('storage',e=>{if(e.key==CART||e.key==FAVS){read();tell()}});tell()}
+export function init(isValid,isOnSale){valid=isValid;onSale=isOnSale;read();addEventListener('storage',e=>{if(e.key==CART||e.key==FAVS){read();tell()}});tell()}
 export const onChange=f=>subs.add(f);
 
 export const bag=()=>lines;
