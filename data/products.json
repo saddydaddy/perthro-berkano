@@ -2542,6 +2542,208 @@
   ]
  },
  {
+  "id": "round-rabbit-black-hoodie",
+  "name": "Round Rabbit Black Hoodie",
+  "kind": "hoodie",
+  "tone": "black",
+  "img": "h-rabbitk",
+  "w": 717,
+  "h": 928,
+  "shots": [
+   "man",
+   "woman",
+   "hanger"
+  ],
+  "text": [
+   "A crouched rabbit in comic outlines and halftone dots, with red eyes and nose, on black.",
+   "Printed on demand on a heavy blend hoodie with a soft fleece interior, pouch pocket and classic unisex fit.",
+   "Shipped across the EU. Wash inside out at 30°C."
+  ],
+  "variants": [
+   {
+    "size": "S",
+    "price": 47,
+    "available": true,
+    "ref": "65449701114186",
+    "cm": [
+     68.5,
+     51
+    ]
+   },
+   {
+    "size": "M",
+    "price": 47,
+    "available": true,
+    "ref": "65449701146954",
+    "cm": [
+     71,
+     56
+    ]
+   },
+   {
+    "size": "L",
+    "price": 47,
+    "available": true,
+    "ref": "65449701179722",
+    "cm": [
+     73.5,
+     61
+    ]
+   },
+   {
+    "size": "XL",
+    "price": 47,
+    "available": true,
+    "ref": "65449701212490",
+    "cm": [
+     76,
+     66
+    ]
+   },
+   {
+    "size": "2XL",
+    "price": 47,
+    "available": true,
+    "ref": "65449701245258",
+    "cm": [
+     78.5,
+     71
+    ]
+   },
+   {
+    "size": "3XL",
+    "price": 47,
+    "available": true,
+    "ref": "65449701278026",
+    "cm": [
+     81.5,
+     76
+    ]
+   },
+   {
+    "size": "4XL",
+    "price": 47,
+    "available": true,
+    "ref": "65449701310794",
+    "cm": [
+     84,
+     81.5
+    ]
+   },
+   {
+    "size": "5XL",
+    "price": 47,
+    "available": true,
+    "ref": "65449701343562",
+    "cm": [
+     86.5,
+     86.5
+    ]
+   }
+  ]
+ },
+ {
+  "id": "floppy-bones-black-hoodie",
+  "name": "Floppy Bones Black Hoodie",
+  "kind": "hoodie",
+  "tone": "black",
+  "img": "h-sobakak",
+  "w": 717,
+  "h": 928,
+  "shots": [
+   "man",
+   "woman",
+   "hanger"
+  ],
+  "text": [
+   "A strutting dog skeleton whose ears are two long bones that bend like rubber, on black.",
+   "Printed on demand on a heavy blend hoodie with a soft fleece interior, pouch pocket and classic unisex fit.",
+   "Shipped across the EU. Wash inside out at 30°C."
+  ],
+  "variants": [
+   {
+    "size": "S",
+    "price": 47,
+    "available": true,
+    "ref": "65449761145162",
+    "cm": [
+     68.5,
+     51
+    ]
+   },
+   {
+    "size": "M",
+    "price": 47,
+    "available": true,
+    "ref": "65449761177930",
+    "cm": [
+     71,
+     56
+    ]
+   },
+   {
+    "size": "L",
+    "price": 47,
+    "available": true,
+    "ref": "65449761210698",
+    "cm": [
+     73.5,
+     61
+    ]
+   },
+   {
+    "size": "XL",
+    "price": 47,
+    "available": true,
+    "ref": "65449761243466",
+    "cm": [
+     76,
+     66
+    ]
+   },
+   {
+    "size": "2XL",
+    "price": 47,
+    "available": true,
+    "ref": "65449761276234",
+    "cm": [
+     78.5,
+     71
+    ]
+   },
+   {
+    "size": "3XL",
+    "price": 47,
+    "available": true,
+    "ref": "65449761309002",
+    "cm": [
+     81.5,
+     76
+    ]
+   },
+   {
+    "size": "4XL",
+    "price": 47,
+    "available": true,
+    "ref": "65449761341770",
+    "cm": [
+     84,
+     81.5
+    ]
+   },
+   {
+    "size": "5XL",
+    "price": 47,
+    "available": true,
+    "ref": "65449761374538",
+    "cm": [
+     86.5,
+     86.5
+    ]
+   }
+  ]
+ },
+ {
   "id": "floppy-bones-hoodie",
   "name": "Floppy Bones Hoodie",
   "kind": "hoodie",
