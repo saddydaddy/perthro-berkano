@@ -1,7 +1,7 @@
 // The shop connection to Shopify: products from our own file (own names and photos), payment on Shopify's checkout.
 // In use since 23 December 2026. Shopify's Private mode (Online Store > Preferences) must stay off and its primary domain must stay SHOP.
-import {products as all} from './preview.js?v=dd1012d0';
-export {currency} from './preview.js?v=dd1012d0';
+import {products as all} from './preview.js?v=702efae9';
+export {currency} from './preview.js?v=702efae9';
 const SHOP='https://perthroberkano.myshopify.com';
 export const account='https://account.berkano.store'; // customers' own orders at Shopify: return, cancel, withdraw
 // Buying is switched off since 24 December 2026 at Peter's request. To open: true here, and Private mode off in Shopify (Online Store > Preferences).
@@ -17,6 +17,12 @@ export async function checkout(lines){
   const items=lines.filter(l=>/^\d+$/.test(l.ref)&&l.qty>0).map(l=>`${l.ref}:${l.qty}`);
   if(!items.length||items.length!=lines.length)throw new Error('A garment in the cart has no Shopify id');
   return {status:'redirect',url:`${SHOP}/cart/${items.join(',')}`}; // Shopify's cart link: opens the checkout with exactly these garments
+}
+// Support block: Shopify variant id of the 1 € product "Keep me drawing" (digital, three wallpapers); the amount is its quantity. Empty = not made yet.
+const GIVE='';
+export async function support(euros){
+  if(!OPEN||!GIVE)return {status:'closed'};
+  return {status:'redirect',url:`${SHOP}/cart/${GIVE}:${euros}`};
 }
 // Newsletter: the address becomes a subscribed customer in Shopify (admin > Customers). Resolves to true only when Shopify accepted it.
 // KEY is the PUBLIC token of Shopify's Headless app, made to be seen in a browser. The private one never goes here.

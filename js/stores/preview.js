@@ -8,9 +8,10 @@
 //   subscribe(email) -> true when the newsletter address was really saved, else false
 export const currency='EUR';
 export async function products(){
-  const r=await fetch(new URL('../../data/products.json?v=dd1012d0',import.meta.url));
+  const r=await fetch(new URL('../../data/products.json?v=702efae9',import.meta.url));
   if(!r.ok)throw new Error('Products did not load');
   return r.json();
 }
 export async function checkout(){return {status:'preview'}}
 export async function subscribe(){return false}
+export async function support(){return {status:'preview'}}

@@ -1,9 +1,9 @@
-import * as shop from './stores/shopify.js?v=dd1012d0';
-import * as cart from './cart.js?v=dd1012d0';
-import {lite,start as startMotion} from './motion.js?v=dd1012d0';
-import {sheet} from './sheet.js?v=dd1012d0';
-import {wave} from './wave.js?v=dd1012d0';
-import {pencil} from './pencil.js?v=dd1012d0';
+import * as shop from './stores/shopify.js?v=702efae9';
+import * as cart from './cart.js?v=702efae9';
+import {lite,start as startMotion} from './motion.js?v=702efae9';
+import {sheet} from './sheet.js?v=702efae9';
+import {wave} from './wave.js?v=702efae9';
+import {pencil} from './pencil.js?v=702efae9';
 
 const pb=window.pb;pb.set('code'); // the loading screen in index.html
 const $=s=>document.querySelector(s),root=document.documentElement;
@@ -293,6 +293,23 @@ function company(){
     for(const l of document.querySelectorAll('.social'))l.innerHTML=icons;
   }catch(e){console.error(e)}
 }
+// Support block: an amount and the shop's own checkout for it. Its products are in the shop file (support).
+{const own=$('#own'),b=$('#give'),say=t=>$('#give-note').textContent=t,MAX=500;let sum=5;
+  const show=()=>{for(const x of document.querySelectorAll('[data-sum]'))x.setAttribute('aria-pressed',+x.dataset.sum===sum&&!own.value);
+    own.parentNode.classList.toggle('on',!!own.value||sum===0);own.style.width=own.value?own.value.length+.4+'ch':'';b.textContent=sum?`Support with ${sum} €`:'Support';say('')};
+  $('.sums').addEventListener('click',e=>{const k=e.target.closest('[data-sum]');if(k){own.value='';sum=+k.dataset.sum;show()}});
+  const typed=()=>{const t=own.value.trim();sum=/^\d+$/.test(t)?+t:0;show();if(t&&!sum)say('Whole euros only, please.')}; // 12.50 is not read as 1250
+  own.addEventListener('focus',typed);own.addEventListener('input',typed);
+  own.addEventListener('keydown',e=>{if(e.key=='Enter')b.click()});
+  b.addEventListener('click',async()=>{
+    if(b.disabled)return;
+    if(!sum||sum>MAX){own.focus();say(sum?`The most is ${MAX} €.`:'Please enter an amount in whole euros.');return}
+    b.disabled=true;say('');
+    try{const r=await shop.support(sum);if(r.status=='redirect'){location.assign(r.url);setTimeout(()=>b.disabled=false,4000);return}say(r.status=='closed'?'The shop opens soon.':'Not connected yet.')}
+    catch(e){console.error(e);say('That did not work. Please try again in a moment.')}
+    b.disabled=false;
+  });
+}
 $('#news').addEventListener('submit',async e=>{
   e.preventDefault();const f=$('#news'),i=$('#email'),b=f.querySelector('button'),say=t=>$('#news-note').textContent=t,mail=i.value.trim();
   if(b.disabled)return;
@@ -321,7 +338,7 @@ function keepPlace(){
 
 /* ---------- start ---------- */
 try{
-  const json=f=>fetch(`data/${f}.json?v=dd1012d0`).then(r=>r.ok?r.json():null).catch(()=>null);
+  const json=f=>fetch(`data/${f}.json?v=702efae9`).then(r=>r.ok?r.json():null).catch(()=>null);
   [list,policies,firm]=await Promise.all([shop.products(),json('policies').then(p=>p||{}),json('company')]);for(const p of list)byId.set(p.id,p);
   const lead=['line-duck-tee','skeleton-duck-tee'].map(i=>byId.get(i)).filter(Boolean);
   $('#lead').innerHTML=lead.map((p,i)=>card(p,i)).join('');
