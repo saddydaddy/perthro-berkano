@@ -1,9 +1,9 @@
-import * as shop from './stores/shopify.js?v=d0950b31';
-import * as cart from './cart.js?v=d0950b31';
-import {lite,start as startMotion} from './motion.js?v=d0950b31';
-import {sheet} from './sheet.js?v=d0950b31';
-import {wave} from './wave.js?v=d0950b31';
-import {pencil} from './pencil.js?v=d0950b31';
+import * as shop from './stores/shopify.js?v=11ad3b4c';
+import * as cart from './cart.js?v=11ad3b4c';
+import {lite,start as startMotion} from './motion.js?v=11ad3b4c';
+import {sheet} from './sheet.js?v=11ad3b4c';
+import {wave} from './wave.js?v=11ad3b4c';
+import {pencil} from './pencil.js?v=11ad3b4c';
 
 const pb=window.pb;pb.set('code'); // the loading screen in index.html
 const $=s=>document.querySelector(s),root=document.documentElement;
@@ -193,8 +193,8 @@ function paintInfo(k){
   const ps=a=>a.map(t=>`<p>${t}</p>`).join(''),place=firm?.address?esc(firm.address)+(firm.placeholder?' (placeholder)':''):'to be added';let h='';
   if(policies[k])h=ps(policies[k].text.map(t=>esc(t).replaceAll('{email}',mailTo())));
   else if(k=='privacy')h=ps(['Your favourites and cart stay on this device.','If you subscribe to the newsletter, your email address is stored at Shopify and used only to send you our news. Every email has a link to unsubscribe.','You pay on Shopify’s checkout. What you enter there is handled as described in the <a href="https://perthroberkano.myshopify.com/policies/privacy-policy">privacy policy of the shop</a>.']);
-  else if(k=='contact')h=ps([`Email: ${mailTo()}`,`Address: ${place}`,'These details are placeholders. The real ones are coming.']);
-  else if(k=='legal')h=ps([`Shop: ${esc(firm?.shop||'Perthro Berkano Store')}`,`Seller: ${firm?.showName?esc(firm.name):'to be added before opening'}`,'Registration number: to be added before opening',`Address: ${place}`,`Email: ${mailTo()}`,'These details are placeholders. The real ones are coming.']);
+  else if(k=='contact')h=ps([`Email: ${mailTo()}`,`Address: ${place}`,'The seller’s name and address are coming.']);
+  else if(k=='legal')h=ps([`Shop: ${esc(firm?.shop||'Perthro Berkano Store')}`,`Seller: ${firm?.showName?esc(firm.name):'to be added before opening'}`,'Registration number: to be added before opening',`Address: ${place}`,`Email: ${mailTo()}`,'The seller’s name and address are coming.']);
   else if(k=='withdraw')h=ps(['In the EU you can withdraw within 14 days of receiving your order. See <a href="#returns">Returns &amp; refunds</a>.','Sign in with the email you ordered with; a code comes by email, no password. Open your order and choose Return, or Cancel if it has not been sent yet. You get a confirmation by email.','If you simply changed your mind, you pay for sending the garment back. If it is faulty, damaged or the wrong one, we pay.'])+`<a class="main" href="${shop.account}">Withdraw from contract here</a>`;
   else h=ps(['This text did not load. Please reload the page.']);
   body[k].innerHTML=`<h2 id="${k}-name">${esc(INFO[k])}</h2><div class="policy">${h}</div>`;
@@ -321,7 +321,7 @@ function keepPlace(){
 
 /* ---------- start ---------- */
 try{
-  const json=f=>fetch(`data/${f}.json?v=d0950b31`).then(r=>r.ok?r.json():null).catch(()=>null);
+  const json=f=>fetch(`data/${f}.json?v=11ad3b4c`).then(r=>r.ok?r.json():null).catch(()=>null);
   [list,policies,firm]=await Promise.all([shop.products(),json('policies').then(p=>p||{}),json('company')]);for(const p of list)byId.set(p.id,p);
   const lead=['line-duck-tee','skeleton-duck-tee'].map(i=>byId.get(i)).filter(Boolean);
   $('#lead').innerHTML=lead.map((p,i)=>card(p,i)).join('');
