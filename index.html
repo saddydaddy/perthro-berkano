@@ -19,7 +19,7 @@
 <!-- as "fetch", not "font": Safari draws no new frame, so the string stands still, while it preloads a font and waits for a style -->
 <link rel="preload" as="fetch" href="fonts/chakra-petch-500.woff2" crossorigin>
 <link rel="preload" as="fetch" href="fonts/chakra-petch-600.woff2" crossorigin>
-<link rel="preload" as="style" href="css/shop.css?v=702efae9">
+<link rel="preload" as="style" href="css/shop.css?v=ac31cff6">
 <!-- The loading screen. Everything it needs is in this file: the logo as data, the shop name as outlines.
      These rules also place the logo in the finished page, so it can glide there without a jump; css/shop.css does not repeat them.
      Nothing else is visible while <html> has the class "wait". -->
@@ -90,7 +90,7 @@ html.wait{overflow:hidden;--paper:linear-gradient(#0000,#0000)}.wait .bar{height
   // Safari frames whatever a script focuses, also after a touch. So the page itself remembers whether the keyboard or a finger was last.
   addEventListener('keydown',e=>{if(e.key=='Tab'||(e.key=='Enter'||e.key==' ')&&!e.target.closest?.('input,select,textarea'))root.classList.add('keys')},true);
   for(const n of['pointerdown','mousedown','touchstart'])addEventListener(n,()=>root.classList.remove('keys'),{capture:true,passive:true});
-  const link=document.createElement('link');link.rel='stylesheet';link.href='css/shop.css?v=702efae9';link.media='print'; // for print until it is here: Safari draws nothing, not even the logo, while it waits for a screen style
+  const link=document.createElement('link');link.rel='stylesheet';link.href='css/shop.css?v=ac31cff6';link.media='print'; // for print until it is here: Safari draws nothing, not even the logo, while it waits for a screen style
   link.onload=()=>{link.onload=null;link.media='all';faces();styled();pb.set('css')};link.onerror=()=>{faces();pb.fail()};document.head.append(link);
   // the page starts to use the fonts after the style, for the same reason as their preload above
   function faces(){
@@ -114,14 +114,14 @@ html.wait{overflow:hidden;--paper:linear-gradient(#0000,#0000)}.wait .bar{height
   }
 })();
 </script>
-<link rel="modulepreload" href="js/app.js?v=702efae9">
-<link rel="modulepreload" href="js/cart.js?v=702efae9">
-<link rel="modulepreload" href="js/motion.js?v=702efae9">
-<link rel="modulepreload" href="js/sheet.js?v=702efae9">
-<link rel="modulepreload" href="js/wave.js?v=702efae9">
-<link rel="modulepreload" href="js/pencil.js?v=702efae9">
-<link rel="modulepreload" href="js/stores/preview.js?v=702efae9">
-<link rel="preload" as="fetch" href="data/products.json?v=702efae9" crossorigin>
+<link rel="modulepreload" href="js/app.js?v=ac31cff6">
+<link rel="modulepreload" href="js/cart.js?v=ac31cff6">
+<link rel="modulepreload" href="js/motion.js?v=ac31cff6">
+<link rel="modulepreload" href="js/sheet.js?v=ac31cff6">
+<link rel="modulepreload" href="js/wave.js?v=ac31cff6">
+<link rel="modulepreload" href="js/pencil.js?v=ac31cff6">
+<link rel="modulepreload" href="js/stores/preview.js?v=ac31cff6">
+<link rel="preload" as="fetch" href="data/products.json?v=ac31cff6" crossorigin>
 </head>
 <body>
 <div class="backdrop" aria-hidden="true"></div>
@@ -211,12 +211,12 @@ html.wait{overflow:hidden;--paper:linear-gradient(#0000,#0000)}.wait .bar{height
 </div>
 <div class="words support" id="support">
 <div><h2>Keep me drawing</h2>
-<p>Like the drawings but don’t need another <span class="nb">T-shirt?</span> Pick an amount and get three phone wallpapers with my drawings.</p>
+<p>Like the drawings but don’t need another <span class="nb">T-shirt?</span> Pick an amount and get 15 phone wallpapers with my drawings.</p>
 <div class="sums" role="group" aria-label="Amount"><button type="button" data-sum="5" aria-pressed="true">5 €</button><button type="button" data-sum="10" aria-pressed="false">10 €</button><label class="own"><span class="sr">Custom amount in whole euros</span><input id="own" type="text" inputmode="numeric" maxlength="6" autocomplete="off" placeholder="Custom" aria-describedby="give-note"><i aria-hidden="true">€</i></label></div>
 <button class="main" id="give" type="button">Support with 5 €</button>
 <p id="give-note" role="status"></p>
-<p class="small">Same wallpapers for any amount. The files come by email after payment. This is a purchase from the shop, not a donation to charity.</p></div>
-<div class="walls"><img src="img/wall-ears-white.webp" width="430" height="932" loading="lazy" decoding="async" alt="Wallpaper: Moody Ears, white"><img src="img/wall-dog-black.webp" width="430" height="932" loading="lazy" decoding="async" alt="Wallpaper: Floppy Bones, black"><img src="img/wall-crowd-white.webp" width="430" height="932" loading="lazy" decoding="async" alt="Wallpaper: Echo Crowd, white"></div>
+<p class="small">Same wallpapers for any amount. The link to them comes by email after payment. This is a purchase from the shop, not a donation to charity.</p></div>
+<div class="walls" role="img" aria-label="The 15 wallpapers"><img src="img/w/01-moody-ears.webp" width="258" height="559" loading="lazy" decoding="async" alt=""><img src="img/w/02-floppy-bones.webp" width="258" height="559" loading="lazy" decoding="async" alt=""><img src="img/w/03-round-rabbit.webp" width="258" height="559" loading="lazy" decoding="async" alt=""><img src="img/w/04-party-time.webp" width="258" height="559" loading="lazy" decoding="async" alt=""><img src="img/w/05-bone-beauty.webp" width="258" height="559" loading="lazy" decoding="async" alt=""><img src="img/w/06-great-artists-steal.webp" width="258" height="559" loading="lazy" decoding="async" alt=""><img src="img/w/07-vitamin-see.webp" width="258" height="559" loading="lazy" decoding="async" alt=""><img src="img/w/08-mad-frog.webp" width="258" height="559" loading="lazy" decoding="async" alt=""><img src="img/w/09-cute-hunter.webp" width="258" height="559" loading="lazy" decoding="async" alt=""><img src="img/w/10-tram-blueprint.webp" width="258" height="559" loading="lazy" decoding="async" alt=""><img src="img/w/11-invisible-power.webp" width="258" height="559" loading="lazy" decoding="async" alt=""><img src="img/w/12-echo-crowd.webp" width="258" height="559" loading="lazy" decoding="async" alt=""><img src="img/w/13-s-happens.webp" width="258" height="559" loading="lazy" decoding="async" alt=""><img src="img/w/14-road-saw-blueprint.webp" width="258" height="559" loading="lazy" decoding="async" alt=""><img src="img/w/15-eye.webp" width="258" height="559" loading="lazy" decoding="async" alt=""></div>
 </div>
 <div class="words believe">
 <form id="news" novalidate><h2>Don’t miss anything&nbsp;new</h2>
@@ -262,6 +262,6 @@ html.wait{overflow:hidden;--paper:linear-gradient(#0000,#0000)}.wait .bar{height
 
 <div id="toast" role="status"></div>
 <button id="up" type="button" aria-label="Back to top"></button>
-<script type="module" src="js/app.js?v=702efae9" onerror="pb.fail()"></script>
+<script type="module" src="js/app.js?v=ac31cff6" onerror="pb.fail()"></script>
 </body>
 </html>

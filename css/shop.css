@@ -80,16 +80,16 @@ html:not(.lite) .pic img{animation:near linear both;animation-timeline:--card;an
 .social svg{width:26px;height:26px;fill:currentColor;display:block}
 .social a:active svg{transform:scale(1.12)}
 footer .social{margin:14px 0 12px}
-/* the support block: amounts, one button, the three wallpapers the buyer gets */
+/* the support block: amounts, one button, the wallpapers the buyer gets */
 .words.support{padding-top:0;display:grid;gap:34px}.support h2{font-size:clamp(34px,8.5cqw,68px)}
 .sums{display:flex;gap:6px;margin-top:22px}.sums button{flex:1;min-height:52px;padding:0;border:1.5px solid #000;border-radius:26px;background:none;font-size:18px;font-weight:600}
 .sums button[aria-pressed=true],.own.on{background:#000;color:#fff}
 .own{flex:1.3;display:flex;align-items:center;justify-content:center;gap:5px;min-height:52px;border:1.5px solid #000;border-radius:26px;font-size:18px;font-weight:600;cursor:text}.own i{font-style:normal}.own:has(:placeholder-shown) i{display:none}
 .own input{padding:0;border:0;background:none;color:inherit;font:inherit;text-align:right}.own input:placeholder-shown{width:100%;text-align:center}.own input:focus{outline:0}.own input::placeholder{color:inherit;opacity:1}.own.on input::placeholder{opacity:.7}:where(.keys) .own:focus-within{outline:3px solid #7a7a7a;outline-offset:3px}.support .main{margin-top:10px}
 .support .small{margin:14px 0 0;font-size:15px}.support #give-note{margin:14px 0 0;font-weight:600}.support #give-note:empty{display:none}
-.walls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;align-self:center}
-.walls img{display:block;width:100%;height:auto;border:1.5px solid #000;border-radius:clamp(14px,4cqw,26px)}
-@container shop (min-width:760px){.words.support{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px}.walls{gap:14px}}
+.walls{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px;align-self:center}
+.walls img{display:block;width:100%;height:auto;border:1.5px solid #000;border-radius:clamp(9px,2cqw,16px)}
+@container shop (min-width:760px){.words.support{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px}.walls{gap:9px}}
 /* the newsletter: address and button are the two halves of the figure 8 of the captions, meeting at its crossing */
 #news{margin:0}#news h2{margin:0 0 26px;font-size:clamp(34px,8.5cqw,68px)}
 .pair{display:flex;height:82px}
