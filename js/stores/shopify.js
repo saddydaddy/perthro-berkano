@@ -1,10 +1,17 @@
 // The shop connection to Shopify: products from our own file (own names and photos), payment on Shopify's checkout.
 // In use since 23 December 2026. Shopify's Private mode (Online Store > Preferences) must stay off and its primary domain must stay SHOP.
-export {currency,products} from './preview.js?v=eff6b2b3';
+import {products as all} from './preview.js?v=dd1012d0';
+export {currency} from './preview.js?v=dd1012d0';
 const SHOP='https://perthroberkano.myshopify.com';
 export const account='https://account.berkano.store'; // customers' own orders at Shopify: return, cancel, withdraw
 // Buying is switched off since 24 December 2026 at Peter's request. To open: true here, and Private mode off in Shopify (Online Store > Preferences).
 const OPEN=false;
+// While buying is off nothing is marked "Sold out" (Peter, 24 December 2026): every garment looks the same and Checkout answers for all.
+// With OPEN=true the marks in data/products.json count again, so the garments that must not be sold cannot be bought.
+export async function products(){
+  const list=await all();
+  return OPEN?list:list.map(p=>({...p,last:!p.variants.some(v=>v.available),variants:p.variants.map(v=>({...v,available:true}))}));
+}
 export async function checkout(lines){
   if(!OPEN)return {status:'closed'};
   const items=lines.filter(l=>/^\d+$/.test(l.ref)&&l.qty>0).map(l=>`${l.ref}:${l.qty}`);

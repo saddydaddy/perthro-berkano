@@ -1,9 +1,9 @@
-import * as shop from './stores/shopify.js?v=eff6b2b3';
-import * as cart from './cart.js?v=eff6b2b3';
-import {lite,start as startMotion} from './motion.js?v=eff6b2b3';
-import {sheet} from './sheet.js?v=eff6b2b3';
-import {wave} from './wave.js?v=eff6b2b3';
-import {pencil} from './pencil.js?v=eff6b2b3';
+import * as shop from './stores/shopify.js?v=dd1012d0';
+import * as cart from './cart.js?v=dd1012d0';
+import {lite,start as startMotion} from './motion.js?v=dd1012d0';
+import {sheet} from './sheet.js?v=dd1012d0';
+import {wave} from './wave.js?v=dd1012d0';
+import {pencil} from './pencil.js?v=dd1012d0';
 
 const pb=window.pb;pb.set('code'); // the loading screen in index.html
 const $=s=>document.querySelector(s),root=document.documentElement;
@@ -27,7 +27,7 @@ const LOOP='<svg class="loop" aria-hidden="true"><path d="M41 .75A40.25 40.25 0 
 const card=(p,i,solo=false)=>`<li class="card ${p.tone}${solo?' solo':''}${gone(p)?' gone':''}"><div class="in"><a href="#${p.id}" data-id="${p.id}"><span class="pic"><img src="${small(p)}" srcset="${small(p)} 560w, ${big(p)} ${p.w}w" sizes="(pointer:coarse) 47vw, (max-height:500px) 47vw, min(47vw, max(164px, 80vh - 174px))" alt="" width="${p.w}" height="${p.h}" decoding="async" draggable="false"${i>3?' loading="lazy"':''}></span><span class="cap"><span>${esc(p.name)}</span><b>${gone(p)?'Sold out':money(from(p))}</b>${LOOP}</span></a>${like(p)}</div></li>`;
 // always two in a row: black on the left, white on the right
 function wall(el,items){
-  items=[...items.filter(p=>!gone(p)),...items.filter(gone)]; // what can be bought comes first
+  const end=p=>p.last||gone(p);items=[...items.filter(p=>!end(p)),...items.filter(end)]; // what can be bought comes first
   const b=items.filter(p=>p.tone=='black'),w=items.filter(p=>p.tone=='white'),out=[];
   for(let i=0;i<Math.max(b.length,w.length);i++){
     if(b[i])out.push(card(b[i],i+4,!w[i]));
@@ -321,7 +321,7 @@ function keepPlace(){
 
 /* ---------- start ---------- */
 try{
-  const json=f=>fetch(`data/${f}.json?v=eff6b2b3`).then(r=>r.ok?r.json():null).catch(()=>null);
+  const json=f=>fetch(`data/${f}.json?v=dd1012d0`).then(r=>r.ok?r.json():null).catch(()=>null);
   [list,policies,firm]=await Promise.all([shop.products(),json('policies').then(p=>p||{}),json('company')]);for(const p of list)byId.set(p.id,p);
   const lead=['line-duck-tee','skeleton-duck-tee'].map(i=>byId.get(i)).filter(Boolean);
   $('#lead').innerHTML=lead.map((p,i)=>card(p,i)).join('');
