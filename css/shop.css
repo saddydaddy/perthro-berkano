@@ -105,7 +105,7 @@ footer{background:var(--paper),#000;color:#fff;padding:90px var(--m) calc(84px +
 footer img{display:block;width:100%;height:auto;margin:0 auto 28px}
 /* every row of the footer reaches from the logo's left edge to its right edge */
 .nb{white-space:nowrap}
-.ends{display:flex;justify-content:space-between;gap:20px}.ends>*{margin:0;overflow-wrap:anywhere}.ends>:last-child{text-align:right}
+.ends{display:flex;justify-content:space-between;gap:20px}.ends>*{margin:0;overflow-wrap:anywhere}.ends>:last-child{text-align:right}.ends>:empty{display:none}
 #policies{display:grid;grid-template-columns:auto auto;justify-content:space-between;margin:16px 0 0}
 #policies a{display:flex;align-items:center;min-height:44px}#policies a:nth-of-type(even){justify-content:flex-end;text-align:right}
 #policies a:last-of-type{grid-column:1/-1;justify-content:center}#policies i{display:none}

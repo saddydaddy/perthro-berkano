@@ -1,10 +1,8 @@
 {
- "show": true,
- "name": "Perthro Berkano",
+ "show": false,
+ "name": "",
  "showName": false,
- "address": "Tallinn, Estonia",
- "placeholder": true,
- "note": "Placeholder. The company does not exist yet: set the real name and address, and showName, before the shop opens.",
+ "address": "",
  "owner": "Perthro Berkano",
  "social": {
   "Instagram": "",
@@ -13,5 +11,6 @@
  },
  "newsletter": "",
  "email": "hello@berkano.store",
- "shop": "Perthro Berkano Store"
+ "shop": "Perthro Berkano Store",
+ "code": ""
 }
