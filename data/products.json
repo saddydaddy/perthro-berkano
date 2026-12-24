@@ -453,6 +453,107 @@
   ]
  },
  {
+  "id": "mad-frog-tee",
+  "name": "Mad Frog Tee",
+  "kind": "tee",
+  "tone": "black",
+  "img": "frogtee",
+  "w": 844,
+  "h": 926,
+  "shots": [
+   "man",
+   "woman",
+   "fold"
+  ],
+  "text": [
+   "A wide-eyed green frog with a long red and orange tongue rolling out of a huge grin.",
+   "Printed on demand on a soft organic cotton Creator 2.0 tee with a classic unisex fit.",
+   "Shipped across the EU. Wash inside out at 30°C."
+  ],
+  "variants": [
+   {
+    "size": "S",
+    "price": 33,
+    "available": true,
+    "ref": "65444623253834",
+    "cm": [
+     69,
+     49.5
+    ]
+   },
+   {
+    "size": "M",
+    "price": 33,
+    "available": true,
+    "ref": "65444623286602",
+    "cm": [
+     73,
+     53.5
+    ]
+   },
+   {
+    "size": "L",
+    "price": 33,
+    "available": true,
+    "ref": "65444623319370",
+    "cm": [
+     75,
+     56.5
+    ]
+   },
+   {
+    "size": "XL",
+    "price": 33,
+    "available": true,
+    "ref": "65444623352138",
+    "cm": [
+     77,
+     59.5
+    ]
+   },
+   {
+    "size": "2XL",
+    "price": 33,
+    "available": true,
+    "ref": "65444623384906",
+    "cm": [
+     79,
+     63.5
+    ]
+   },
+   {
+    "size": "3XL",
+    "price": 33,
+    "available": true,
+    "ref": "65444623417674",
+    "cm": [
+     81,
+     67.5
+    ]
+   },
+   {
+    "size": "4XL",
+    "price": 33,
+    "available": true,
+    "ref": "65444623450442",
+    "cm": [
+     83,
+     72.5
+    ]
+   },
+   {
+    "size": "5XL",
+    "price": 33,
+    "available": true,
+    "ref": "65444623483210",
+    "cm": [
+     84,
+     77.5
+    ]
+   }
+  ]
+ },
+ {
   "id": "tram-blueprint-tee",
   "name": "Tram Blueprint Tee",
   "kind": "tee",
