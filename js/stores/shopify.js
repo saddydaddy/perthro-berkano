@@ -1,9 +1,12 @@
 // The shop connection to Shopify: products from our own file (own names and photos), payment on Shopify's checkout.
 // In use since 23 December 2026. Shopify's Private mode (Online Store > Preferences) must stay off and its primary domain must stay SHOP.
-export {currency,products} from './preview.js?v=11ad3b4c';
+export {currency,products} from './preview.js?v=0b2e5cfa';
 const SHOP='https://perthroberkano.myshopify.com';
 export const account='https://account.berkano.store'; // customers' own orders at Shopify: return, cancel, withdraw
+// Buying is switched off since 24 December 2026 at Peter's request. To open: true here, and Private mode off in Shopify (Online Store > Preferences).
+const OPEN=false;
 export async function checkout(lines){
+  if(!OPEN)return {status:'closed'};
   const items=lines.filter(l=>/^\d+$/.test(l.ref)&&l.qty>0).map(l=>`${l.ref}:${l.qty}`);
   if(!items.length||items.length!=lines.length)throw new Error('A garment in the cart has no Shopify id');
   return {status:'redirect',url:`${SHOP}/cart/${items.join(',')}`}; // Shopify's cart link: opens the checkout with exactly these garments

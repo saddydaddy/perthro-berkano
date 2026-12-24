@@ -1,9 +1,9 @@
-import * as shop from './stores/shopify.js?v=11ad3b4c';
-import * as cart from './cart.js?v=11ad3b4c';
-import {lite,start as startMotion} from './motion.js?v=11ad3b4c';
-import {sheet} from './sheet.js?v=11ad3b4c';
-import {wave} from './wave.js?v=11ad3b4c';
-import {pencil} from './pencil.js?v=11ad3b4c';
+import * as shop from './stores/shopify.js?v=0b2e5cfa';
+import * as cart from './cart.js?v=0b2e5cfa';
+import {lite,start as startMotion} from './motion.js?v=0b2e5cfa';
+import {sheet} from './sheet.js?v=0b2e5cfa';
+import {wave} from './wave.js?v=0b2e5cfa';
+import {pencil} from './pencil.js?v=0b2e5cfa';
 
 const pb=window.pb;pb.set('code'); // the loading screen in index.html
 const $=s=>document.querySelector(s),root=document.documentElement;
@@ -186,7 +186,7 @@ function paintPane(name){
   }
   const bag=cart.bag(),fs=cart.favourites().length,sum=bag.reduce((n,l)=>n+l.qty*variant(byId.get(l.id),l.size).price,0);
   if(!bag.length)ready=false;
-  body.cart.innerHTML=`<h2 id="cart-name">Cart</h2>${bag.length?bag.map(row).join('')+`<p class="sum"><span>Total</span><span>${money(sum)}</span></p>`+(ready?`<div class="panel" role="status"><p><b>Not connected yet.</b> Nothing was ordered or charged.</p><button class="main" type="button" data-do="back">Back to cart</button></div>`:`<button class="main" type="button" data-do="prepare">Checkout</button>`)+CALM:`<p class="sub">Nothing to buy yet.</p>`}${fs?`<button class="second" type="button" data-do="favs">Favourites (${fs})</button>`:''}`;
+  body.cart.innerHTML=`<h2 id="cart-name">Cart</h2>${bag.length?bag.map(row).join('')+`<p class="sum"><span>Total</span><span>${money(sum)}</span></p>`+(ready?`<div class="panel" role="status"><p><b>The shop opens soon.</b> Nothing was ordered or charged.</p><button class="main" type="button" data-do="back">Back to cart</button></div>`:`<button class="main" type="button" data-do="prepare">Checkout</button>`)+CALM:`<p class="sub">Nothing to buy yet.</p>`}${fs?`<button class="second" type="button" data-do="favs">Favourites (${fs})</button>`:''}`;
 }
 const mailTo=()=>firm?.email?`<a href="mailto:${esc(firm.email)}">${esc(firm.email)}</a>`:'<b>[email coming soon]</b>';
 function paintInfo(k){
@@ -321,7 +321,7 @@ function keepPlace(){
 
 /* ---------- start ---------- */
 try{
-  const json=f=>fetch(`data/${f}.json?v=11ad3b4c`).then(r=>r.ok?r.json():null).catch(()=>null);
+  const json=f=>fetch(`data/${f}.json?v=0b2e5cfa`).then(r=>r.ok?r.json():null).catch(()=>null);
   [list,policies,firm]=await Promise.all([shop.products(),json('policies').then(p=>p||{}),json('company')]);for(const p of list)byId.set(p.id,p);
   const lead=['line-duck-tee','skeleton-duck-tee'].map(i=>byId.get(i)).filter(Boolean);
   $('#lead').innerHTML=lead.map((p,i)=>card(p,i)).join('');
