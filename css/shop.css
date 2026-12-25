@@ -146,7 +146,7 @@ footer img{display:block;width:100%;height:auto;margin:0 auto 28px}
 .strip.still{overflow:visible}.strip.still .more{visibility:hidden}
 .slide{flex:0 0 100%;position:relative;display:grid;place-items:center;padding:12px 8px var(--low);scroll-snap-align:center;scroll-snap-stop:always}.many .slide{padding-bottom:calc(var(--low) + 22px)}
 .stage .more img{position:absolute;left:8px;top:24px;width:calc(100% - 16px);height:calc(100% - 24px - var(--low) - 26px);object-fit:contain;opacity:0;transition:opacity .15s}.stage .more img.on{opacity:1}
-.stage .man img,.stage .woman img{height:calc(100% - 24px - var(--low) + 24px);object-position:50% 100%} /* people stand on the edge of the block with the name, which covers the cut */
+.stage .man img,.stage .woman img,.stage .sleeve img,.stage .back img{height:calc(100% - 24px - var(--low) + 24px);object-position:50% 100%} /* people stand on the edge of the block with the name, which covers the cut */
 .dots,.turn{position:absolute;z-index:2;color:#fff;mix-blend-mode:difference}
 .dots{left:50%;bottom:0;translate:-50% 0;display:flex}.dots button{width:26px;height:26px;padding:0;border:0;background:none;display:grid;place-items:center;touch-action:manipulation}
 .dots button::before{content:'';width:8px;height:8px;border-radius:50%;border:1.5px solid #fff}.dots button[aria-current=true]::before{background:#fff}
