@@ -1,9 +1,9 @@
-import * as shop from './stores/shopify.js?v=95d33b53';
-import * as cart from './cart.js?v=95d33b53';
-import {lite,start as startMotion} from './motion.js?v=95d33b53';
-import {sheet} from './sheet.js?v=95d33b53';
-import {wave} from './wave.js?v=95d33b53';
-import {pencil} from './pencil.js?v=95d33b53';
+import * as shop from './stores/shopify.js?v=eca2a2df';
+import * as cart from './cart.js?v=eca2a2df';
+import {lite,start as startMotion} from './motion.js?v=eca2a2df';
+import {sheet} from './sheet.js?v=eca2a2df';
+import {wave} from './wave.js?v=eca2a2df';
+import {pencil} from './pencil.js?v=eca2a2df';
 
 const pb=window.pb;pb.set('code'); // the loading screen in index.html
 const $=s=>document.querySelector(s),root=document.documentElement;
@@ -324,6 +324,9 @@ $('#news').addEventListener('submit',async e=>{
 {const up=$('#up');let on=false;const see=()=>{const now=scrollY>innerHeight*.9;if(now!=on)up.classList.toggle('on',on=now)};
 addEventListener('scroll',see,{passive:true});see();up.addEventListener('click',()=>scrollTo({top:0,behavior:lite()?'auto':'smooth'}))}
 
+// while the footer is on the screen, the backdrop behind the column is black (css: .end)
+new IntersectionObserver(([e])=>root.classList.toggle('end',e.isIntersecting)).observe($('footer'));
+
 // Turning the phone changes the width of everything: stay at the garment that was in the middle, or at the opened one.
 function keepPlace(){
   let w=innerWidth,spot=null,t=0;
@@ -338,7 +341,7 @@ function keepPlace(){
 
 /* ---------- start ---------- */
 try{
-  const json=f=>fetch(`data/${f}.json?v=95d33b53`).then(r=>r.ok?r.json():null).catch(()=>null);
+  const json=f=>fetch(`data/${f}.json?v=eca2a2df`).then(r=>r.ok?r.json():null).catch(()=>null);
   [list,policies,firm]=await Promise.all([shop.products(),json('policies').then(p=>p||{}),json('company')]);for(const p of list)byId.set(p.id,p);
   const lead=['line-duck-tee','skeleton-duck-tee'].map(i=>byId.get(i)).filter(Boolean);
   $('#lead').innerHTML=lead.map((p,i)=>card(p,i)).join('');

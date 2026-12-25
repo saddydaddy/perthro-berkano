@@ -12,6 +12,8 @@ button{cursor:pointer}
 ul{list-style:none;margin:0;padding:0}
 [hidden]{display:none!important}
 .backdrop canvas{position:absolute;top:0;height:100%}.lite .backdrop canvas{display:none}
+/* pulled past its end on a phone, the page lifts and shows the backdrop: near the end (class "end", js/app.js) the backdrop is black under the column, so the black just goes on */
+.backdrop::after{content:'';position:absolute;inset:0;width:min(100%,var(--col));margin:auto;background:var(--paper),#000;display:none}.end .backdrop::after{display:block}
 /* the strip that swaps black and white between the resting and the moving line; garments and red hearts stay in front */
 .wave{position:absolute;top:0;z-index:1;pointer-events:none;mix-blend-mode:difference}.pic,.like[aria-pressed=true]{position:relative;z-index:2}.lite .wave{display:none}
 

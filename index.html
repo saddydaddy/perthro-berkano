@@ -19,7 +19,7 @@
 <!-- as "fetch", not "font": Safari draws no new frame, so the string stands still, while it preloads a font and waits for a style -->
 <link rel="preload" as="fetch" href="fonts/roboto-400.woff2" crossorigin>
 <link rel="preload" as="fetch" href="fonts/roboto-600.woff2" crossorigin>
-<link rel="preload" as="style" href="css/shop.css?v=95d33b53">
+<link rel="preload" as="style" href="css/shop.css?v=eca2a2df">
 <!-- The loading screen. Everything it needs is in this file: the logo as data, the shop name as outlines.
      These rules also place the logo in the finished page, so it can glide there without a jump; css/shop.css does not repeat them.
      Nothing else is visible while <html> has the class "wait". -->
@@ -92,7 +92,7 @@ html.wait{overflow:hidden;--paper:linear-gradient(#0000,#0000)}.wait .bar{height
   // Safari frames whatever a script focuses, also after a touch. So the page itself remembers whether the keyboard or a finger was last.
   addEventListener('keydown',e=>{if(e.key=='Tab'||(e.key=='Enter'||e.key==' ')&&!e.target.closest?.('input,select,textarea'))root.classList.add('keys')},true);
   for(const n of['pointerdown','mousedown','touchstart'])addEventListener(n,()=>root.classList.remove('keys'),{capture:true,passive:true});
-  const link=document.createElement('link');link.rel='stylesheet';link.href='css/shop.css?v=95d33b53';link.media='print'; // for print until it is here: Safari draws nothing, not even the logo, while it waits for a screen style
+  const link=document.createElement('link');link.rel='stylesheet';link.href='css/shop.css?v=eca2a2df';link.media='print'; // for print until it is here: Safari draws nothing, not even the logo, while it waits for a screen style
   link.onload=()=>{link.onload=null;link.media='all';faces();styled();pb.set('css')};link.onerror=()=>{faces();pb.fail()};document.head.append(link);
   // the page starts to use the fonts after the style, for the same reason as their preload above
   function faces(){
@@ -116,14 +116,14 @@ html.wait{overflow:hidden;--paper:linear-gradient(#0000,#0000)}.wait .bar{height
   }
 })();
 </script>
-<link rel="modulepreload" href="js/app.js?v=95d33b53">
-<link rel="modulepreload" href="js/cart.js?v=95d33b53">
-<link rel="modulepreload" href="js/motion.js?v=95d33b53">
-<link rel="modulepreload" href="js/sheet.js?v=95d33b53">
-<link rel="modulepreload" href="js/wave.js?v=95d33b53">
-<link rel="modulepreload" href="js/pencil.js?v=95d33b53">
-<link rel="modulepreload" href="js/stores/preview.js?v=95d33b53">
-<link rel="preload" as="fetch" href="data/products.json?v=95d33b53" crossorigin>
+<link rel="modulepreload" href="js/app.js?v=eca2a2df">
+<link rel="modulepreload" href="js/cart.js?v=eca2a2df">
+<link rel="modulepreload" href="js/motion.js?v=eca2a2df">
+<link rel="modulepreload" href="js/sheet.js?v=eca2a2df">
+<link rel="modulepreload" href="js/wave.js?v=eca2a2df">
+<link rel="modulepreload" href="js/pencil.js?v=eca2a2df">
+<link rel="modulepreload" href="js/stores/preview.js?v=eca2a2df">
+<link rel="preload" as="fetch" href="data/products.json?v=eca2a2df" crossorigin>
 </head>
 <body>
 <div class="backdrop" aria-hidden="true"></div>
@@ -264,6 +264,6 @@ html.wait{overflow:hidden;--paper:linear-gradient(#0000,#0000)}.wait .bar{height
 
 <div id="toast" role="status"></div>
 <button id="up" type="button" aria-label="Back to top"></button>
-<script type="module" src="js/app.js?v=95d33b53" onerror="pb.fail()"></script>
+<script type="module" src="js/app.js?v=eca2a2df" onerror="pb.fail()"></script>
 </body>
 </html>
