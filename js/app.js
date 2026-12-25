@@ -1,9 +1,9 @@
-import * as shop from './stores/shopify.js?v=c1225log';
-import * as cart from './cart.js?v=c1225log';
-import {lite,start as startMotion} from './motion.js?v=c1225log';
-import {sheet} from './sheet.js?v=c1225log';
-import {wave} from './wave.js?v=c1225log';
-import {pencil} from './pencil.js?v=c1225log';
+import * as shop from './stores/shopify.js?v=c1225hud';
+import * as cart from './cart.js?v=c1225hud';
+import {lite,start as startMotion} from './motion.js?v=c1225hud';
+import {sheet} from './sheet.js?v=c1225hud';
+import {wave} from './wave.js?v=c1225hud';
+import {pencil} from './pencil.js?v=c1225hud';
 
 const pb=window.pb;pb.set('code'); // the loading screen in index.html
 const $=s=>document.querySelector(s),root=document.documentElement;
@@ -50,9 +50,9 @@ const stage=$('#item .stage'),strip=$('#item .strip'),dots=$('#item .dots');
 const fly=$('#item .fly'),shade=$('#item .shade'),info=$('#item .info');
 let open=null,size='',source=null,added=false,picked=false,panel='',focusBack=null;
 
-// More photos beside the first one: on a man, on a woman, from the side with the logo on the sleeve, folded or on a hanger (tools/make-shots.py). They load once the garment has landed.
+// More photos beside the first one: on a man, on a woman, from the side with the logo on the sleeve, from behind (rear: "back" is the button), folded or on a hanger (tools/make-shots.py). They load once the garment has landed.
 // "still": the first photo, nothing cut at the edges of the strip. Used while the garment flies.
-const SHOTS={man:'worn by a man',woman:'worn by a woman',sleeve:'logo on the left sleeve',back:'from the back',fold:'folded',hanger:'on a hanger'};
+const SHOTS={man:'worn by a man',woman:'worn by a woman',sleeve:'logo on the left sleeve',rear:'from behind',fold:'folded',hanger:'on a hanger'};
 // The browser remembers how far the strip was scrolled when it stops being scrollable or visible, and brings that back later:
 // so it goes to the first photo while it still scrolls, and once more when it scrolls again.
 const first=()=>{aim=null;strip.scrollTo({left:0,behavior:'instant'})};
@@ -340,7 +340,7 @@ function keepPlace(){
 
 /* ---------- start ---------- */
 try{
-  const json=f=>fetch(`data/${f}.json?v=c1225log`).then(r=>r.ok?r.json():null).catch(()=>null);
+  const json=f=>fetch(`data/${f}.json?v=c1225hud`).then(r=>r.ok?r.json():null).catch(()=>null);
   [list,policies,firm]=await Promise.all([shop.products(),json('policies').then(p=>p||{}),json('company')]);for(const p of list)byId.set(p.id,p);
   const lead=['line-duck-tee','skeleton-duck-tee'].map(i=>byId.get(i)).filter(Boolean);
   $('#lead').innerHTML=lead.map((p,i)=>card(p,i)).join('');
