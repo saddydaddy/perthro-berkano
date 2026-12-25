@@ -17,7 +17,9 @@ ul{list-style:none;margin:0;padding:0}
 
 /* the top bar: a plain blur of what is under it, with a sharp edge. It goes on 120 px above the screen, because iPhone browsers show the page behind the clock too.
    The heart and Cart lie above it and invert what is under them. Blur and inversion must be two separate layers beside each other: inside one another neither works */
-.frost{position:sticky;top:0;height:0;z-index:5}.frost::before,.frost::after{content:'';position:absolute;inset:0 0 auto;height:52px;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}.frost::after{top:-120px;height:120px} /* two pieces: in one piece, mostly off the screen, Chrome on phones dropped the blur */
+.frost{position:sticky;top:0;height:0;z-index:5}.frost::before,.frost::after{content:'';position:absolute;inset:0 0 auto;height:52px;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}.frost::after{display:none}
+/* iPhone and iPad: one piece from above the screen down to the edge. Two pieces blur separately and show a seam where they meet. Elsewhere nothing shows above the page, and Chromium drops the blur of a piece that is mostly off the screen */
+@supports (-webkit-touch-callout:none){.frost::before{top:-120px;height:172px}}
 .bar{mix-blend-mode:difference}
 .bar nav{display:flex;gap:18px}
 .bar a{display:inline-flex;align-items:center;min-height:44px;gap:.35em}

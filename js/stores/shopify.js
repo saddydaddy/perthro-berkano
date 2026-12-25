@@ -1,7 +1,7 @@
 // The shop connection to Shopify: products from our own file (own names and photos), payment on Shopify's checkout.
 // In use since 23 December 2026. Shopify's Private mode (Online Store > Preferences) must stay off and its primary domain must stay SHOP.
-import {products as all} from './preview.js?v=a8924366';
-export {currency} from './preview.js?v=a8924366';
+import {products as all} from './preview.js?v=95d33b53';
+export {currency} from './preview.js?v=95d33b53';
 const SHOP='https://perthroberkano.myshopify.com';
 export const account='https://account.berkano.store'; // customers' own orders at Shopify: return, cancel, withdraw
 // Buying is switched off since 24 December 2026 at Peter's request. To open: true here, and Private mode off in Shopify (Online Store > Preferences).
