@@ -17,15 +17,17 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#000000">
 <!-- as "fetch", not "font": Safari draws no new frame, so the string stands still, while it preloads a font and waits for a style -->
-<link rel="preload" as="fetch" href="fonts/chakra-petch-500.woff2" crossorigin>
-<link rel="preload" as="fetch" href="fonts/chakra-petch-600.woff2" crossorigin>
+<link rel="preload" as="fetch" href="fonts/roboto-400.woff2" crossorigin>
+<link rel="preload" as="fetch" href="fonts/roboto-600.woff2" crossorigin>
 <link rel="preload" as="style" href="css/shop.css?v=95d33b53">
 <!-- The loading screen. Everything it needs is in this file: the logo as data, the shop name as outlines.
      These rules also place the logo in the finished page, so it can glide there without a jump; css/shop.css does not repeat them.
      Nothing else is visible while <html> has the class "wait". -->
 <style id="faces" media="print">
-@font-face{font-family:'Chakra Petch';font-weight:500;font-display:swap;src:url(fonts/chakra-petch-500.woff2) format('woff2')}
-@font-face{font-family:'Chakra Petch';font-weight:600;font-display:swap;src:url(fonts/chakra-petch-600.woff2) format('woff2')}
+@font-face{font-family:Roboto;font-weight:400;font-display:swap;src:url(fonts/roboto-400.woff2) format('woff2')}
+@font-face{font-family:Roboto;font-weight:400;font-display:swap;src:url(fonts/roboto-ext-400.woff2) format('woff2');unicode-range:U+0100-0130,U+0132-0151,U+0154-017F}
+@font-face{font-family:Roboto;font-weight:600;font-display:swap;src:url(fonts/roboto-600.woff2) format('woff2')}
+@font-face{font-family:Roboto;font-weight:600;font-display:swap;src:url(fonts/roboto-ext-600.woff2) format('woff2');unicode-range:U+0100-0130,U+0132-0151,U+0154-017F}
 </style>
 <style>
 /* --col: width of the shop. On a computer it follows the window height, so a pair and the top of the next fit;
@@ -35,7 +37,7 @@
 @media(pointer:coarse),(max-height:500px){:root{--col:100vw}}
 *{box-sizing:border-box;min-width:0}
 html{touch-action:manipulation;color-scheme:light;scrollbar-gutter:stable;-webkit-text-size-adjust:100%}
-body{margin:0;font:500 16px/1.4 'Chakra Petch','Trebuchet MS',sans-serif;color:#000;background:#000;-webkit-tap-highlight-color:transparent}
+body{margin:0;font:400 16px/1.4 Roboto,Arial,sans-serif;color:#000;background:#000;-webkit-tap-highlight-color:transparent}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 /* the frame around the focused element: only for someone who moves with the keyboard (class "keys", set below) */
 :focus{outline:0}:where(.keys) :focus-visible{outline:3px solid #7a7a7a;outline-offset:3px}
@@ -95,7 +97,7 @@ html.wait{overflow:hidden;--paper:linear-gradient(#0000,#0000)}.wait .bar{height
   // the page starts to use the fonts after the style, for the same reason as their preload above
   function faces(){
     document.getElementById('faces').media='all';
-    Promise.all([500,600].map(w=>document.fonts.load(w+" 16px 'Chakra Petch'"))).catch(()=>{}).then(()=>pb.set('font'));
+    Promise.all([400,600].map(w=>document.fonts.load(w+" 16px Roboto"))).catch(()=>{}).then(()=>pb.set('font'));
   }
   setTimeout(()=>{late=true;core()?show():pb.fail()},8000);
   function show(){
