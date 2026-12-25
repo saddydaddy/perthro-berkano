@@ -2,13 +2,14 @@
 // A narrow strip lies over the page and inverts what is between the straight line and the moving one,
 // so the ground, the logo, the letters and the captions change colour exactly along the curve.
 // Garments stay in front of it. It is there only while the line moves; at rest nothing is left of it.
-import {lite,janky,forced} from './motion.js?v=c1225fad';
+import {lite,janky,forced} from './motion.js?v=c1225flo';
 const STEP=20;                          // px between points
 const SPEED=170,PULL=7.5,DAMP=5,SOFT=4; // px/s along the line (slow: the ripple stays local), spring to the centre, decay, smoothing
 const EASE=.07;                         // s over which a touch is handed to the line, so it never jerks
 const MAXPART=.05,TOUCHMAX=.13;         // widest swing, part of the column; an ordinary crossing gives 3 to 4%. On a touch screen it is wider (at most 64 px)
 const NEAR=60;                          // px beside the line where a click plucks it; a touch does it from anywhere
 const GAP=110,PAUSE=110,LEAD=130,FADE=300; // while a touch scrolls: px and ms between two ripples, ms a ripple needs to swing out, ms in which they fade
+const AGAIN=13,FLOW=8;                  // pluck of a touch while the page still runs, and of the running page itself; the first touch has 22
 const smooth=t=>{t=Math.min(1,Math.max(0,t));return t*t*(3-2*t)};
 
 export function wave(shop,early){             // early: the string of the loading screen in index.html, perhaps still moving
@@ -137,11 +138,11 @@ export function wave(shop,early){             // early: the string of the loadin
   // A touch anywhere or a click near the line: a short run of sine waves around the finger, which then spreads and dies out.
   // It only listens, so scrolling and taps go on as usual, also when the touch becomes a scroll.
   let turn=1,plucked=0;
-  function pluck(cx,y,t,touch){
+  function pluck(cx,y,t,touch,power=22){
     if(idle()||!touch&&Math.abs(cx-x0-mid)>NEAR)return;
     if(touch&&(y=roomy(y))==null)return; // no line on the screen: About, footer
     place();plucked=t;turn=-turn;const at=(y+scrollY)/STEP-base;
-    burst(at,22);
+    burst(at,power);
   }
   function burst(at,power){              // at: row of the string
     for(let i=Math.max(1,Math.floor(at-14));i<=Math.min(u.length-2,at+14);i++){const d=(i-at)*STEP;f[i]+=turn*power*Math.sin(d/27+.9)*Math.exp(-((d/95)**2)/2)}
@@ -149,12 +150,19 @@ export function wave(shop,early){             // early: the string of the loadin
   }
 
   /* ---- a touch that scrolls: the page carries the first ripple away, so new ones follow at the finger's place on the screen ---- */
-  let hand=null,sy=0,st=0,lastY=0,ripple=0,begun=0; // hand: where on the screen the finger is or left it; speed of the page is taken between scroll events
+  let hand=null,sy=0,st=0,lastY=0,ripple=0,begun=0,force=22; // hand: where on the screen the finger is or left it; force: of the last push, which began then
+  let quick=0,usual=0;                  // speed of the page, px/ms, smoothed a little and a lot
+  const pushed=(t,power)=>{begun=t;force=power;usual=quick;turn=-turn};
   function scrolled(){
     const y=scrollY,t=performance.now(),dt=t-st,speed=dt>0&&dt<150?(y-sy)/dt:0;sy=y;st=t;
-    if(hand==null||idle()||!speed)return;
+    if(!speed){quick=usual=0;return}
+    quick+=(speed-quick)*.4;usual+=(speed-usual)*.08;
+    if(hand==null||idle())return;
+    // iOS may keep a touch on a running page to itself: a page that gets faster or turns round was pushed again
+    if(t-begun>300&&Math.abs(quick)>.5&&(quick*usual<0||Math.abs(quick)>Math.abs(usual)*1.4+.3))pushed(t,AGAIN);
     if(Math.abs(y-lastY)<GAP||t-ripple<PAUSE)return;
-    const power=22*Math.exp(-(t-begun)/FADE);if(power<1.5)return; // one strong swing, then it only dies down
+    // one strong swing, then it dies down to a weak one that lasts as long as the page runs
+    const power=Math.max(force*Math.exp(-(t-begun)/FADE),FLOW*Math.min(1,Math.abs(quick)));if(power<1.5)return;
     // the line needs a moment to swing out: it is plucked where the page will be under the finger by then
     const ahead=Math.max(-H*.2,Math.min(H*.2,speed*LEAD)),at=hand+y+ahead;
     if(at<0||at>(ends-1)*STEP)return;
@@ -174,7 +182,7 @@ export function wave(shop,early){             // early: the string of the loadin
     }
     side=now;px=x;py=y;pt=t;
   }
-  const first=e=>{side=0;lastY=scrollY;ripple=begun=performance.now();const t=e.touches[0];hand=e.touches.length==1?t.clientY:null;if(hand!=null)pluck(t.clientX,t.clientY,e.timeStamp,true);move(t.clientX,t.clientY,e.timeStamp)};
+  const first=e=>{side=0;lastY=scrollY;ripple=begun=performance.now();force=begun-st<150?AGAIN:22;const t=e.touches[0];hand=e.touches.length==1?t.clientY:null;if(hand!=null)pluck(t.clientX,t.clientY,e.timeStamp,true,force);move(t.clientX,t.clientY,e.timeStamp)};
   addEventListener('pointermove',e=>{if(e.pointerType!='touch')move(e.clientX,e.clientY,e.timeStamp)},{passive:true});
   addEventListener('pointerdown',e=>{if(e.pointerType!='touch'&&!e.button)pluck(e.clientX,e.clientY,e.timeStamp)},{passive:true});
   document.documentElement.addEventListener('pointerleave',e=>{if(e.pointerType!='touch')side=0});
