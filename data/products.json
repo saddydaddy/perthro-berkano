@@ -1904,7 +1904,7 @@
   "variants": [
    {
     "size": "S",
-    "price": 47,
+    "price": 49,
     "available": true,
     "ref": "65412880433482",
     "cm": [
@@ -1914,7 +1914,7 @@
    },
    {
     "size": "M",
-    "price": 47,
+    "price": 49,
     "available": true,
     "ref": "65412880466250",
     "cm": [
@@ -1924,7 +1924,7 @@
    },
    {
     "size": "L",
-    "price": 47,
+    "price": 49,
     "available": true,
     "ref": "65412880499018",
     "cm": [
@@ -1934,7 +1934,7 @@
    },
    {
     "size": "XL",
-    "price": 47,
+    "price": 49,
     "available": true,
     "ref": "65412880531786",
     "cm": [
@@ -1944,7 +1944,7 @@
    },
    {
     "size": "2XL",
-    "price": 47,
+    "price": 49,
     "available": true,
     "ref": "65412880564554",
     "cm": [
@@ -1954,7 +1954,7 @@
    },
    {
     "size": "3XL",
-    "price": 47,
+    "price": 49,
     "available": true,
     "ref": "65412880597322",
     "cm": [
@@ -1964,7 +1964,7 @@
    },
    {
     "size": "4XL",
-    "price": 47,
+    "price": 49,
     "available": true,
     "ref": "65412880630090",
     "cm": [
@@ -1974,7 +1974,7 @@
    },
    {
     "size": "5XL",
-    "price": 47,
+    "price": 49,
     "available": true,
     "ref": "65412880662858",
     "cm": [
@@ -2005,7 +2005,7 @@
   "variants": [
    {
     "size": "S",
-    "price": 47,
+    "price": 49,
     "available": true,
     "ref": "64540919923018",
     "cm": [
@@ -2015,7 +2015,7 @@
    },
    {
     "size": "M",
-    "price": 47,
+    "price": 49,
     "available": true,
     "ref": "64540919955786",
     "cm": [
@@ -2025,7 +2025,7 @@
    },
    {
     "size": "L",
-    "price": 47,
+    "price": 49,
     "available": true,
     "ref": "64540919988554",
     "cm": [
@@ -2035,7 +2035,7 @@
    },
    {
     "size": "XL",
-    "price": 47,
+    "price": 49,
     "available": true,
     "ref": "64540920021322",
     "cm": [
@@ -2045,7 +2045,7 @@
    },
    {
     "size": "2XL",
-    "price": 47,
+    "price": 49,
     "available": true,
     "ref": "64540920054090",
     "cm": [
@@ -2055,7 +2055,7 @@
    },
    {
     "size": "3XL",
-    "price": 47,
+    "price": 49,
     "available": true,
     "ref": "64540920086858",
     "cm": [
@@ -2065,7 +2065,7 @@
    },
    {
     "size": "4XL",
-    "price": 47,
+    "price": 49,
     "available": true,
     "ref": "64540920119626",
     "cm": [
@@ -2075,7 +2075,7 @@
    },
    {
     "size": "5XL",
-    "price": 47,
+    "price": 49,
     "available": true,
     "ref": "64540920152394",
     "cm": [
@@ -2102,7 +2102,7 @@
   "variants": [
    {
     "size": "S",
-    "price": 47,
+    "price": 49,
     "available": false,
     "ref": "64540976808266",
     "cm": [
@@ -2112,7 +2112,7 @@
    },
    {
     "size": "M",
-    "price": 47,
+    "price": 49,
     "available": false,
     "ref": "64540976841034",
     "cm": [
@@ -2122,7 +2122,7 @@
    },
    {
     "size": "L",
-    "price": 47,
+    "price": 49,
     "available": false,
     "ref": "64540976873802",
     "cm": [
@@ -2132,7 +2132,7 @@
    },
    {
     "size": "XL",
-    "price": 47,
+    "price": 49,
     "available": false,
     "ref": "64540976906570",
     "cm": [
@@ -2142,7 +2142,7 @@
    },
    {
     "size": "2XL",
-    "price": 47,
+    "price": 49,
     "available": false,
     "ref": "64540976939338",
     "cm": [
@@ -2152,7 +2152,7 @@
    },
    {
     "size": "3XL",
-    "price": 47,
+    "price": 49,
     "available": false,
     "ref": "64540976972106",
     "cm": [
@@ -2162,7 +2162,7 @@
    },
    {
     "size": "4XL",
-    "price": 47,
+    "price": 49,
     "available": false,
     "ref": "64540977004874",
     "cm": [
@@ -2172,7 +2172,7 @@
    },
    {
     "size": "5XL",
-    "price": 47,
+    "price": 49,
     "available": false,
     "ref": "64540977037642",
     "cm": [
@@ -2262,7 +2262,7 @@
   "variants": [
    {
     "size": "S",
-    "price": 47,
+    "price": 49,
     "available": true,
     "ref": "64540917104970",
     "cm": [
@@ -2272,7 +2272,7 @@
    },
    {
     "size": "M",
-    "price": 47,
+    "price": 49,
     "available": true,
     "ref": "64540917137738",
     "cm": [
@@ -2282,7 +2282,7 @@
    },
    {
     "size": "L",
-    "price": 47,
+    "price": 49,
     "available": true,
     "ref": "64540917170506",
     "cm": [
@@ -2292,7 +2292,7 @@
    },
    {
     "size": "XL",
-    "price": 47,
+    "price": 49,
     "available": true,
     "ref": "64540917203274",
     "cm": [
@@ -2302,7 +2302,7 @@
    },
    {
     "size": "2XL",
-    "price": 47,
+    "price": 49,
     "available": true,
     "ref": "64540917236042",
     "cm": [
@@ -2312,7 +2312,7 @@
    },
    {
     "size": "3XL",
-    "price": 47,
+    "price": 49,
     "available": true,
     "ref": "64540917268810",
     "cm": [
@@ -2322,7 +2322,7 @@
    },
    {
     "size": "4XL",
-    "price": 47,
+    "price": 49,
     "available": true,
     "ref": "64540917301578",
     "cm": [
@@ -2332,7 +2332,7 @@
    },
    {
     "size": "5XL",
-    "price": 47,
+    "price": 49,
     "available": true,
     "ref": "64540917334346",
     "cm": [
@@ -2359,7 +2359,7 @@
   "variants": [
    {
     "size": "S",
-    "price": 47,
+    "price": 49,
     "available": false,
     "ref": "64540928737610",
     "cm": [
@@ -2369,7 +2369,7 @@
    },
    {
     "size": "M",
-    "price": 47,
+    "price": 49,
     "available": false,
     "ref": "64540928770378",
     "cm": [
@@ -2379,7 +2379,7 @@
    },
    {
     "size": "L",
-    "price": 47,
+    "price": 49,
     "available": false,
     "ref": "64540928803146",
     "cm": [
@@ -2389,7 +2389,7 @@
    },
    {
     "size": "XL",
-    "price": 47,
+    "price": 49,
     "available": false,
     "ref": "64540928835914",
     "cm": [
@@ -2399,7 +2399,7 @@
    },
    {
     "size": "2XL",
-    "price": 47,
+    "price": 49,
     "available": false,
     "ref": "64540928868682",
     "cm": [
@@ -2409,7 +2409,7 @@
    },
    {
     "size": "3XL",
-    "price": 47,
+    "price": 49,
     "available": false,
     "ref": "64540928901450",
     "cm": [
@@ -2419,7 +2419,7 @@
    },
    {
     "size": "4XL",
-    "price": 47,
+    "price": 49,
     "available": false,
     "ref": "64540928934218",
     "cm": [
@@ -2429,7 +2429,7 @@
    },
    {
     "size": "5XL",
-    "price": 47,
+    "price": 49,
     "available": false,
     "ref": "64540928966986",
     "cm": [
@@ -2460,7 +2460,7 @@
   "variants": [
    {
     "size": "S",
-    "price": 47,
+    "price": 49,
     "available": true,
     "ref": "64540934996298",
     "cm": [
@@ -2470,7 +2470,7 @@
    },
    {
     "size": "M",
-    "price": 47,
+    "price": 49,
     "available": true,
     "ref": "64540935029066",
     "cm": [
@@ -2480,7 +2480,7 @@
    },
    {
     "size": "L",
-    "price": 47,
+    "price": 49,
     "available": true,
     "ref": "64540935061834",
     "cm": [
@@ -2490,7 +2490,7 @@
    },
    {
     "size": "XL",
-    "price": 47,
+    "price": 49,
     "available": true,
     "ref": "64540935094602",
     "cm": [
@@ -2500,7 +2500,7 @@
    },
    {
     "size": "2XL",
-    "price": 47,
+    "price": 49,
     "available": true,
     "ref": "64540935127370",
     "cm": [
@@ -2510,7 +2510,7 @@
    },
    {
     "size": "3XL",
-    "price": 47,
+    "price": 49,
     "available": true,
     "ref": "64540935160138",
     "cm": [
@@ -2520,7 +2520,7 @@
    },
    {
     "size": "4XL",
-    "price": 47,
+    "price": 49,
     "available": true,
     "ref": "64540935192906",
     "cm": [
@@ -2530,7 +2530,7 @@
    },
    {
     "size": "5XL",
-    "price": 47,
+    "price": 49,
     "available": true,
     "ref": "64540935225674",
     "cm": [
@@ -2561,7 +2561,7 @@
   "variants": [
    {
     "size": "S",
-    "price": 47,
+    "price": 49,
     "available": true,
     "ref": "65449701114186",
     "cm": [
@@ -2571,7 +2571,7 @@
    },
    {
     "size": "M",
-    "price": 47,
+    "price": 49,
     "available": true,
     "ref": "65449701146954",
     "cm": [
@@ -2581,7 +2581,7 @@
    },
    {
     "size": "L",
-    "price": 47,
+    "price": 49,
     "available": true,
     "ref": "65449701179722",
     "cm": [
@@ -2591,7 +2591,7 @@
    },
    {
     "size": "XL",
-    "price": 47,
+    "price": 49,
     "available": true,
     "ref": "65449701212490",
     "cm": [
@@ -2601,7 +2601,7 @@
    },
    {
     "size": "2XL",
-    "price": 47,
+    "price": 49,
     "available": true,
     "ref": "65449701245258",
     "cm": [
@@ -2611,7 +2611,7 @@
    },
    {
     "size": "3XL",
-    "price": 47,
+    "price": 49,
     "available": true,
     "ref": "65449701278026",
     "cm": [
@@ -2621,7 +2621,7 @@
    },
    {
     "size": "4XL",
-    "price": 47,
+    "price": 49,
     "available": true,
     "ref": "65449701310794",
     "cm": [
@@ -2631,7 +2631,7 @@
    },
    {
     "size": "5XL",
-    "price": 47,
+    "price": 49,
     "available": true,
     "ref": "65449701343562",
     "cm": [
@@ -2662,7 +2662,7 @@
   "variants": [
    {
     "size": "S",
-    "price": 47,
+    "price": 49,
     "available": true,
     "ref": "65449761145162",
     "cm": [
@@ -2672,7 +2672,7 @@
    },
    {
     "size": "M",
-    "price": 47,
+    "price": 49,
     "available": true,
     "ref": "65449761177930",
     "cm": [
@@ -2682,7 +2682,7 @@
    },
    {
     "size": "L",
-    "price": 47,
+    "price": 49,
     "available": true,
     "ref": "65449761210698",
     "cm": [
@@ -2692,7 +2692,7 @@
    },
    {
     "size": "XL",
-    "price": 47,
+    "price": 49,
     "available": true,
     "ref": "65449761243466",
     "cm": [
@@ -2702,7 +2702,7 @@
    },
    {
     "size": "2XL",
-    "price": 47,
+    "price": 49,
     "available": true,
     "ref": "65449761276234",
     "cm": [
@@ -2712,7 +2712,7 @@
    },
    {
     "size": "3XL",
-    "price": 47,
+    "price": 49,
     "available": true,
     "ref": "65449761309002",
     "cm": [
@@ -2722,7 +2722,7 @@
    },
    {
     "size": "4XL",
-    "price": 47,
+    "price": 49,
     "available": true,
     "ref": "65449761341770",
     "cm": [
@@ -2732,7 +2732,7 @@
    },
    {
     "size": "5XL",
-    "price": 47,
+    "price": 49,
     "available": true,
     "ref": "65449761374538",
     "cm": [
@@ -2763,7 +2763,7 @@
   "variants": [
    {
     "size": "S",
-    "price": 47,
+    "price": 49,
     "available": true,
     "ref": "65412857102666",
     "cm": [
@@ -2773,7 +2773,7 @@
    },
    {
     "size": "M",
-    "price": 47,
+    "price": 49,
     "available": true,
     "ref": "65412857135434",
     "cm": [
@@ -2783,7 +2783,7 @@
    },
    {
     "size": "L",
-    "price": 47,
+    "price": 49,
     "available": true,
     "ref": "65412857168202",
     "cm": [
@@ -2793,7 +2793,7 @@
    },
    {
     "size": "XL",
-    "price": 47,
+    "price": 49,
     "available": true,
     "ref": "65412857200970",
     "cm": [
@@ -2803,7 +2803,7 @@
    },
    {
     "size": "2XL",
-    "price": 47,
+    "price": 49,
     "available": true,
     "ref": "65412857233738",
     "cm": [
@@ -2813,7 +2813,7 @@
    },
    {
     "size": "3XL",
-    "price": 47,
+    "price": 49,
     "available": true,
     "ref": "65412857266506",
     "cm": [
@@ -2823,7 +2823,7 @@
    },
    {
     "size": "4XL",
-    "price": 47,
+    "price": 49,
     "available": true,
     "ref": "65412857299274",
     "cm": [
@@ -2833,7 +2833,7 @@
    },
    {
     "size": "5XL",
-    "price": 47,
+    "price": 49,
     "available": true,
     "ref": "65412857332042",
     "cm": [
@@ -2864,7 +2864,7 @@
   "variants": [
    {
     "size": "S",
-    "price": 47,
+    "price": 49,
     "available": true,
     "ref": "64540972122442",
     "cm": [
@@ -2874,7 +2874,7 @@
    },
    {
     "size": "M",
-    "price": 47,
+    "price": 49,
     "available": true,
     "ref": "64540972155210",
     "cm": [
@@ -2884,7 +2884,7 @@
    },
    {
     "size": "L",
-    "price": 47,
+    "price": 49,
     "available": true,
     "ref": "64540972187978",
     "cm": [
@@ -2894,7 +2894,7 @@
    },
    {
     "size": "XL",
-    "price": 47,
+    "price": 49,
     "available": true,
     "ref": "64540972220746",
     "cm": [
@@ -2904,7 +2904,7 @@
    },
    {
     "size": "2XL",
-    "price": 47,
+    "price": 49,
     "available": true,
     "ref": "64540972253514",
     "cm": [
@@ -2914,7 +2914,7 @@
    },
    {
     "size": "3XL",
-    "price": 47,
+    "price": 49,
     "available": true,
     "ref": "64540972286282",
     "cm": [
@@ -2924,7 +2924,7 @@
    },
    {
     "size": "4XL",
-    "price": 47,
+    "price": 49,
     "available": true,
     "ref": "64540972319050",
     "cm": [
@@ -2934,7 +2934,7 @@
    },
    {
     "size": "5XL",
-    "price": 47,
+    "price": 49,
     "available": true,
     "ref": "64540972351818",
     "cm": [
@@ -2965,7 +2965,7 @@
   "variants": [
    {
     "size": "S",
-    "price": 47,
+    "price": 49,
     "available": true,
     "ref": "65412872307018",
     "cm": [
@@ -2975,7 +2975,7 @@
    },
    {
     "size": "M",
-    "price": 47,
+    "price": 49,
     "available": true,
     "ref": "65412872339786",
     "cm": [
@@ -2985,7 +2985,7 @@
    },
    {
     "size": "L",
-    "price": 47,
+    "price": 49,
     "available": true,
     "ref": "65412872372554",
     "cm": [
@@ -2995,7 +2995,7 @@
    },
    {
     "size": "XL",
-    "price": 47,
+    "price": 49,
     "available": true,
     "ref": "65412872405322",
     "cm": [
@@ -3005,7 +3005,7 @@
    },
    {
     "size": "2XL",
-    "price": 47,
+    "price": 49,
     "available": true,
     "ref": "65412872438090",
     "cm": [
@@ -3015,7 +3015,7 @@
    },
    {
     "size": "3XL",
-    "price": 47,
+    "price": 49,
     "available": true,
     "ref": "65412872470858",
     "cm": [
@@ -3025,7 +3025,7 @@
    },
    {
     "size": "4XL",
-    "price": 47,
+    "price": 49,
     "available": true,
     "ref": "65412872503626",
     "cm": [
@@ -3035,7 +3035,7 @@
    },
    {
     "size": "5XL",
-    "price": 47,
+    "price": 49,
     "available": true,
     "ref": "65412872536394",
     "cm": [
@@ -3066,7 +3066,7 @@
   "variants": [
    {
     "size": "S",
-    "price": 47,
+    "price": 49,
     "available": true,
     "ref": "64540953870666",
     "cm": [
@@ -3076,7 +3076,7 @@
    },
    {
     "size": "M",
-    "price": 47,
+    "price": 49,
     "available": true,
     "ref": "64540953903434",
     "cm": [
@@ -3086,7 +3086,7 @@
    },
    {
     "size": "L",
-    "price": 47,
+    "price": 49,
     "available": true,
     "ref": "64540953936202",
     "cm": [
@@ -3096,7 +3096,7 @@
    },
    {
     "size": "XL",
-    "price": 47,
+    "price": 49,
     "available": true,
     "ref": "64540953968970",
     "cm": [
@@ -3106,7 +3106,7 @@
    },
    {
     "size": "2XL",
-    "price": 47,
+    "price": 49,
     "available": true,
     "ref": "64540954001738",
     "cm": [
@@ -3116,7 +3116,7 @@
    },
    {
     "size": "3XL",
-    "price": 47,
+    "price": 49,
     "available": true,
     "ref": "64540954034506",
     "cm": [
@@ -3126,7 +3126,7 @@
    },
    {
     "size": "4XL",
-    "price": 47,
+    "price": 49,
     "available": true,
     "ref": "64540954067274",
     "cm": [
@@ -3136,7 +3136,7 @@
    },
    {
     "size": "5XL",
-    "price": 47,
+    "price": 49,
     "available": true,
     "ref": "64540954100042",
     "cm": [
@@ -3167,7 +3167,7 @@
   "variants": [
    {
     "size": "S",
-    "price": 47,
+    "price": 49,
     "available": true,
     "ref": "65412877123914",
     "cm": [
@@ -3177,7 +3177,7 @@
    },
    {
     "size": "M",
-    "price": 47,
+    "price": 49,
     "available": true,
     "ref": "65412877156682",
     "cm": [
@@ -3187,7 +3187,7 @@
    },
    {
     "size": "L",
-    "price": 47,
+    "price": 49,
     "available": true,
     "ref": "65412877189450",
     "cm": [
@@ -3197,7 +3197,7 @@
    },
    {
     "size": "XL",
-    "price": 47,
+    "price": 49,
     "available": true,
     "ref": "65412877222218",
     "cm": [
@@ -3207,7 +3207,7 @@
    },
    {
     "size": "2XL",
-    "price": 47,
+    "price": 49,
     "available": true,
     "ref": "65412877254986",
     "cm": [
@@ -3217,7 +3217,7 @@
    },
    {
     "size": "3XL",
-    "price": 47,
+    "price": 49,
     "available": true,
     "ref": "65412877287754",
     "cm": [
@@ -3227,7 +3227,7 @@
    },
    {
     "size": "4XL",
-    "price": 47,
+    "price": 49,
     "available": true,
     "ref": "65412877320522",
     "cm": [
@@ -3237,7 +3237,7 @@
    },
    {
     "size": "5XL",
-    "price": 47,
+    "price": 49,
     "available": true,
     "ref": "65412877353290",
     "cm": [
@@ -3268,7 +3268,7 @@
   "variants": [
    {
     "size": "S",
-    "price": 47,
+    "price": 49,
     "available": true,
     "ref": "64540924150090",
     "cm": [
@@ -3278,7 +3278,7 @@
    },
    {
     "size": "M",
-    "price": 47,
+    "price": 49,
     "available": true,
     "ref": "64540924182858",
     "cm": [
@@ -3288,7 +3288,7 @@
    },
    {
     "size": "L",
-    "price": 47,
+    "price": 49,
     "available": true,
     "ref": "64540924215626",
     "cm": [
@@ -3298,7 +3298,7 @@
    },
    {
     "size": "XL",
-    "price": 47,
+    "price": 49,
     "available": true,
     "ref": "64540924248394",
     "cm": [
@@ -3308,7 +3308,7 @@
    },
    {
     "size": "2XL",
-    "price": 47,
+    "price": 49,
     "available": true,
     "ref": "64540924281162",
     "cm": [
@@ -3318,7 +3318,7 @@
    },
    {
     "size": "3XL",
-    "price": 47,
+    "price": 49,
     "available": true,
     "ref": "64540924313930",
     "cm": [
@@ -3328,7 +3328,7 @@
    },
    {
     "size": "4XL",
-    "price": 47,
+    "price": 49,
     "available": true,
     "ref": "64540924346698",
     "cm": [
@@ -3338,7 +3338,7 @@
    },
    {
     "size": "5XL",
-    "price": 47,
+    "price": 49,
     "available": true,
     "ref": "64540924379466",
     "cm": [
@@ -3369,7 +3369,7 @@
   "variants": [
    {
     "size": "S",
-    "price": 47,
+    "price": 49,
     "available": true,
     "ref": "64540942041418",
     "cm": [
@@ -3379,7 +3379,7 @@
    },
    {
     "size": "M",
-    "price": 47,
+    "price": 49,
     "available": true,
     "ref": "64540942074186",
     "cm": [
@@ -3389,7 +3389,7 @@
    },
    {
     "size": "L",
-    "price": 47,
+    "price": 49,
     "available": true,
     "ref": "64540942106954",
     "cm": [
@@ -3399,7 +3399,7 @@
    },
    {
     "size": "XL",
-    "price": 47,
+    "price": 49,
     "available": true,
     "ref": "64540942139722",
     "cm": [
@@ -3409,7 +3409,7 @@
    },
    {
     "size": "2XL",
-    "price": 47,
+    "price": 49,
     "available": true,
     "ref": "64540942172490",
     "cm": [
@@ -3419,7 +3419,7 @@
    },
    {
     "size": "3XL",
-    "price": 47,
+    "price": 49,
     "available": true,
     "ref": "64540942205258",
     "cm": [
@@ -3429,7 +3429,7 @@
    },
    {
     "size": "4XL",
-    "price": 47,
+    "price": 49,
     "available": true,
     "ref": "64540942238026",
     "cm": [
@@ -3439,7 +3439,7 @@
    },
    {
     "size": "5XL",
-    "price": 47,
+    "price": 49,
     "available": true,
     "ref": "64540942270794",
     "cm": [
@@ -3470,7 +3470,7 @@
   "variants": [
    {
     "size": "S",
-    "price": 47,
+    "price": 49,
     "available": true,
     "ref": "64540957638986",
     "cm": [
@@ -3480,7 +3480,7 @@
    },
    {
     "size": "M",
-    "price": 47,
+    "price": 49,
     "available": true,
     "ref": "64540957671754",
     "cm": [
@@ -3490,7 +3490,7 @@
    },
    {
     "size": "L",
-    "price": 47,
+    "price": 49,
     "available": true,
     "ref": "64540957704522",
     "cm": [
@@ -3500,7 +3500,7 @@
    },
    {
     "size": "XL",
-    "price": 47,
+    "price": 49,
     "available": true,
     "ref": "64540957737290",
     "cm": [
@@ -3510,7 +3510,7 @@
    },
    {
     "size": "2XL",
-    "price": 47,
+    "price": 49,
     "available": true,
     "ref": "64540957770058",
     "cm": [
@@ -3520,7 +3520,7 @@
    },
    {
     "size": "3XL",
-    "price": 47,
+    "price": 49,
     "available": true,
     "ref": "64540957802826",
     "cm": [
@@ -3530,7 +3530,7 @@
    },
    {
     "size": "4XL",
-    "price": 47,
+    "price": 49,
     "available": true,
     "ref": "64540957835594",
     "cm": [
@@ -3540,7 +3540,7 @@
    },
    {
     "size": "5XL",
-    "price": 47,
+    "price": 49,
     "available": true,
     "ref": "64540957868362",
     "cm": [
@@ -3571,7 +3571,7 @@
   "variants": [
    {
     "size": "S",
-    "price": 47,
+    "price": 49,
     "available": true,
     "ref": "64540981428554",
     "cm": [
@@ -3581,7 +3581,7 @@
    },
    {
     "size": "M",
-    "price": 47,
+    "price": 49,
     "available": true,
     "ref": "64540981461322",
     "cm": [
@@ -3591,7 +3591,7 @@
    },
    {
     "size": "L",
-    "price": 47,
+    "price": 49,
     "available": true,
     "ref": "64540981494090",
     "cm": [
@@ -3601,7 +3601,7 @@
    },
    {
     "size": "XL",
-    "price": 47,
+    "price": 49,
     "available": true,
     "ref": "64540981526858",
     "cm": [
@@ -3611,7 +3611,7 @@
    },
    {
     "size": "2XL",
-    "price": 47,
+    "price": 49,
     "available": true,
     "ref": "64540981559626",
     "cm": [
@@ -3621,7 +3621,7 @@
    },
    {
     "size": "3XL",
-    "price": 47,
+    "price": 49,
     "available": true,
     "ref": "64540981592394",
     "cm": [
@@ -3631,7 +3631,7 @@
    },
    {
     "size": "4XL",
-    "price": 47,
+    "price": 49,
     "available": true,
     "ref": "64540981625162",
     "cm": [
@@ -3641,7 +3641,7 @@
    },
    {
     "size": "5XL",
-    "price": 47,
+    "price": 49,
     "available": true,
     "ref": "64540981657930",
     "cm": [
