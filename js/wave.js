@@ -2,12 +2,13 @@
 // A narrow strip lies over the page and inverts what is between the straight line and the moving one,
 // so the ground, the logo, the letters and the captions change colour exactly along the curve.
 // Garments stay in front of it. It is there only while the line moves; at rest nothing is left of it.
-import {lite,janky,forced} from './motion.js?v=c1225hud';
+import {lite,janky,forced} from './motion.js?v=c1225wav';
 const STEP=20;                          // px between points
 const SPEED=170,PULL=7.5,DAMP=2.5,SOFT=4; // px/s along the line (slow: the ripple stays local), spring to the centre, decay, smoothing
 const EASE=.07;                         // s over which a touch is handed to the line, so it never jerks
 const MAXPART=.05,TOUCHMAX=.13;         // widest swing, part of the column; an ordinary crossing gives 3 to 4%. On a touch screen it is wider (at most 64 px)
 const NEAR=60;                          // px beside the line where a click plucks it; a touch does it from anywhere
+const GAP=110,PAUSE=110,LEAD=130;        // while a touch scrolls: px and ms between two ripples, ms a ripple needs to swing out
 const smooth=t=>{t=Math.min(1,Math.max(0,t));return t*t*(3-2*t)};
 
 export function wave(shop,early){             // early: the string of the loading screen in index.html, perhaps still moving
@@ -129,7 +130,7 @@ export function wave(shop,early){             // early: the string of the loadin
   // and behind the triangle at the bottom nobody sees it.
   function roomy(y){
     const lo=Math.ceil((scrollY+30)/STEP),hi=Math.min(ends,Math.floor((scrollY+H-(scrollY>H*.9?70:30))/STEP)),at=(y+scrollY)/STEP;let best=-1,most=0;
-    for(let i=lo;i<=hi;i++){const s=Math.min(max*.5,toL[i],toR[i])-Math.abs(i-at)*.4;if(Math.min(toL[i],toR[i])>4&&(best<0||s>most)){best=i;most=s}}
+    for(let i=lo;i<=hi;i++){const s=Math.min(max*.5,toL[i],toR[i])-Math.abs(i-at)*1.2;if(Math.min(toL[i],toR[i])>4&&(best<0||s>most)){best=i;most=s}}
     return best<0?null:best*STEP-scrollY;
   }
 
@@ -140,9 +141,26 @@ export function wave(shop,early){             // early: the string of the loadin
     if(idle()||!touch&&Math.abs(cx-x0-mid)>NEAR)return;
     if(touch&&(y=roomy(y))==null)return; // no line on the screen: About, footer
     place();plucked=t;turn=-turn;const at=(y+scrollY)/STEP-base;
-    for(let i=Math.max(1,Math.floor(at-14));i<=Math.min(u.length-2,at+14);i++){const d=(i-at)*STEP;f[i]+=turn*22*Math.sin(d/27+.9)*Math.exp(-((d/95)**2)/2)}
+    burst(at,22);
+  }
+  function burst(at,power){              // at: row of the string
+    for(let i=Math.max(1,Math.floor(at-14));i<=Math.min(u.length-2,at+14);i++){const d=(i-at)*STEP;f[i]+=turn*power*Math.sin(d/27+.9)*Math.exp(-((d/95)**2)/2)}
     wake();
   }
+
+  /* ---- a touch that scrolls: the page carries the first ripple away, so new ones follow at the finger's place on the screen ---- */
+  let hand=null,sy=0,st=0,lastY=0,ripple=0; // hand: where on the screen the finger is or left it; speed of the page is taken between scroll events
+  function scrolled(){
+    const y=scrollY,t=performance.now(),dt=t-st,speed=dt>0&&dt<150?(y-sy)/dt:0;sy=y;st=t;
+    if(hand==null||idle()||!speed)return;
+    if(Math.abs(y-lastY)<GAP||t-ripple<PAUSE)return;
+    // the line needs a moment to swing out: it is plucked where the page will be under the finger by then
+    const ahead=Math.max(-H*.2,Math.min(H*.2,speed*LEAD)),at=hand+y+ahead;
+    if(at<0||at>(ends-1)*STEP)return;
+    lastY=y;ripple=t;place();turn=-turn;burst(at/STEP-base,22);
+  }
+  addEventListener('scroll',scrolled,{passive:true});
+  addEventListener('click',()=>hand=null,true); // a tap, not a scroll: the way back to the top makes no ripples
 
   /* ---- a pointer that crosses the line plucks it too ---- */
   let side=0,px=0,py=0,pt=0;             // which side of the line the pointer was on
@@ -155,12 +173,12 @@ export function wave(shop,early){             // early: the string of the loadin
     }
     side=now;px=x;py=y;pt=t;
   }
-  const first=e=>{side=0;const t=e.touches[0];if(e.touches.length==1)pluck(t.clientX,t.clientY,e.timeStamp,true);move(t.clientX,t.clientY,e.timeStamp)};
+  const first=e=>{side=0;lastY=scrollY;ripple=performance.now();const t=e.touches[0];hand=e.touches.length==1?t.clientY:null;if(hand!=null)pluck(t.clientX,t.clientY,e.timeStamp,true);move(t.clientX,t.clientY,e.timeStamp)};
   addEventListener('pointermove',e=>{if(e.pointerType!='touch')move(e.clientX,e.clientY,e.timeStamp)},{passive:true});
   addEventListener('pointerdown',e=>{if(e.pointerType!='touch'&&!e.button)pluck(e.clientX,e.clientY,e.timeStamp)},{passive:true});
   document.documentElement.addEventListener('pointerleave',e=>{if(e.pointerType!='touch')side=0});
   addEventListener('touchstart',first,{passive:true});
-  addEventListener('touchmove',e=>{const t=e.touches[0];move(t.clientX,t.clientY,e.timeStamp)},{passive:true});
+  addEventListener('touchmove',e=>{const t=e.touches[0];hand=e.touches.length==1?t.clientY:null;move(t.clientX,t.clientY,e.timeStamp)},{passive:true});
 
   // a quick flick: browsers may hold back its last moves until the finger lifts
   for(const n of['touchend','touchcancel'])addEventListener(n,e=>{const t=e.changedTouches[0];if(t)move(t.clientX,t.clientY,e.timeStamp);side=0},{passive:true});
