@@ -1,9 +1,9 @@
-import * as shop from './stores/shopify.js?v=eca2a2df';
-import * as cart from './cart.js?v=eca2a2df';
-import {lite,start as startMotion} from './motion.js?v=eca2a2df';
-import {sheet} from './sheet.js?v=eca2a2df';
-import {wave} from './wave.js?v=eca2a2df';
-import {pencil} from './pencil.js?v=eca2a2df';
+import * as shop from './stores/shopify.js?v=b7180747';
+import * as cart from './cart.js?v=b7180747';
+import {lite,start as startMotion} from './motion.js?v=b7180747';
+import {sheet} from './sheet.js?v=b7180747';
+import {wave} from './wave.js?v=b7180747';
+import {pencil} from './pencil.js?v=b7180747';
 
 const pb=window.pb;pb.set('code'); // the loading screen in index.html
 const $=s=>document.querySelector(s),root=document.documentElement;
@@ -287,7 +287,6 @@ function company(){
   try{
     const c=firm;if(!c)return;
     $('#company').textContent=c.show?[c.name,c.address].filter(Boolean).join(', '):'';
-    $('#mail').textContent=c.email||'Email coming soon';
     // an icon becomes a link as soon as its address is filled in
     const icons=Object.entries(c.social).filter(([n])=>ICONS[n]).map(([n,u])=>{const svg=`<svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="${ICONS[n]}"/></svg>`;return `<li>${/^https:/.test(u)?`<a href="${esc(u)}" aria-label="${n}">${svg}</a>`:`<span role="img" aria-label="${n}">${svg}</span>`}</li>`}).join('');
     for(const l of document.querySelectorAll('.social'))l.innerHTML=icons;
@@ -341,7 +340,7 @@ function keepPlace(){
 
 /* ---------- start ---------- */
 try{
-  const json=f=>fetch(`data/${f}.json?v=eca2a2df`).then(r=>r.ok?r.json():null).catch(()=>null);
+  const json=f=>fetch(`data/${f}.json?v=b7180747`).then(r=>r.ok?r.json():null).catch(()=>null);
   [list,policies,firm]=await Promise.all([shop.products(),json('policies').then(p=>p||{}),json('company')]);for(const p of list)byId.set(p.id,p);
   const lead=['line-duck-tee','skeleton-duck-tee'].map(i=>byId.get(i)).filter(Boolean);
   $('#lead').innerHTML=lead.map((p,i)=>card(p,i)).join('');
