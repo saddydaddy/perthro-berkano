@@ -1,9 +1,9 @@
-import * as shop from './stores/shopify.js?v=c1226dsk';
-import * as cart from './cart.js?v=c1226dsk';
-import {lite,start as startMotion} from './motion.js?v=c1226dsk';
-import {sheet} from './sheet.js?v=c1226dsk';
-import {wave} from './wave.js?v=c1226dsk';
-import {pencil} from './pencil.js?v=c1226dsk';
+import * as shop from './stores/shopify.js?v=c1226col';
+import * as cart from './cart.js?v=c1226col';
+import {lite,start as startMotion} from './motion.js?v=c1226col';
+import {sheet} from './sheet.js?v=c1226col';
+import {wave} from './wave.js?v=c1226col';
+import {pencil} from './pencil.js?v=c1226col';
 
 const pb=window.pb;pb.set('code'); // the loading screen in index.html
 const $=s=>document.querySelector(s),root=document.documentElement;
@@ -42,6 +42,7 @@ const INFO={returns:'Returns & refunds',shipping:'Shipping',terms:'Terms',privac
 for(const k in INFO){const n=$('#cart').cloneNode(true);n.id=k;n.classList.add('info-sheet');n.setAttribute('aria-labelledby',k+'-name');$('#favourites').after(n)}
 $('#policies').innerHTML=Object.entries(INFO).map(([k,t])=>`${k=='legal'?'<i></i>':''}<a href="#${k}">${esc(t)}</a>`).join(''); // <i>: the second row begins here on a computer
 const CALM='<p class="calm"><a href="#returns">14-day returns</a> in the EU. Made to order, usually <a href="#shipping">sent in 2–7 business days</a>. <a href="#shipping">Free shipping</a> in the EU.</p>';
+const OFFER=''; // one line under the price, for example a code for a discount that really works in Shopify. Empty: no line
 let policies={},firm=null;
 
 const item=sheet($('#item'),()=>leave()),panes={cart:sheet($('#cart'),()=>leave()),favourites:sheet($('#favourites'),()=>leave())};
@@ -93,17 +94,20 @@ function fill(p){
   for(const i of[fly,shade]){i.width=p.w;i.height=p.h;i.src=source?.currentSrc||small(p)} // the picture already on the wall: nothing to load during the flight
   stage.style.setProperty('--k',p.w/p.h);shots(p);
   fly.alt=p.name;item.scroll.scrollTop=0;
-  info.innerHTML=`<div class="deal"><h2 id="item-name">${esc(p.name)}</h2><p class="price"></p><div class="sizes" role="group" aria-label="Size">${p.variants.map(v=>`<button type="button" data-size="${esc(v.size)}"${v.available?'':' disabled'}>${esc(v.size)}</button>`).join('')}</div><div class="buy"><button class="main" type="button" id="add"></button>${like(p)}</div><p class="hint" role="status"></p></div>${gone(p)?'':CALM}<div class="text">${p.text.map(t=>`<p>${esc(t)}</p>`).join('')}${p.variants[0].cm?chart(p):''}</div>`;
+  info.innerHTML=`<div class="deal"><h2 id="item-name">${esc(p.name)}</h2><p class="price"></p>${OFFER&&!gone(p)?`<p class="offer">${esc(OFFER)}</p>`:''}<div class="pick"><b>Select size</b>${p.variants[0].cm?'<button type="button" id="guide">Size chart</button>':''}</div><div class="sizes" role="group" aria-label="Size">${p.variants.map(v=>`<button type="button" data-size="${esc(v.size)}"${v.available?'':' disabled'}>${esc(v.size)}</button>`).join('')}</div><div class="buy"><button class="main" type="button" id="add"></button>${like(p)}</div><p class="hint" role="status"></p></div>${gone(p)?'':CALM}<div class="text">${p.text.map(t=>`<p>${esc(t)}</p>`).join('')}${p.variants[0].cm?chart(p):''}</div>`;
   paint();
 }
 function paint(){
-  info.querySelector('.price').textContent=money(variant(open,size)?.price??from(open));
+  // "was" in data/products.json: the price before a real discount (in the EU: the lowest of the last 30 days). Without it only the price stands here
+  const now=variant(open,size)?.price??from(open),was=+open.was||0;
+  info.querySelector('.price').innerHTML=esc(money(now))+(was>now?` <s><span class="sr">Before: </span>${esc(money(was))}</s> <em>${Math.round((1-now/was)*100)}% off</em>`:'');
   for(const b of info.querySelectorAll('[data-size]'))b.setAttribute('aria-pressed',b.dataset.size==size);
   $('#add').textContent=gone(open)?'Sold out':added?'View cart':'Add to cart';$('#add').disabled=gone(open);
 }
 info.addEventListener('click',e=>{
   const s=e.target.closest('[data-size]');
   if(s){size=s.dataset.size;added=false;picked=true;cart.pickSize(open.id,size);info.querySelector('.hint').textContent='';paint();return}
+  if(e.target.id=='guide')return info.querySelector('.chart').scrollIntoView({block:'center',behavior:lite()?'auto':'smooth'});
   if(e.target.id!='add')return;
   if(added)return go('cart');
   if(!size){info.querySelector('.hint').textContent='Choose a size first.';return}
@@ -340,7 +344,7 @@ function keepPlace(){
 
 /* ---------- start ---------- */
 try{
-  const json=f=>fetch(`data/${f}.json?v=c1226dsk`).then(r=>r.ok?r.json():null).catch(()=>null);
+  const json=f=>fetch(`data/${f}.json?v=c1226col`).then(r=>r.ok?r.json():null).catch(()=>null);
   [list,policies,firm]=await Promise.all([shop.products(),json('policies').then(p=>p||{}),json('company')]);for(const p of list)byId.set(p.id,p);
   const lead=['line-duck-tee','skeleton-duck-tee'].map(i=>byId.get(i)).filter(Boolean);
   $('#lead').innerHTML=lead.map((p,i)=>card(p,i)).join('');
