@@ -247,6 +247,12 @@ footer .mark{margin:0 auto 20px}
 .words{padding:56px max(48px,var(--safe)) 48px;max-width:none}.words.believe{padding-top:0;padding-bottom:72px}
 }
 @media(min-width:760px){.sheet{--edge:56px}.panel-sheet{--edge:max(32px,var(--safe),50% - 348px)}.rest .art{height:240px}.scroll{scrollbar-width:thin}.body{padding:0 40px 44px}.cartbody{padding:8px max(32px,var(--safe)) 60px}.sheet .bg{box-shadow:0 0 50px #0006}}
+/* an opened garment on a computer: air between the garment and the dots, the size chart on the right under the sizes and Add */
+@media(min-width:760px) and (min-height:501px){
+.many .slide{padding-bottom:calc(var(--low) + 48px)}.many .stage .fly,.many.stage .fly,.many .stage .shade,.many.stage .shade{width:min(100cqw,(100cqh - 48px)*var(--k))}
+.many .more:not(.man,.woman,.sleeve,.rear) img{height:calc(100% - 24px - var(--low) - 52px)}
+@container body (min-width:700px){.info .calm{margin-top:20px}.text{display:grid;grid-template-columns:minmax(0,62ch) 340px;grid-template-rows:repeat(8,auto) 1fr;justify-content:space-between;column-gap:48px;max-width:none;margin-top:20px}.text p{grid-column:1}.chart{grid-area:1/2/-1/3;align-self:start;margin-top:0}}
+}
 @media(hover:hover){.card a:hover .cap{text-decoration:underline;text-underline-offset:4px}}
 /* a phone lying on its side: the opened garment on the left, name, price, sizes and Add on the right */
 @media(max-height:500px) and (min-width:520px){
