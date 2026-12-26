@@ -1,9 +1,9 @@
-import * as shop from './stores/shopify.js?v=c1226col';
-import * as cart from './cart.js?v=c1226col';
-import {lite,start as startMotion} from './motion.js?v=c1226col';
-import {sheet} from './sheet.js?v=c1226col';
-import {wave} from './wave.js?v=c1226col';
-import {pencil} from './pencil.js?v=c1226col';
+import * as shop from './stores/shopify.js?v=c1226mod';
+import * as cart from './cart.js?v=c1226mod';
+import {lite,start as startMotion} from './motion.js?v=c1226mod';
+import {sheet} from './sheet.js?v=c1226mod';
+import {wave} from './wave.js?v=c1226mod';
+import {pencil} from './pencil.js?v=c1226mod';
 
 const pb=window.pb;pb.set('code'); // the loading screen in index.html
 const $=s=>document.querySelector(s),root=document.documentElement;
@@ -94,7 +94,7 @@ function fill(p){
   for(const i of[fly,shade]){i.width=p.w;i.height=p.h;i.src=source?.currentSrc||small(p)} // the picture already on the wall: nothing to load during the flight
   stage.style.setProperty('--k',p.w/p.h);shots(p);
   fly.alt=p.name;item.scroll.scrollTop=0;
-  info.innerHTML=`<div class="deal"><h2 id="item-name">${esc(p.name)}</h2><p class="price"></p>${OFFER&&!gone(p)?`<p class="offer">${esc(OFFER)}</p>`:''}<div class="pick"><b>Select size</b>${p.variants[0].cm?'<button type="button" id="guide">Size chart</button>':''}</div><div class="sizes" role="group" aria-label="Size">${p.variants.map(v=>`<button type="button" data-size="${esc(v.size)}"${v.available?'':' disabled'}>${esc(v.size)}</button>`).join('')}</div><div class="buy"><button class="main" type="button" id="add"></button>${like(p)}</div><p class="hint" role="status"></p></div>${gone(p)?'':CALM}<div class="text">${p.text.map(t=>`<p>${esc(t)}</p>`).join('')}${p.variants[0].cm?chart(p):''}</div>`;
+  info.innerHTML=`<div class="deal"><h2 id="item-name">${esc(p.name)}</h2>${p.model?`<p class="model">${esc(p.model)}</p>`:''}<p class="price"></p>${OFFER&&!gone(p)?`<p class="offer">${esc(OFFER)}</p>`:''}<div class="pick"><b>Select size</b>${p.variants[0].cm?'<button type="button" id="guide">Size chart</button>':''}</div><div class="sizes" role="group" aria-label="Size">${p.variants.map(v=>`<button type="button" data-size="${esc(v.size)}"${v.available?'':' disabled'}>${esc(v.size)}</button>`).join('')}</div><div class="buy"><button class="main" type="button" id="add"></button>${like(p)}</div><p class="hint" role="status"></p></div>${gone(p)?'':CALM}<div class="text">${p.text.map(t=>`<p>${esc(t)}</p>`).join('')}${p.variants[0].cm?chart(p):''}</div>`;
   paint();
 }
 function paint(){
@@ -344,7 +344,7 @@ function keepPlace(){
 
 /* ---------- start ---------- */
 try{
-  const json=f=>fetch(`data/${f}.json?v=c1226col`).then(r=>r.ok?r.json():null).catch(()=>null);
+  const json=f=>fetch(`data/${f}.json?v=c1226mod`).then(r=>r.ok?r.json():null).catch(()=>null);
   [list,policies,firm]=await Promise.all([shop.products(),json('policies').then(p=>p||{}),json('company')]);for(const p of list)byId.set(p.id,p);
   const lead=['line-duck-tee','skeleton-duck-tee'].map(i=>byId.get(i)).filter(Boolean);
   $('#lead').innerHTML=lead.map((p,i)=>card(p,i)).join('');
