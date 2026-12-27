@@ -1,9 +1,9 @@
-import * as shop from './stores/shopify.js?v=c1227ppl';
-import * as cart from './cart.js?v=c1227ppl';
-import {lite,start as startMotion} from './motion.js?v=c1227ppl';
-import {sheet} from './sheet.js?v=c1227ppl';
-import {wave} from './wave.js?v=c1227ppl';
-import {pencil} from './pencil.js?v=c1227ppl';
+import * as shop from './stores/shopify.js?v=c1227drg';
+import * as cart from './cart.js?v=c1227drg';
+import {lite,start as startMotion} from './motion.js?v=c1227drg';
+import {sheet} from './sheet.js?v=c1227drg';
+import {wave} from './wave.js?v=c1227drg';
+import {pencil} from './pencil.js?v=c1227drg';
 
 const pb=window.pb;pb.set('code'); // the loading screen in index.html
 const $=s=>document.querySelector(s),root=document.documentElement;
@@ -61,7 +61,7 @@ function still(on){if(on)first();strip.classList.toggle('still',on);if(!on)first
 function shots(p){
   still(true);for(const s of strip.querySelectorAll('.more'))s.remove();
   const all=p.shots||[];
-  strip.insertAdjacentHTML('beforeend',all.map(k=>`<div class="slide more ${k}"><img alt="${esc(p.name)}, ${SHOTS[k]}" draggable="false" data-src="img/m/${p.img}-${k}.webp?p=1227"></div>`).join(''));
+  strip.insertAdjacentHTML('beforeend',all.map(k=>`<div class="slide more ${k}"><img alt="${esc(p.name)}, ${SHOTS[k]}" draggable="false" data-src="img/m/${p.img}-${k}.webp?p=1227b"></div>`).join(''));
   dots.innerHTML=all.length?[0,...all].map((k,i)=>`<button type="button" aria-label="Photo ${i+1}"></button>`).join(''):'';
   stage.classList.toggle('many',all.length>0);mark();
 }
@@ -75,6 +75,25 @@ function mark(){const n=spot();[...dots.children].forEach((d,i)=>d.setAttribute(
 function turn(n){aim=Math.max(0,Math.min(strip.children.length-1,n));strip.scrollTo({left:aim*strip.clientWidth,behavior:lite()?'instant':'smooth'});clearTimeout(aimed);aimed=setTimeout(()=>aim=null,500)}
 const step=d=>turn((aim??spot())+d);
 strip.addEventListener('scroll',mark,{passive:true});
+// With a mouse: the row of photos follows the hand sideways, a short push is enough for the next photo. Down closes the garment (js/sheet.js).
+let held=0;
+strip.addEventListener('pointerdown',e=>{
+  if(e.pointerType!='mouse'||e.button||strip.children.length<2||strip.classList.contains('still'))return;
+  const x0=e.clientX,y0=e.clientY,from=strip.scrollLeft,was=spot();let mode='?',trail=[[x0,e.timeStamp]];
+  const mv=e=>{
+    const dx=e.clientX-x0,dy=e.clientY-y0;
+    if(mode=='?'){if(Math.hypot(dx,dy)<5)return;mode=Math.abs(dx)>Math.abs(dy)?'swipe':'no';if(mode=='swipe'){clearTimeout(held);aim=null;strip.style.scrollSnapType='none';stage.classList.add('held')}}
+    if(mode!='swipe')return;
+    strip.scrollTo({left:from-dx,behavior:'instant'});trail.push([e.clientX,e.timeStamp]);if(trail.length>6)trail.shift();
+  },up=e=>{
+    removeEventListener('pointermove',mv);removeEventListener('pointerup',up);removeEventListener('pointercancel',up);
+    if(mode!='swipe')return;stage.classList.remove('held');
+    const a=trail[0],b=trail.at(-1),v=e.timeStamp-b[1]>80?0:(b[0]-a[0])/Math.max(1,b[1]-a[1]),dx=b[0]-x0;
+    turn(was+(Math.abs(dx)>strip.clientWidth*.2||Math.abs(v)>.3&&v*dx>0?-Math.sign(dx):0));
+    held=setTimeout(()=>strip.style.scrollSnapType='',600);
+  };
+  addEventListener('pointermove',mv);addEventListener('pointerup',up);addEventListener('pointercancel',up);
+});
 stage.addEventListener('click',e=>{const t=e.target.closest('.turn'),d=e.target.closest('.dots button');if(t)step(t.classList.contains('next')?1:-1);else if(d)turn([...dots.children].indexOf(d))});
 addEventListener('keydown',e=>{if(open&&!panel&&!e.target.closest('input,select')&&(e.key=='ArrowRight'||e.key=='ArrowLeft'))step(e.key=='ArrowRight'?1:-1)});
 // two fingers sideways on a trackpad: one photo for one move, however long it runs on by itself
@@ -344,7 +363,7 @@ function keepPlace(){
 
 /* ---------- start ---------- */
 try{
-  const json=f=>fetch(`data/${f}.json?v=c1227ppl`).then(r=>r.ok?r.json():null).catch(()=>null);
+  const json=f=>fetch(`data/${f}.json?v=c1227drg`).then(r=>r.ok?r.json():null).catch(()=>null);
   [list,policies,firm]=await Promise.all([shop.products(),json('policies').then(p=>p||{}),json('company')]);for(const p of list)byId.set(p.id,p);
   const lead=['line-duck-tee','skeleton-duck-tee'].map(i=>byId.get(i)).filter(Boolean);
   $('#lead').innerHTML=lead.map((p,i)=>card(p,i)).join('');

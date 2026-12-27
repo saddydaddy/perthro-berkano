@@ -140,6 +140,7 @@ footer img{display:block;width:100%;height:auto;margin:0 auto 28px}
 /* the garment gets all the room that the grab line above and the .deal rows below leave, up to nearly the full width */
 #item{--deal:186px} /* its real height is set in js/app.js */
 .stage{position:relative;margin:-10px 8px 0;height:max(230px,min(100vh - 34px - var(--deal),(min(100vw,var(--col)) - 16px)/var(--k)));height:max(230px,min(100svh - 34px - var(--deal),(min(100vw,var(--col)) - 16px)/var(--k)));touch-action:pan-y;cursor:grab}
+.stage.held{cursor:grabbing}
 .stage{container-type:size}
 /* the photos: the browser's own sideways scroll, one photo a step. The strip is larger than the stage, so the shadow is not cut */
 .strip{--low:40px;position:absolute;inset:-12px -8px calc(-1*var(--low));display:flex;overflow:auto hidden;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none;touch-action:pan-x pan-y}.strip::-webkit-scrollbar{display:none}
