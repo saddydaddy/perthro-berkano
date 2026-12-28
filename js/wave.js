@@ -2,7 +2,7 @@
 // A narrow strip lies over the page and inverts what is between the straight line and the moving one,
 // so the ground, the logo, the letters and the captions change colour exactly along the curve.
 // Garments stay in front of it. It is there only while the line moves; at rest nothing is left of it.
-import {lite,janky,forced} from './motion.js?v=c1227vib';
+import {lite,janky,forced} from './motion.js?v=c1228lin';
 const STEP=20;                          // px between points
 const SPEED=170,PULL=7.5,DAMP=5,SOFT=4; // px/s along the line (slow: the ripple stays local), spring to the centre, decay, smoothing
 const EASE=.07;                         // s over which a touch is handed to the line, so it never jerks
@@ -32,6 +32,7 @@ export function wave(shop,early){             // early: the string of the loadin
     shapes.set(img,s);return s;
   }
   function measure(){
+    const half=pb.edge();                  // index.html
     W=shop.clientWidth;H=innerHeight;mid=W/2;max=matchMedia('(pointer:coarse)').matches?Math.min(64,W*TOUCHMAX):W*MAXPART;x0=shop.getBoundingClientRect().left;dpr=Math.min(4,devicePixelRatio||1);
     const y0=scrollY,box=e=>{const r=e.getBoundingClientRect();return{l:r.left-x0,r:r.right-x0,t:r.top+y0,b:r.bottom+y0,w:r.width,h:r.height}};
     const q=s=>document.querySelector(s);
@@ -55,9 +56,9 @@ export function wave(shop,early){             // early: the string of the loadin
       const m=t.map((x,i)=>Math.min(x,t[i-1]??x,t[i+1]??x));
       for(let i=0;i<t.length;i++)t[i]=((m[i-1]??m[i])+2*m[i]+(m[i+1]??m[i]))/4;
     }
-    // the strip sits on whole screen pixels, and `line` is the very pixel where the CSS changes colour
+    // the strip sits on whole screen pixels, and so does the edge of the halves
     const a=Math.round((x0+Math.floor(mid-max-3))*dpr),b=Math.round((x0+Math.ceil(mid+max+3))*dpr); // whole px from the column's edge: Safari shifts a canvas on half a px
-    line=Math.ceil((Math.round(x0*dpr)+Math.round((x0+W)*dpr))/2-.5)-a;left=a/dpr-x0;wide=(b-a)/dpr;
+    line=Math.round(x0*dpr)+half-a;left=a/dpr-x0;wide=(b-a)/dpr;
     const n=Math.min(ends,Math.ceil(H*1.5/STEP));
     if(n+1!=u.length){u=new Float32Array(n+1);v=new Float32Array(n+1);f=new Float32Array(n+1)}else{u.fill(0);v.fill(0);f.fill(0)}
     cv.style.cssText=`left:${left}px;width:${wide}px;height:${n*STEP}px`;

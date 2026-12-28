@@ -31,7 +31,7 @@ ul{list-style:none;margin:0;padding:0}
 [aria-pressed=true]>.heart,.has>.heart{fill:#e8192c;stroke:#e8192c}.bar .has>.heart{fill:#fff;stroke:#fff}
 
 footer .mark{width:100%;margin:0 auto 15px}footer .mark path{fill:#fff}
-.split{margin:0;padding:30px 0 26px;text-align:center;font-size:clamp(46px,11cqw,92px);line-height:1;font-weight:600;color:transparent;background:linear-gradient(90deg,#000 50%,#fff 0);-webkit-background-clip:text;background-clip:text}
+.split{margin:0;padding:30px 0 26px;text-align:center;font-size:clamp(46px,11cqw,92px);line-height:1;font-weight:600;color:transparent;background:linear-gradient(90deg,#000 var(--half,50%),#fff 0);-webkit-background-clip:text;background-clip:text}
 
 .duo,.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
 .grid{grid-auto-rows:1fr;padding:12px 0 24px}
@@ -277,7 +277,6 @@ footer .mark{margin:0 auto 20px}
 }
 /* where the stage is sticky it is a layer of its own: the dots and arrows need its own ground to invert. Not during the flight */
 @media(min-width:1000px) and (min-height:501px),(max-height:500px) and (min-width:520px){.stage:has(.strip:not(.still)){background:var(--paper),#fff}.dark .stage:has(.strip:not(.still)){background:var(--paper),#1b1b1b}}
-@media(hover:hover){.card a:hover .cap{text-decoration:underline;text-underline-offset:4px}}
 /* a phone lying on its side: the opened garment on the left, name, price, sizes and Add on the right */
 @media(max-height:500px) and (min-width:520px){
 .body{display:grid;grid-template-columns:1fr 1fr;padding:0 max(16px,var(--safe))}.sheet{--edge:max(16px,var(--safe))}#item .grab{height:40px;margin-bottom:-40px}
