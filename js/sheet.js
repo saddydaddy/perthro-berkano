@@ -1,5 +1,5 @@
 // A full-screen sheet that follows the finger down and either springs back or closes.
-import {lite} from './motion.js?v=c1229frg';
+import {lite} from './motion.js?v=63abc6cb';
 export function sheet(el,onClose){
   const scroll=el.querySelector('.scroll');let x0,y0,mode='',y=0,trail=[];
   const reset=()=>{el.style.transform='';el.classList.remove('drag');y=0};

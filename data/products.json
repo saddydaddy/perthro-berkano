@@ -276,7 +276,8 @@
     ]
    }
   ],
-  "model": "Unisex Organic Cotton Creator 2.0 T-Shirt"
+  "model": "Unisex Organic Cotton Creator 2.0 T-Shirt",
+  "rank": 6
  },
  {
   "id": "premium-long-sleeve",
@@ -457,7 +458,8 @@
     ]
    }
   ],
-  "model": "Unisex Organic Cotton Creator 2.0 T-Shirt"
+  "model": "Unisex Organic Cotton Creator 2.0 T-Shirt",
+  "rank": 16
  },
  {
   "id": "tram-blueprint-tee",
@@ -560,7 +562,8 @@
     ]
    }
   ],
-  "model": "Unisex Organic Cotton Creator 2.0 T-Shirt"
+  "model": "Unisex Organic Cotton Creator 2.0 T-Shirt",
+  "rank": 23
  },
  {
   "id": "garment-dyed-long-sleeve",
@@ -815,7 +818,8 @@
     ]
    }
   ],
-  "model": "Unisex Organic Cotton Creator 2.0 T-Shirt"
+  "model": "Unisex Organic Cotton Creator 2.0 T-Shirt",
+  "rank": 30
  },
  {
   "id": "floppy-bones-tee",
@@ -918,7 +922,8 @@
     ]
    }
   ],
-  "model": "Unisex Organic Cotton Creator 2.0 T-Shirt"
+  "model": "Unisex Organic Cotton Creator 2.0 T-Shirt",
+  "rank": 4
  },
  {
   "id": "halftone-rabbit-tee",
@@ -1021,7 +1026,8 @@
     ]
    }
   ],
-  "model": "Unisex Organic Cotton Creator 2.0 T-Shirt"
+  "model": "Unisex Organic Cotton Creator 2.0 T-Shirt",
+  "rank": 10
  },
  {
   "id": "moody-ears-tee",
@@ -1124,7 +1130,8 @@
     ]
    }
   ],
-  "model": "Unisex Organic Cotton Creator 2.0 T-Shirt"
+  "model": "Unisex Organic Cotton Creator 2.0 T-Shirt",
+  "rank": 15
  },
  {
   "id": "peeking-cat-tee",
@@ -1226,7 +1233,8 @@
     ]
    }
   ],
-  "model": "Unisex Organic Cotton Creator 2.0 T-Shirt"
+  "model": "Unisex Organic Cotton Creator 2.0 T-Shirt",
+  "rank": 21
  },
  {
   "id": "echo-crowd-tee",
@@ -1329,7 +1337,8 @@
     ]
    }
   ],
-  "model": "Unisex Organic Cotton Creator 2.0 T-Shirt"
+  "model": "Unisex Organic Cotton Creator 2.0 T-Shirt",
+  "rank": 27
  },
  {
   "id": "skeleton-duck-tee",
@@ -1431,7 +1440,8 @@
     ]
    }
   ],
-  "model": "Unisex Organic Cotton Creator 2.0 T-Shirt"
+  "model": "Unisex Organic Cotton Creator 2.0 T-Shirt",
+  "rank": 32
  },
  {
   "id": "s-happens-tee",
@@ -1502,7 +1512,8 @@
     ]
    }
   ],
-  "model": "Unisex Organic Oversized High Neck Blaster 2.0 T-Shirt"
+  "model": "Unisex Organic Oversized High Neck Blaster 2.0 T-Shirt",
+  "rank": 38
  },
  {
   "id": "eye-tee",
@@ -1605,7 +1616,8 @@
     ]
    }
   ],
-  "model": "Unisex Organic Cotton Creator 2.0 T-Shirt"
+  "model": "Unisex Organic Cotton Creator 2.0 T-Shirt",
+  "rank": 42
  },
  {
   "id": "citrus-eye-tee",
@@ -1708,7 +1720,8 @@
     ]
    }
   ],
-  "model": "Unisex Organic Cotton Creator 2.0 T-Shirt"
+  "model": "Unisex Organic Cotton Creator 2.0 T-Shirt",
+  "rank": 45
  },
  {
   "id": "portal-reach-tee",
@@ -1811,7 +1824,8 @@
     ]
    }
   ],
-  "model": "Unisex Organic Cotton Creator 2.0 T-Shirt"
+  "model": "Unisex Organic Cotton Creator 2.0 T-Shirt",
+  "rank": 48
  },
  {
   "id": "great-artists-steal-hoodie",
@@ -1914,7 +1928,8 @@
     ]
    }
   ],
-  "model": "Unisex Heavy Blend Hoodie"
+  "model": "Unisex Heavy Blend Hoodie",
+  "rank": 9
  },
  {
   "id": "line-duck-hoodie",
@@ -2017,7 +2032,8 @@
     ]
    }
   ],
-  "model": "Unisex Heavy Blend Hoodie"
+  "model": "Unisex Heavy Blend Hoodie",
+  "rank": 19
  },
  {
   "id": "skeleton-bear-hoodie",
@@ -2218,7 +2234,8 @@
     ]
    }
   ],
-  "model": "Unisex Heavy Blend Hoodie"
+  "model": "Unisex Heavy Blend Hoodie",
+  "rank": 26
  },
  {
   "id": "talon-glove-blueprint-hoodie",
@@ -2419,7 +2436,8 @@
     ]
    }
   ],
-  "model": "Unisex Heavy Blend Hoodie"
+  "model": "Unisex Heavy Blend Hoodie",
+  "rank": 33
  },
  {
   "id": "round-rabbit-black-hoodie",
@@ -2522,7 +2540,8 @@
     ]
    }
   ],
-  "model": "Unisex Heavy Blend Hoodie"
+  "model": "Unisex Heavy Blend Hoodie",
+  "rank": 37
  },
  {
   "id": "floppy-bones-black-hoodie",
@@ -2625,7 +2644,8 @@
     ]
    }
   ],
-  "model": "Unisex Heavy Blend Hoodie"
+  "model": "Unisex Heavy Blend Hoodie",
+  "rank": 40
  },
  {
   "id": "floppy-bones-hoodie",
@@ -2728,7 +2748,8 @@
     ]
    }
   ],
-  "model": "Unisex Heavy Blend Hoodie"
+  "model": "Unisex Heavy Blend Hoodie",
+  "rank": 5
  },
  {
   "id": "halftone-rabbit-hoodie",
@@ -2831,7 +2852,8 @@
     ]
    }
   ],
-  "model": "Unisex Heavy Blend Hoodie"
+  "model": "Unisex Heavy Blend Hoodie",
+  "rank": 11
  },
  {
   "id": "moody-ears-hoodie",
@@ -2934,7 +2956,8 @@
     ]
    }
   ],
-  "model": "Unisex Heavy Blend Hoodie"
+  "model": "Unisex Heavy Blend Hoodie",
+  "rank": 17
  },
  {
   "id": "peeking-cat-hoodie",
@@ -3037,7 +3060,8 @@
     ]
    }
   ],
-  "model": "Unisex Heavy Blend Hoodie"
+  "model": "Unisex Heavy Blend Hoodie",
+  "rank": 22
  },
  {
   "id": "echo-crowd-hoodie",
@@ -3140,7 +3164,8 @@
     ]
    }
   ],
-  "model": "Unisex Heavy Blend Hoodie"
+  "model": "Unisex Heavy Blend Hoodie",
+  "rank": 28
  },
  {
   "id": "skeleton-duck-hoodie",
@@ -3242,7 +3267,8 @@
     ]
    }
   ],
-  "model": "Unisex Heavy Blend Hoodie"
+  "model": "Unisex Heavy Blend Hoodie",
+  "rank": 34
  },
  {
   "id": "eye-hoodie",
@@ -3345,7 +3371,8 @@
     ]
    }
   ],
-  "model": "Unisex Heavy Blend Hoodie"
+  "model": "Unisex Heavy Blend Hoodie",
+  "rank": 39
  },
  {
   "id": "citrus-eye-hoodie",
@@ -3448,7 +3475,8 @@
     ]
    }
   ],
-  "model": "Unisex Heavy Blend Hoodie"
+  "model": "Unisex Heavy Blend Hoodie",
+  "rank": 43
  },
  {
   "id": "portal-reach-hoodie",
@@ -3551,6 +3579,2040 @@
     ]
    }
   ],
-  "model": "Unisex Heavy Blend Hoodie"
+  "model": "Unisex Heavy Blend Hoodie",
+  "rank": 46
+ },
+ {
+  "id": "round-rabbit-crowd-tee",
+  "name": "Round Rabbit Crowd Tee",
+  "kind": "tee",
+  "tone": "white",
+  "img": "e24",
+  "w": 844,
+  "h": 926,
+  "shots": [
+   "man",
+   "woman",
+   "sleeve",
+   "fold"
+  ],
+  "text": [
+   "A crowd of rabbits curled into balls, in comic outlines and halftone dots, winding away into the distance.",
+   "Printed on demand on a soft organic cotton Creator 2.0 tee with a classic unisex fit.",
+   "Shipped across the EU. Wash inside out at 30°C."
+  ],
+  "variants": [
+   {
+    "size": "S",
+    "price": 37,
+    "available": true,
+    "ref": "0",
+    "cm": [
+     69,
+     49.5
+    ]
+   },
+   {
+    "size": "M",
+    "price": 37,
+    "available": true,
+    "ref": "32768",
+    "cm": [
+     73,
+     53.5
+    ]
+   },
+   {
+    "size": "L",
+    "price": 37,
+    "available": true,
+    "ref": "65536",
+    "cm": [
+     75,
+     56.5
+    ]
+   },
+   {
+    "size": "XL",
+    "price": 37,
+    "available": true,
+    "ref": "98304",
+    "cm": [
+     77,
+     59.5
+    ]
+   },
+   {
+    "size": "2XL",
+    "price": 39,
+    "available": true,
+    "ref": "131072",
+    "cm": [
+     79,
+     63.5
+    ]
+   },
+   {
+    "size": "3XL",
+    "price": 41,
+    "available": true,
+    "ref": "163840",
+    "cm": [
+     81,
+     67.5
+    ]
+   },
+   {
+    "size": "4XL",
+    "price": 43,
+    "available": true,
+    "ref": "196608",
+    "cm": [
+     83,
+     72.5
+    ]
+   },
+   {
+    "size": "5XL",
+    "price": 45,
+    "available": true,
+    "ref": "229376",
+    "cm": [
+     84,
+     77.5
+    ]
+   }
+  ],
+  "model": "Unisex Organic Cotton Creator 2.0 T-Shirt",
+  "only": "catalogue",
+  "style": "pattern",
+  "new": true,
+  "rank": 1
+ },
+ {
+  "id": "cute-hunter-tower-hoodie",
+  "name": "Cute Hunter Tower Hoodie",
+  "kind": "hoodie",
+  "tone": "white",
+  "img": "h-e27",
+  "w": 717,
+  "h": 928,
+  "shots": [
+   "man",
+   "woman",
+   "rear",
+   "hanger"
+  ],
+  "text": [
+   "Six wide-eyed cats in red headbands stacked into a tower, from black at the bottom to bright turquoise at the top.",
+   "Printed on demand on a heavy blend hoodie with a soft fleece interior, pouch pocket and classic unisex fit.",
+   "Shipped across the EU. Wash inside out at 30°C."
+  ],
+  "variants": [
+   {
+    "size": "S",
+    "price": 57,
+    "available": true,
+    "ref": "0",
+    "cm": [
+     68.5,
+     51
+    ]
+   },
+   {
+    "size": "M",
+    "price": 57,
+    "available": true,
+    "ref": "32768",
+    "cm": [
+     71,
+     56
+    ]
+   },
+   {
+    "size": "L",
+    "price": 57,
+    "available": true,
+    "ref": "65536",
+    "cm": [
+     73.5,
+     61
+    ]
+   },
+   {
+    "size": "XL",
+    "price": 57,
+    "available": true,
+    "ref": "98304",
+    "cm": [
+     76,
+     66
+    ]
+   },
+   {
+    "size": "2XL",
+    "price": 59,
+    "available": true,
+    "ref": "131072",
+    "cm": [
+     78.5,
+     71
+    ]
+   },
+   {
+    "size": "3XL",
+    "price": 61,
+    "available": true,
+    "ref": "163840",
+    "cm": [
+     81.5,
+     76
+    ]
+   },
+   {
+    "size": "4XL",
+    "price": 63,
+    "available": true,
+    "ref": "196608",
+    "cm": [
+     84,
+     81.5
+    ]
+   },
+   {
+    "size": "5XL",
+    "price": 65,
+    "available": true,
+    "ref": "229376",
+    "cm": [
+     86.5,
+     86.5
+    ]
+   }
+  ],
+  "model": "Unisex Heavy Blend Hoodie",
+  "only": "catalogue",
+  "style": "pattern",
+  "new": true,
+  "rank": 3
+ },
+ {
+  "id": "cute-hunter-echo-blue-tee",
+  "name": "Cute Hunter Echo Blue Tee",
+  "kind": "tee",
+  "tone": "white",
+  "img": "e28",
+  "w": 844,
+  "h": 926,
+  "shots": [
+   "man",
+   "woman",
+   "sleeve",
+   "fold"
+  ],
+  "text": [
+   "A black cat in a red headband with its own echoes behind it, turning from dark teal to bright turquoise.",
+   "Printed on demand on a soft organic cotton Creator 2.0 tee with a classic unisex fit.",
+   "Shipped across the EU. Wash inside out at 30°C."
+  ],
+  "variants": [
+   {
+    "size": "S",
+    "price": 37,
+    "available": true,
+    "ref": "0",
+    "cm": [
+     69,
+     49.5
+    ]
+   },
+   {
+    "size": "M",
+    "price": 37,
+    "available": true,
+    "ref": "32768",
+    "cm": [
+     73,
+     53.5
+    ]
+   },
+   {
+    "size": "L",
+    "price": 37,
+    "available": true,
+    "ref": "65536",
+    "cm": [
+     75,
+     56.5
+    ]
+   },
+   {
+    "size": "XL",
+    "price": 37,
+    "available": true,
+    "ref": "98304",
+    "cm": [
+     77,
+     59.5
+    ]
+   },
+   {
+    "size": "2XL",
+    "price": 39,
+    "available": true,
+    "ref": "131072",
+    "cm": [
+     79,
+     63.5
+    ]
+   },
+   {
+    "size": "3XL",
+    "price": 41,
+    "available": true,
+    "ref": "163840",
+    "cm": [
+     81,
+     67.5
+    ]
+   },
+   {
+    "size": "4XL",
+    "price": 43,
+    "available": true,
+    "ref": "196608",
+    "cm": [
+     83,
+     72.5
+    ]
+   },
+   {
+    "size": "5XL",
+    "price": 45,
+    "available": true,
+    "ref": "229376",
+    "cm": [
+     84,
+     77.5
+    ]
+   }
+  ],
+  "model": "Unisex Organic Cotton Creator 2.0 T-Shirt",
+  "only": "catalogue",
+  "style": "pattern",
+  "new": true,
+  "rank": 7
+ },
+ {
+  "id": "cute-hunter-echo-blue-hoodie",
+  "name": "Cute Hunter Echo Blue Hoodie",
+  "kind": "hoodie",
+  "tone": "white",
+  "img": "h-e29",
+  "w": 717,
+  "h": 928,
+  "shots": [
+   "man",
+   "woman",
+   "rear",
+   "hanger"
+  ],
+  "text": [
+   "A black cat in a red headband with its own echoes behind it, turning from dark teal to bright turquoise.",
+   "Printed on demand on a heavy blend hoodie with a soft fleece interior, pouch pocket and classic unisex fit.",
+   "Shipped across the EU. Wash inside out at 30°C."
+  ],
+  "variants": [
+   {
+    "size": "S",
+    "price": 57,
+    "available": true,
+    "ref": "0",
+    "cm": [
+     68.5,
+     51
+    ]
+   },
+   {
+    "size": "M",
+    "price": 57,
+    "available": true,
+    "ref": "32768",
+    "cm": [
+     71,
+     56
+    ]
+   },
+   {
+    "size": "L",
+    "price": 57,
+    "available": true,
+    "ref": "65536",
+    "cm": [
+     73.5,
+     61
+    ]
+   },
+   {
+    "size": "XL",
+    "price": 57,
+    "available": true,
+    "ref": "98304",
+    "cm": [
+     76,
+     66
+    ]
+   },
+   {
+    "size": "2XL",
+    "price": 59,
+    "available": true,
+    "ref": "131072",
+    "cm": [
+     78.5,
+     71
+    ]
+   },
+   {
+    "size": "3XL",
+    "price": 61,
+    "available": true,
+    "ref": "163840",
+    "cm": [
+     81.5,
+     76
+    ]
+   },
+   {
+    "size": "4XL",
+    "price": 63,
+    "available": true,
+    "ref": "196608",
+    "cm": [
+     84,
+     81.5
+    ]
+   },
+   {
+    "size": "5XL",
+    "price": 65,
+    "available": true,
+    "ref": "229376",
+    "cm": [
+     86.5,
+     86.5
+    ]
+   }
+  ],
+  "model": "Unisex Heavy Blend Hoodie",
+  "only": "catalogue",
+  "style": "pattern",
+  "new": true,
+  "rank": 8
+ },
+ {
+  "id": "cute-hunter-echo-rainbow-tee",
+  "name": "Cute Hunter Echo Rainbow Tee",
+  "kind": "tee",
+  "tone": "white",
+  "img": "e30",
+  "w": 844,
+  "h": 926,
+  "shots": [
+   "man",
+   "woman",
+   "sleeve",
+   "fold"
+  ],
+  "text": [
+   "A pink cat in a red headband with its own echoes behind it, running through the rainbow to violet.",
+   "Printed on demand on a soft organic cotton Creator 2.0 tee with a classic unisex fit.",
+   "Shipped across the EU. Wash inside out at 30°C."
+  ],
+  "variants": [
+   {
+    "size": "S",
+    "price": 37,
+    "available": true,
+    "ref": "0",
+    "cm": [
+     69,
+     49.5
+    ]
+   },
+   {
+    "size": "M",
+    "price": 37,
+    "available": true,
+    "ref": "32768",
+    "cm": [
+     73,
+     53.5
+    ]
+   },
+   {
+    "size": "L",
+    "price": 37,
+    "available": true,
+    "ref": "65536",
+    "cm": [
+     75,
+     56.5
+    ]
+   },
+   {
+    "size": "XL",
+    "price": 37,
+    "available": true,
+    "ref": "98304",
+    "cm": [
+     77,
+     59.5
+    ]
+   },
+   {
+    "size": "2XL",
+    "price": 39,
+    "available": true,
+    "ref": "131072",
+    "cm": [
+     79,
+     63.5
+    ]
+   },
+   {
+    "size": "3XL",
+    "price": 41,
+    "available": true,
+    "ref": "163840",
+    "cm": [
+     81,
+     67.5
+    ]
+   },
+   {
+    "size": "4XL",
+    "price": 43,
+    "available": true,
+    "ref": "196608",
+    "cm": [
+     83,
+     72.5
+    ]
+   },
+   {
+    "size": "5XL",
+    "price": 45,
+    "available": true,
+    "ref": "229376",
+    "cm": [
+     84,
+     77.5
+    ]
+   }
+  ],
+  "model": "Unisex Organic Cotton Creator 2.0 T-Shirt",
+  "only": "catalogue",
+  "style": "pattern",
+  "new": true,
+  "rank": 13
+ },
+ {
+  "id": "cute-hunter-sunflower-tee",
+  "name": "Cute Hunter Sunflower Tee",
+  "kind": "tee",
+  "tone": "white",
+  "img": "e31",
+  "w": 844,
+  "h": 926,
+  "shots": [
+   "man",
+   "woman",
+   "sleeve",
+   "fold"
+  ],
+  "text": [
+   "Dozens of little cats in headbands set in rings like sunflower seeds, from violet in the middle to pink at the edge.",
+   "Printed on demand on a soft organic cotton Creator 2.0 tee with a classic unisex fit.",
+   "Shipped across the EU. Wash inside out at 30°C."
+  ],
+  "variants": [
+   {
+    "size": "S",
+    "price": 37,
+    "available": true,
+    "ref": "0",
+    "cm": [
+     69,
+     49.5
+    ]
+   },
+   {
+    "size": "M",
+    "price": 37,
+    "available": true,
+    "ref": "32768",
+    "cm": [
+     73,
+     53.5
+    ]
+   },
+   {
+    "size": "L",
+    "price": 37,
+    "available": true,
+    "ref": "65536",
+    "cm": [
+     75,
+     56.5
+    ]
+   },
+   {
+    "size": "XL",
+    "price": 37,
+    "available": true,
+    "ref": "98304",
+    "cm": [
+     77,
+     59.5
+    ]
+   },
+   {
+    "size": "2XL",
+    "price": 39,
+    "available": true,
+    "ref": "131072",
+    "cm": [
+     79,
+     63.5
+    ]
+   },
+   {
+    "size": "3XL",
+    "price": 41,
+    "available": true,
+    "ref": "163840",
+    "cm": [
+     81,
+     67.5
+    ]
+   },
+   {
+    "size": "4XL",
+    "price": 43,
+    "available": true,
+    "ref": "196608",
+    "cm": [
+     83,
+     72.5
+    ]
+   },
+   {
+    "size": "5XL",
+    "price": 45,
+    "available": true,
+    "ref": "229376",
+    "cm": [
+     84,
+     77.5
+    ]
+   }
+  ],
+  "model": "Unisex Organic Cotton Creator 2.0 T-Shirt",
+  "only": "catalogue",
+  "style": "pattern",
+  "new": true,
+  "rank": 18
+ },
+ {
+  "id": "cute-hunter-wave-black-print-hoodie",
+  "name": "Cute Hunter Wave Black Print Hoodie",
+  "kind": "hoodie",
+  "tone": "white",
+  "img": "h-e32",
+  "w": 717,
+  "h": 928,
+  "shots": [
+   "man",
+   "woman",
+   "rear",
+   "hanger"
+  ],
+  "text": [
+   "Rows of little black cats in red headbands riding a wave.",
+   "Printed on demand on a heavy blend hoodie with a soft fleece interior, pouch pocket and classic unisex fit.",
+   "Shipped across the EU. Wash inside out at 30°C."
+  ],
+  "variants": [
+   {
+    "size": "S",
+    "price": 57,
+    "available": true,
+    "ref": "0",
+    "cm": [
+     68.5,
+     51
+    ]
+   },
+   {
+    "size": "M",
+    "price": 57,
+    "available": true,
+    "ref": "32768",
+    "cm": [
+     71,
+     56
+    ]
+   },
+   {
+    "size": "L",
+    "price": 57,
+    "available": true,
+    "ref": "65536",
+    "cm": [
+     73.5,
+     61
+    ]
+   },
+   {
+    "size": "XL",
+    "price": 57,
+    "available": true,
+    "ref": "98304",
+    "cm": [
+     76,
+     66
+    ]
+   },
+   {
+    "size": "2XL",
+    "price": 59,
+    "available": true,
+    "ref": "131072",
+    "cm": [
+     78.5,
+     71
+    ]
+   },
+   {
+    "size": "3XL",
+    "price": 61,
+    "available": true,
+    "ref": "163840",
+    "cm": [
+     81.5,
+     76
+    ]
+   },
+   {
+    "size": "4XL",
+    "price": 63,
+    "available": true,
+    "ref": "196608",
+    "cm": [
+     84,
+     81.5
+    ]
+   },
+   {
+    "size": "5XL",
+    "price": 65,
+    "available": true,
+    "ref": "229376",
+    "cm": [
+     86.5,
+     86.5
+    ]
+   }
+  ],
+  "model": "Unisex Heavy Blend Hoodie",
+  "only": "catalogue",
+  "style": "pattern",
+  "new": true,
+  "rank": 14
+ },
+ {
+  "id": "cute-hunter-wave-blue-violet-hoodie",
+  "name": "Cute Hunter Wave Blue Violet Hoodie",
+  "kind": "hoodie",
+  "tone": "white",
+  "img": "h-e33",
+  "w": 717,
+  "h": 928,
+  "shots": [
+   "man",
+   "woman",
+   "rear",
+   "hanger"
+  ],
+  "text": [
+   "Rows of little cats in headbands riding a wave, fading from bright blue to violet.",
+   "Printed on demand on a heavy blend hoodie with a soft fleece interior, pouch pocket and classic unisex fit.",
+   "Shipped across the EU. Wash inside out at 30°C."
+  ],
+  "variants": [
+   {
+    "size": "S",
+    "price": 57,
+    "available": true,
+    "ref": "0",
+    "cm": [
+     68.5,
+     51
+    ]
+   },
+   {
+    "size": "M",
+    "price": 57,
+    "available": true,
+    "ref": "32768",
+    "cm": [
+     71,
+     56
+    ]
+   },
+   {
+    "size": "L",
+    "price": 57,
+    "available": true,
+    "ref": "65536",
+    "cm": [
+     73.5,
+     61
+    ]
+   },
+   {
+    "size": "XL",
+    "price": 57,
+    "available": true,
+    "ref": "98304",
+    "cm": [
+     76,
+     66
+    ]
+   },
+   {
+    "size": "2XL",
+    "price": 59,
+    "available": true,
+    "ref": "131072",
+    "cm": [
+     78.5,
+     71
+    ]
+   },
+   {
+    "size": "3XL",
+    "price": 61,
+    "available": true,
+    "ref": "163840",
+    "cm": [
+     81.5,
+     76
+    ]
+   },
+   {
+    "size": "4XL",
+    "price": 63,
+    "available": true,
+    "ref": "196608",
+    "cm": [
+     84,
+     81.5
+    ]
+   },
+   {
+    "size": "5XL",
+    "price": 65,
+    "available": true,
+    "ref": "229376",
+    "cm": [
+     86.5,
+     86.5
+    ]
+   }
+  ],
+  "model": "Unisex Heavy Blend Hoodie",
+  "only": "catalogue",
+  "style": "pattern",
+  "new": true,
+  "rank": 20
+ },
+ {
+  "id": "sitting-rabbit-hoodie",
+  "name": "Sitting Rabbit Hoodie",
+  "kind": "hoodie",
+  "tone": "white",
+  "img": "h-e34",
+  "w": 717,
+  "h": 928,
+  "shots": [
+   "man",
+   "woman",
+   "rear",
+   "hanger"
+  ],
+  "text": [
+   "A long-faced rabbit with a curly quiff, sitting cross-legged and not impressed.",
+   "Printed on demand on a heavy blend hoodie with a soft fleece interior, pouch pocket and classic unisex fit.",
+   "Shipped across the EU. Wash inside out at 30°C."
+  ],
+  "variants": [
+   {
+    "size": "S",
+    "price": 57,
+    "available": true,
+    "ref": "0",
+    "cm": [
+     68.5,
+     51
+    ]
+   },
+   {
+    "size": "M",
+    "price": 57,
+    "available": true,
+    "ref": "32768",
+    "cm": [
+     71,
+     56
+    ]
+   },
+   {
+    "size": "L",
+    "price": 57,
+    "available": true,
+    "ref": "65536",
+    "cm": [
+     73.5,
+     61
+    ]
+   },
+   {
+    "size": "XL",
+    "price": 57,
+    "available": true,
+    "ref": "98304",
+    "cm": [
+     76,
+     66
+    ]
+   },
+   {
+    "size": "2XL",
+    "price": 59,
+    "available": true,
+    "ref": "131072",
+    "cm": [
+     78.5,
+     71
+    ]
+   },
+   {
+    "size": "3XL",
+    "price": 61,
+    "available": true,
+    "ref": "163840",
+    "cm": [
+     81.5,
+     76
+    ]
+   },
+   {
+    "size": "4XL",
+    "price": 63,
+    "available": true,
+    "ref": "196608",
+    "cm": [
+     84,
+     81.5
+    ]
+   },
+   {
+    "size": "5XL",
+    "price": 65,
+    "available": true,
+    "ref": "229376",
+    "cm": [
+     86.5,
+     86.5
+    ]
+   }
+  ],
+  "model": "Unisex Heavy Blend Hoodie",
+  "only": "catalogue",
+  "style": "drawing",
+  "new": true,
+  "rank": 25
+ },
+ {
+  "id": "sitting-rabbit-crowd-hoodie",
+  "name": "Sitting Rabbit Crowd Hoodie",
+  "kind": "hoodie",
+  "tone": "white",
+  "img": "h-e35",
+  "w": 717,
+  "h": 928,
+  "shots": [
+   "man",
+   "woman",
+   "rear",
+   "hanger"
+  ],
+  "text": [
+   "A crowd of long-eared rabbits sitting cross-legged, one behind another, winding away into the distance.",
+   "Printed on demand on a heavy blend hoodie with a soft fleece interior, pouch pocket and classic unisex fit.",
+   "Shipped across the EU. Wash inside out at 30°C."
+  ],
+  "variants": [
+   {
+    "size": "S",
+    "price": 57,
+    "available": true,
+    "ref": "0",
+    "cm": [
+     68.5,
+     51
+    ]
+   },
+   {
+    "size": "M",
+    "price": 57,
+    "available": true,
+    "ref": "32768",
+    "cm": [
+     71,
+     56
+    ]
+   },
+   {
+    "size": "L",
+    "price": 57,
+    "available": true,
+    "ref": "65536",
+    "cm": [
+     73.5,
+     61
+    ]
+   },
+   {
+    "size": "XL",
+    "price": 57,
+    "available": true,
+    "ref": "98304",
+    "cm": [
+     76,
+     66
+    ]
+   },
+   {
+    "size": "2XL",
+    "price": 59,
+    "available": true,
+    "ref": "131072",
+    "cm": [
+     78.5,
+     71
+    ]
+   },
+   {
+    "size": "3XL",
+    "price": 61,
+    "available": true,
+    "ref": "163840",
+    "cm": [
+     81.5,
+     76
+    ]
+   },
+   {
+    "size": "4XL",
+    "price": 63,
+    "available": true,
+    "ref": "196608",
+    "cm": [
+     84,
+     81.5
+    ]
+   },
+   {
+    "size": "5XL",
+    "price": 65,
+    "available": true,
+    "ref": "229376",
+    "cm": [
+     86.5,
+     86.5
+    ]
+   }
+  ],
+  "model": "Unisex Heavy Blend Hoodie",
+  "only": "catalogue",
+  "style": "pattern",
+  "new": true,
+  "rank": 31
+ },
+ {
+  "id": "sitting-rabbit-crowd-blue-hoodie",
+  "name": "Sitting Rabbit Crowd Blue Hoodie",
+  "kind": "hoodie",
+  "tone": "white",
+  "img": "h-e36",
+  "w": 717,
+  "h": 928,
+  "shots": [
+   "man",
+   "woman",
+   "rear",
+   "hanger"
+  ],
+  "text": [
+   "A crowd of long-eared rabbits sitting cross-legged, fading from black to light blue as they wind into the distance.",
+   "Printed on demand on a heavy blend hoodie with a soft fleece interior, pouch pocket and classic unisex fit.",
+   "Shipped across the EU. Wash inside out at 30°C."
+  ],
+  "variants": [
+   {
+    "size": "S",
+    "price": 57,
+    "available": true,
+    "ref": "0",
+    "cm": [
+     68.5,
+     51
+    ]
+   },
+   {
+    "size": "M",
+    "price": 57,
+    "available": true,
+    "ref": "32768",
+    "cm": [
+     71,
+     56
+    ]
+   },
+   {
+    "size": "L",
+    "price": 57,
+    "available": true,
+    "ref": "65536",
+    "cm": [
+     73.5,
+     61
+    ]
+   },
+   {
+    "size": "XL",
+    "price": 57,
+    "available": true,
+    "ref": "98304",
+    "cm": [
+     76,
+     66
+    ]
+   },
+   {
+    "size": "2XL",
+    "price": 59,
+    "available": true,
+    "ref": "131072",
+    "cm": [
+     78.5,
+     71
+    ]
+   },
+   {
+    "size": "3XL",
+    "price": 61,
+    "available": true,
+    "ref": "163840",
+    "cm": [
+     81.5,
+     76
+    ]
+   },
+   {
+    "size": "4XL",
+    "price": 63,
+    "available": true,
+    "ref": "196608",
+    "cm": [
+     84,
+     81.5
+    ]
+   },
+   {
+    "size": "5XL",
+    "price": 65,
+    "available": true,
+    "ref": "229376",
+    "cm": [
+     86.5,
+     86.5
+    ]
+   }
+  ],
+  "model": "Unisex Heavy Blend Hoodie",
+  "only": "catalogue",
+  "style": "pattern",
+  "new": true,
+  "rank": 36
+ },
+ {
+  "id": "eye-splash-hoodie",
+  "name": "Eye Splash Hoodie",
+  "kind": "hoodie",
+  "tone": "black",
+  "img": "h-e37",
+  "w": 717,
+  "h": 928,
+  "shots": [
+   "man",
+   "woman",
+   "rear",
+   "hanger"
+  ],
+  "text": [
+   "A wild green splash with one eye looking out of it.",
+   "Printed on demand on a heavy blend hoodie with a soft fleece interior, pouch pocket and classic unisex fit.",
+   "Shipped across the EU. Wash inside out at 30°C."
+  ],
+  "variants": [
+   {
+    "size": "S",
+    "price": 57,
+    "available": true,
+    "ref": "0",
+    "cm": [
+     68.5,
+     51
+    ]
+   },
+   {
+    "size": "M",
+    "price": 57,
+    "available": true,
+    "ref": "32768",
+    "cm": [
+     71,
+     56
+    ]
+   },
+   {
+    "size": "L",
+    "price": 57,
+    "available": true,
+    "ref": "65536",
+    "cm": [
+     73.5,
+     61
+    ]
+   },
+   {
+    "size": "XL",
+    "price": 57,
+    "available": true,
+    "ref": "98304",
+    "cm": [
+     76,
+     66
+    ]
+   },
+   {
+    "size": "2XL",
+    "price": 59,
+    "available": true,
+    "ref": "131072",
+    "cm": [
+     78.5,
+     71
+    ]
+   },
+   {
+    "size": "3XL",
+    "price": 61,
+    "available": true,
+    "ref": "163840",
+    "cm": [
+     81.5,
+     76
+    ]
+   },
+   {
+    "size": "4XL",
+    "price": 63,
+    "available": true,
+    "ref": "196608",
+    "cm": [
+     84,
+     81.5
+    ]
+   },
+   {
+    "size": "5XL",
+    "price": 65,
+    "available": true,
+    "ref": "229376",
+    "cm": [
+     86.5,
+     86.5
+    ]
+   }
+  ],
+  "model": "Unisex Heavy Blend Hoodie",
+  "only": "catalogue",
+  "style": "drawing",
+  "new": true,
+  "rank": 2
+ },
+ {
+  "id": "eye-splash-spiral-hoodie",
+  "name": "Eye Splash Spiral Hoodie",
+  "kind": "hoodie",
+  "tone": "black",
+  "img": "h-e38",
+  "w": 717,
+  "h": 928,
+  "shots": [
+   "man",
+   "woman",
+   "rear",
+   "hanger"
+  ],
+  "text": [
+   "Wild green splashes, each with an eye inside, swirling into a spiral.",
+   "Printed on demand on a heavy blend hoodie with a soft fleece interior, pouch pocket and classic unisex fit.",
+   "Shipped across the EU. Wash inside out at 30°C."
+  ],
+  "variants": [
+   {
+    "size": "S",
+    "price": 57,
+    "available": true,
+    "ref": "0",
+    "cm": [
+     68.5,
+     51
+    ]
+   },
+   {
+    "size": "M",
+    "price": 57,
+    "available": true,
+    "ref": "32768",
+    "cm": [
+     71,
+     56
+    ]
+   },
+   {
+    "size": "L",
+    "price": 57,
+    "available": true,
+    "ref": "65536",
+    "cm": [
+     73.5,
+     61
+    ]
+   },
+   {
+    "size": "XL",
+    "price": 57,
+    "available": true,
+    "ref": "98304",
+    "cm": [
+     76,
+     66
+    ]
+   },
+   {
+    "size": "2XL",
+    "price": 59,
+    "available": true,
+    "ref": "131072",
+    "cm": [
+     78.5,
+     71
+    ]
+   },
+   {
+    "size": "3XL",
+    "price": 61,
+    "available": true,
+    "ref": "163840",
+    "cm": [
+     81.5,
+     76
+    ]
+   },
+   {
+    "size": "4XL",
+    "price": 63,
+    "available": true,
+    "ref": "196608",
+    "cm": [
+     84,
+     81.5
+    ]
+   },
+   {
+    "size": "5XL",
+    "price": 65,
+    "available": true,
+    "ref": "229376",
+    "cm": [
+     86.5,
+     86.5
+    ]
+   }
+  ],
+  "model": "Unisex Heavy Blend Hoodie",
+  "only": "catalogue",
+  "style": "pattern",
+  "new": true,
+  "rank": 12
+ },
+ {
+  "id": "striped-face-tee",
+  "name": "Striped Face Tee",
+  "kind": "tee",
+  "tone": "white",
+  "img": "e39",
+  "w": 844,
+  "h": 926,
+  "shots": [
+   "man",
+   "woman",
+   "sleeve",
+   "fold"
+  ],
+  "text": [
+   "A head wrapped in stripes, with small eyes and a toothy grin.",
+   "Printed on demand on a soft organic cotton Creator 2.0 tee with a classic unisex fit.",
+   "Shipped across the EU. Wash inside out at 30°C."
+  ],
+  "variants": [
+   {
+    "size": "S",
+    "price": 37,
+    "available": true,
+    "ref": "0",
+    "cm": [
+     69,
+     49.5
+    ]
+   },
+   {
+    "size": "M",
+    "price": 37,
+    "available": true,
+    "ref": "32768",
+    "cm": [
+     73,
+     53.5
+    ]
+   },
+   {
+    "size": "L",
+    "price": 37,
+    "available": true,
+    "ref": "65536",
+    "cm": [
+     75,
+     56.5
+    ]
+   },
+   {
+    "size": "XL",
+    "price": 37,
+    "available": true,
+    "ref": "98304",
+    "cm": [
+     77,
+     59.5
+    ]
+   },
+   {
+    "size": "2XL",
+    "price": 39,
+    "available": true,
+    "ref": "131072",
+    "cm": [
+     79,
+     63.5
+    ]
+   },
+   {
+    "size": "3XL",
+    "price": 41,
+    "available": true,
+    "ref": "163840",
+    "cm": [
+     81,
+     67.5
+    ]
+   },
+   {
+    "size": "4XL",
+    "price": 43,
+    "available": true,
+    "ref": "196608",
+    "cm": [
+     83,
+     72.5
+    ]
+   },
+   {
+    "size": "5XL",
+    "price": 45,
+    "available": true,
+    "ref": "229376",
+    "cm": [
+     84,
+     77.5
+    ]
+   }
+  ],
+  "model": "Unisex Organic Cotton Creator 2.0 T-Shirt",
+  "only": "catalogue",
+  "style": "drawing",
+  "new": true,
+  "rank": 24
+ },
+ {
+  "id": "striped-face-crowd-tee",
+  "name": "Striped Face Crowd Tee",
+  "kind": "tee",
+  "tone": "white",
+  "img": "e40",
+  "w": 844,
+  "h": 926,
+  "shots": [
+   "man",
+   "woman",
+   "sleeve",
+   "fold"
+  ],
+  "text": [
+   "A crowd of wrapped, striped heads with small eyes and toothy grins, winding away into the distance.",
+   "Printed on demand on a soft organic cotton Creator 2.0 tee with a classic unisex fit.",
+   "Shipped across the EU. Wash inside out at 30°C."
+  ],
+  "variants": [
+   {
+    "size": "S",
+    "price": 37,
+    "available": true,
+    "ref": "0",
+    "cm": [
+     69,
+     49.5
+    ]
+   },
+   {
+    "size": "M",
+    "price": 37,
+    "available": true,
+    "ref": "32768",
+    "cm": [
+     73,
+     53.5
+    ]
+   },
+   {
+    "size": "L",
+    "price": 37,
+    "available": true,
+    "ref": "65536",
+    "cm": [
+     75,
+     56.5
+    ]
+   },
+   {
+    "size": "XL",
+    "price": 37,
+    "available": true,
+    "ref": "98304",
+    "cm": [
+     77,
+     59.5
+    ]
+   },
+   {
+    "size": "2XL",
+    "price": 39,
+    "available": true,
+    "ref": "131072",
+    "cm": [
+     79,
+     63.5
+    ]
+   },
+   {
+    "size": "3XL",
+    "price": 41,
+    "available": true,
+    "ref": "163840",
+    "cm": [
+     81,
+     67.5
+    ]
+   },
+   {
+    "size": "4XL",
+    "price": 43,
+    "available": true,
+    "ref": "196608",
+    "cm": [
+     83,
+     72.5
+    ]
+   },
+   {
+    "size": "5XL",
+    "price": 45,
+    "available": true,
+    "ref": "229376",
+    "cm": [
+     84,
+     77.5
+    ]
+   }
+  ],
+  "model": "Unisex Organic Cotton Creator 2.0 T-Shirt",
+  "only": "catalogue",
+  "style": "pattern",
+  "new": true,
+  "rank": 29
+ },
+ {
+  "id": "beer-or-coffee-tee",
+  "name": "Beer or Coffee Tee",
+  "kind": "tee",
+  "tone": "white",
+  "img": "e41",
+  "w": 844,
+  "h": 926,
+  "shots": [
+   "man",
+   "woman",
+   "sleeve",
+   "fold"
+  ],
+  "text": [
+   "A round picture split in two: beer by night, coffee by day.",
+   "Printed on demand on a soft organic cotton Creator 2.0 tee with a classic unisex fit.",
+   "Shipped across the EU. Wash inside out at 30°C."
+  ],
+  "variants": [
+   {
+    "size": "S",
+    "price": 37,
+    "available": true,
+    "ref": "0",
+    "cm": [
+     69,
+     49.5
+    ]
+   },
+   {
+    "size": "M",
+    "price": 37,
+    "available": true,
+    "ref": "32768",
+    "cm": [
+     73,
+     53.5
+    ]
+   },
+   {
+    "size": "L",
+    "price": 37,
+    "available": true,
+    "ref": "65536",
+    "cm": [
+     75,
+     56.5
+    ]
+   },
+   {
+    "size": "XL",
+    "price": 37,
+    "available": true,
+    "ref": "98304",
+    "cm": [
+     77,
+     59.5
+    ]
+   },
+   {
+    "size": "2XL",
+    "price": 39,
+    "available": true,
+    "ref": "131072",
+    "cm": [
+     79,
+     63.5
+    ]
+   },
+   {
+    "size": "3XL",
+    "price": 41,
+    "available": true,
+    "ref": "163840",
+    "cm": [
+     81,
+     67.5
+    ]
+   },
+   {
+    "size": "4XL",
+    "price": 43,
+    "available": true,
+    "ref": "196608",
+    "cm": [
+     83,
+     72.5
+    ]
+   },
+   {
+    "size": "5XL",
+    "price": 45,
+    "available": true,
+    "ref": "229376",
+    "cm": [
+     84,
+     77.5
+    ]
+   }
+  ],
+  "model": "Unisex Organic Cotton Creator 2.0 T-Shirt",
+  "only": "catalogue",
+  "style": "drawing",
+  "new": true,
+  "rank": 35
+ },
+ {
+  "id": "beer-or-coffee-crowd-tee",
+  "name": "Beer or Coffee Crowd Tee",
+  "kind": "tee",
+  "tone": "white",
+  "img": "e42",
+  "w": 844,
+  "h": 926,
+  "shots": [
+   "man",
+   "woman",
+   "sleeve",
+   "fold"
+  ],
+  "text": [
+   "A round picture split in two, beer by night and coffee by day, repeated into a crowd that runs off into the distance.",
+   "Printed on demand on a soft organic cotton Creator 2.0 tee with a classic unisex fit.",
+   "Shipped across the EU. Wash inside out at 30°C."
+  ],
+  "variants": [
+   {
+    "size": "S",
+    "price": 37,
+    "available": true,
+    "ref": "0",
+    "cm": [
+     69,
+     49.5
+    ]
+   },
+   {
+    "size": "M",
+    "price": 37,
+    "available": true,
+    "ref": "32768",
+    "cm": [
+     73,
+     53.5
+    ]
+   },
+   {
+    "size": "L",
+    "price": 37,
+    "available": true,
+    "ref": "65536",
+    "cm": [
+     75,
+     56.5
+    ]
+   },
+   {
+    "size": "XL",
+    "price": 37,
+    "available": true,
+    "ref": "98304",
+    "cm": [
+     77,
+     59.5
+    ]
+   },
+   {
+    "size": "2XL",
+    "price": 39,
+    "available": true,
+    "ref": "131072",
+    "cm": [
+     79,
+     63.5
+    ]
+   },
+   {
+    "size": "3XL",
+    "price": 41,
+    "available": true,
+    "ref": "163840",
+    "cm": [
+     81,
+     67.5
+    ]
+   },
+   {
+    "size": "4XL",
+    "price": 43,
+    "available": true,
+    "ref": "196608",
+    "cm": [
+     83,
+     72.5
+    ]
+   },
+   {
+    "size": "5XL",
+    "price": 45,
+    "available": true,
+    "ref": "229376",
+    "cm": [
+     84,
+     77.5
+    ]
+   }
+  ],
+  "model": "Unisex Organic Cotton Creator 2.0 T-Shirt",
+  "only": "catalogue",
+  "style": "pattern",
+  "new": true,
+  "rank": 41
+ },
+ {
+  "id": "round-skull-tee",
+  "name": "Round Skull Tee",
+  "kind": "tee",
+  "tone": "white",
+  "img": "e43",
+  "w": 844,
+  "h": 926,
+  "shots": [
+   "man",
+   "woman",
+   "sleeve",
+   "fold"
+  ],
+  "text": [
+   "A skull and bones curled into one round black and white badge.",
+   "Printed on demand on a soft organic cotton Creator 2.0 tee with a classic unisex fit.",
+   "Shipped across the EU. Wash inside out at 30°C."
+  ],
+  "variants": [
+   {
+    "size": "S",
+    "price": 37,
+    "available": true,
+    "ref": "0",
+    "cm": [
+     69,
+     49.5
+    ]
+   },
+   {
+    "size": "M",
+    "price": 37,
+    "available": true,
+    "ref": "32768",
+    "cm": [
+     73,
+     53.5
+    ]
+   },
+   {
+    "size": "L",
+    "price": 37,
+    "available": true,
+    "ref": "65536",
+    "cm": [
+     75,
+     56.5
+    ]
+   },
+   {
+    "size": "XL",
+    "price": 37,
+    "available": true,
+    "ref": "98304",
+    "cm": [
+     77,
+     59.5
+    ]
+   },
+   {
+    "size": "2XL",
+    "price": 39,
+    "available": true,
+    "ref": "131072",
+    "cm": [
+     79,
+     63.5
+    ]
+   },
+   {
+    "size": "3XL",
+    "price": 41,
+    "available": true,
+    "ref": "163840",
+    "cm": [
+     81,
+     67.5
+    ]
+   },
+   {
+    "size": "4XL",
+    "price": 43,
+    "available": true,
+    "ref": "196608",
+    "cm": [
+     83,
+     72.5
+    ]
+   },
+   {
+    "size": "5XL",
+    "price": 45,
+    "available": true,
+    "ref": "229376",
+    "cm": [
+     84,
+     77.5
+    ]
+   }
+  ],
+  "model": "Unisex Organic Cotton Creator 2.0 T-Shirt",
+  "only": "catalogue",
+  "style": "drawing",
+  "new": true,
+  "rank": 44
+ },
+ {
+  "id": "skull-crowd-tee",
+  "name": "Skull Crowd Tee",
+  "kind": "tee",
+  "tone": "white",
+  "img": "e44",
+  "w": 844,
+  "h": 926,
+  "shots": [
+   "man",
+   "woman",
+   "sleeve",
+   "fold"
+  ],
+  "text": [
+   "Round black and white badges with a skull and bones, piled into a crowd that winds into the distance.",
+   "Printed on demand on a soft organic cotton Creator 2.0 tee with a classic unisex fit.",
+   "Shipped across the EU. Wash inside out at 30°C."
+  ],
+  "variants": [
+   {
+    "size": "S",
+    "price": 37,
+    "available": true,
+    "ref": "0",
+    "cm": [
+     69,
+     49.5
+    ]
+   },
+   {
+    "size": "M",
+    "price": 37,
+    "available": true,
+    "ref": "32768",
+    "cm": [
+     73,
+     53.5
+    ]
+   },
+   {
+    "size": "L",
+    "price": 37,
+    "available": true,
+    "ref": "65536",
+    "cm": [
+     75,
+     56.5
+    ]
+   },
+   {
+    "size": "XL",
+    "price": 37,
+    "available": true,
+    "ref": "98304",
+    "cm": [
+     77,
+     59.5
+    ]
+   },
+   {
+    "size": "2XL",
+    "price": 39,
+    "available": true,
+    "ref": "131072",
+    "cm": [
+     79,
+     63.5
+    ]
+   },
+   {
+    "size": "3XL",
+    "price": 41,
+    "available": true,
+    "ref": "163840",
+    "cm": [
+     81,
+     67.5
+    ]
+   },
+   {
+    "size": "4XL",
+    "price": 43,
+    "available": true,
+    "ref": "196608",
+    "cm": [
+     83,
+     72.5
+    ]
+   },
+   {
+    "size": "5XL",
+    "price": 45,
+    "available": true,
+    "ref": "229376",
+    "cm": [
+     84,
+     77.5
+    ]
+   }
+  ],
+  "model": "Unisex Organic Cotton Creator 2.0 T-Shirt",
+  "only": "catalogue",
+  "style": "pattern",
+  "new": true,
+  "rank": 47
  }
 ]

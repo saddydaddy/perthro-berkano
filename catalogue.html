@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Catalogue | Perthro Berkano Store</title>
+<meta name="description" content="Every tee and hoodie by Perthro Berkano in one place: hand-drawn, printed on demand in Europe. Free shipping in the EU.">
+<link rel="canonical" href="https://berkano.store/catalogue">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Perthro Berkano">
+<meta property="og:title" content="Catalogue | Perthro Berkano Store">
+<meta property="og:description" content="Every tee and hoodie by Perthro Berkano in one place: hand-drawn, printed on demand in Europe. Free shipping in the EU.">
+<meta property="og:url" content="https://berkano.store/catalogue">
+<meta property="og:image" content="https://berkano.store/img/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" sizes="any">
+<link rel="apple-touch-icon" href="/img/icon-180.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="stylesheet" href="css/shop.css?v=63abc6cb">
+<link rel="stylesheet" href="css/catalogue.css?v=63abc6cb">
+<link rel="modulepreload" href="js/app.js?v=63abc6cb">
+<link rel="modulepreload" href="js/catalogue.js?v=63abc6cb">
+<link rel="preload" as="fetch" href="data/products.json?v=63abc6cb" crossorigin>
+<script>
+// The same names as on the start page (js/app.js uses them), but without a loading screen: the page stands at once, the grid follows.
+(()=>{
+  const root=document.documentElement;
+  window.pb={y:0,css:Promise.resolve(),shown:Promise.resolve(),set(){},fail(){document.getElementById('sorry').hidden=false}};
+  try{ // where the visitor was before a reload: the grid is not there yet when the browser itself would scroll
+    history.scrollRestoration='manual';
+    if(/reload|back/.test(performance.getEntriesByType('navigation')[0]?.type))pb.y=+sessionStorage.getItem('pb-y-catalogue')||0;
+    addEventListener('pagehide',()=>{try{sessionStorage.setItem('pb-y-catalogue',Math.round(scrollY))}catch{}});
+  }catch{}
+  addEventListener('keydown',e=>{if(e.key=='Tab'||(e.key=='Enter'||e.key==' ')&&!e.target.closest?.('input,select,textarea'))root.classList.add('keys')},true);
+  for(const n of['pointerdown','mousedown','touchstart'])addEventListener(n,()=>root.classList.remove('keys'),{capture:true,passive:true});
+})();
+</script>
+</head>
+<body>
+<div id="shop">
+<header class="top">
+<a class="home" href="./" aria-label="Perthro Berkano Store, start page"></a>
+<nav class="views" aria-label="Catalogue"><span><a href="catalogue" data-view="all">All</a><a href="catalogue?view=new" data-view="new">New</a><a href="catalogue?view=tees" data-view="tees">Tees</a></span><span><a href="catalogue?view=hoodies" data-view="hoodies">Hoodies</a><a href="catalogue?view=patterns" data-view="patterns">Patterns</a></span></nav>
+<nav class="mine" aria-label="Yours"><a class="favlink" href="#favourites"><svg class="heart" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5 4.2 12.9a5 5 0 0 1 7.1-7.1l.7.7.7-.7a5 5 0 0 1 7.1 7.1z"/></svg><span id="favs">0</span></a><a class="cartlink" href="#cart">Cart <span id="count">(0)</span></a></nav>
+</header>
+<main class="cat" id="catalogue">
+<div class="head">
+<h1 id="title">Catalogue</h1>
+<div class="tools"><div class="per" role="group" aria-label="Garments at once"><b>Show</b></div><button id="toggle" type="button" aria-controls="filters">Filter</button><label class="sort">Sort by <select id="sort" aria-label="Sort by"><option value="featured">Featured</option><option value="newest">Newest</option><option value="price-low">Price: low to high</option><option value="price-high">Price: high to low</option></select></label></div>
+</div>
+<div class="shelf">
+<aside id="filters" aria-label="Filters">
+<div class="fhead"><b>Filters</b><button id="close" type="button" aria-label="Close filters">&times;</button></div>
+<form id="form"></form>
+<div class="ffoot"><button id="clear" type="button">Clear all</button><button id="apply" type="button">Show</button></div>
+</aside>
+<section aria-label="Garments"><div id="chips"></div><ul id="tiles"></ul><p class="none" hidden>No garments match these filters.</p>
+<div class="more-row" hidden><p id="seen" role="status"></p><progress id="bar" aria-hidden="true"></progress><button id="next" type="button">Load more</button><div class="per" role="group" aria-label="Garments at once"><b>Show</b></div></div>
+<div id="sorry" role="alert" hidden>The catalogue did not load. Please reload.<br><button type="button" onclick="location.reload()">Reload</button></div>
+<noscript><p>Please turn on JavaScript to open the shop.</p></noscript></section>
+</div>
+</main>
+<div class="foot"><div><footer><svg class="mark" viewBox="0 0 1000 21" aria-hidden="true"><g class="little"><path d="M0 0.3H12.05L14.88 3.11V9.84L12.02 12.68H2.8V20.6H0ZM10.8 10.31 12.11 9.03V3.95L10.8 2.68H2.8V10.31ZM75.98 0.3H89.7V2.74H78.78V9.2H88.85V11.61H78.78V18.16H89.7V20.6H75.98ZM165.79 14.22V20.6H162.99V14.92L160.57 12.34H153.6V20.6H150.8V0.3H162.85L165.68 3.11V9.44L163.43 11.67ZM153.6 9.96H161.59L162.91 8.68V3.95L161.59 2.68H153.6ZM232.32 2.71H226.17V0.3H241.28V2.71H235.12V20.6H232.32ZM301.8 0.3H304.6V9.26H314.52V0.3H317.32V20.6H314.52V11.7H304.6V20.6H301.8ZM394.3 14.22V20.6H391.5V14.92L389.07 12.34H382.1V20.6H379.3V0.3H391.35L394.18 3.11V9.44L391.93 11.67ZM382.1 9.96H390.09L391.41 8.68V3.95L390.09 2.68H382.1ZM455.84 17.35V3.55L459.1 0.3H468.73L472 3.55V17.35L468.73 20.6H459.1ZM467.39 18.16 469.2 16.37V4.53L467.39 2.74H460.45L458.64 4.53V16.37L460.45 18.16Z"/><path class="r" d="M528 0.3H539.76L542.5 3.05V8.68L541.2 10.02L543.39 12.25V17.67L540.48 20.6H528ZM538.49 9.23 539.79 7.93V3.95L538.49 2.68H530.71V9.23ZM539.16 18.22 540.68 16.71V13.06L539.16 11.52H530.71V18.22ZM604.45 0.3H618V2.74H607.22V9.2H617.16V11.61H607.22V18.16H618V20.6H604.45ZM693.88 14.22V20.6H691.11V14.92L688.72 12.34H681.83V20.6H679.06V0.3H690.96L693.76 3.11V9.44L691.54 11.67ZM681.83 9.96H689.72L691.02 8.68V3.95L689.72 2.68H681.83ZM755.66 0.3H758.42V9.26H762.57L767.68 0.3H770.73L764.94 10.42L771.16 20.6H768.05L762.57 11.7H758.42V20.6H755.66ZM836.86 0.3H839.63L846.89 20.6H844.04L842.25 15.44H834.27L832.48 20.6H829.63ZM841.53 13.09 838.28 3.61H838.22L835.02 13.09ZM907.09 0.3H909.68L919.69 16.02H919.74V0.3H922.4V20.6H919.8L909.8 4.88H909.74V20.6H907.09ZM984.03 17.35V3.55L987.26 0.3H996.77L1000 3.55V17.35L996.77 20.6H987.26ZM995.45 18.16 997.23 16.37V4.53L995.45 2.74H988.59L986.8 4.53V16.37L988.59 18.16Z"/></g><g class="big"><path d="M-0 3.8H9.97L12.31 6.13V11.7L9.95 14.05H2.32V20.6H-0ZM8.93 12.08 10.02 11.02V6.82L8.93 5.77H2.32V12.08ZM76.45 3.8H87.79V5.82H78.76V11.17H87.09V13.16H78.76V18.58H87.79V20.6H76.45ZM164.34 15.32V20.6H162.02V15.9L160.01 13.76H154.24V20.6H151.92V3.8H161.9L164.24 6.13V11.36L162.38 13.21ZM154.24 11.79H160.86L161.95 10.74V6.82L160.86 5.77H154.24ZM232.96 5.79H227.86V3.8H240.37V5.79H235.28V20.6H232.96ZM304.02 3.8H306.34V11.22H314.55V3.8H316.86V20.6H314.55V13.23H306.34V20.6H304.02ZM394.13 15.32V20.6H391.81V15.9L389.81 13.76H384.04V20.6H381.72V3.8H391.69L394.03 6.13V11.36L392.17 13.21ZM384.04 11.79H390.65L391.74 10.74V6.82L390.65 5.77H384.04ZM458.62 17.91V6.49L461.33 3.8H469.3L472 6.49V17.91L469.3 20.6H461.33ZM468.18 18.58 469.68 17.1V7.3L468.18 5.82H462.44L460.94 7.3V17.1L462.44 18.58Z"/><path class="r" d="M528 3.8H537.73L540 6.08V10.74L538.93 11.84L540.74 13.69V18.18L538.33 20.6H528ZM536.68 11.19 537.76 10.11V6.82L536.68 5.77H530.24V11.19ZM537.23 18.63 538.5 17.38V14.36L537.23 13.09H530.24V18.63ZM604.83 3.8H616.05V5.82H607.12V11.17H615.35V13.16H607.12V18.58H616.05V20.6H604.83ZM692.4 15.32V20.6H690.11V15.9L688.13 13.76H682.43V20.6H680.14V3.8H689.99L692.31 6.13V11.36L690.47 13.21ZM682.43 11.79H688.97L690.04 10.74V6.82L688.97 5.77H682.43ZM757.09 3.8H759.38V11.22H762.82L767.04 3.8H769.57L764.78 12.18L769.93 20.6H767.35L762.82 13.23H759.38V20.6H757.09ZM837.86 3.8H840.15L846.17 20.6H843.8L842.32 16.33H835.72L834.24 20.6H831.88ZM841.73 14.38 839.03 6.54H838.99L836.34 14.38ZM909.55 3.8H911.69L919.97 16.81H920.02V3.8H922.21V20.6H920.07L911.79 7.59H911.74V20.6H909.55ZM986.78 17.91V6.49L989.46 3.8H997.33L1000 6.49V17.91L997.33 20.6H989.46ZM996.23 18.58 997.71 17.1V7.3L996.23 5.82H990.55L989.07 7.3V17.1L990.55 18.58Z"/></g></svg>
+<img src="img/logo-w.png" alt="Perthro Berkano Store" width="1600" height="416" loading="lazy">
+<div class="ends"><p>Prices in euro, VAT included where applicable.</p><p>EU customers have a <span class="nb">14-day</span> right of withdrawal.</p></div>
+<nav aria-label="Shop information" id="policies"></nav>
+<ul class="social"></ul>
+<div class="ends"><address id="company"></address></div></footer></div></div>
+</div>
+
+<section class="sheet" id="item" role="dialog" aria-modal="true" aria-labelledby="item-name" hidden>
+<div class="bg"></div>
+<div class="scroll" tabindex="-1">
+<button class="back" type="button">Back to catalogue</button>
+<button class="grab" type="button" aria-label="Close" tabindex="-1"></button>
+<div class="body"><div class="stage"><div class="strip"><div class="slide"><img class="shade" alt="" aria-hidden="true" draggable="false"><img class="fly" alt="" draggable="false"></div></div><button class="turn prev" type="button" aria-label="Previous photo"></button><button class="turn next" type="button" aria-label="Next photo"></button><div class="dots" role="group" aria-label="Photos"></div></div><div class="info"></div></div>
+</div>
+</section>
+
+<section class="sheet panel-sheet" id="cart" role="dialog" aria-modal="true" aria-labelledby="cart-name" hidden>
+<div class="bg"></div>
+<div class="scroll" tabindex="-1">
+<button class="back" type="button">Back</button>
+<button class="grab" type="button" aria-label="Close" tabindex="-1"></button>
+<div class="cartbody"></div>
+</div>
+</section>
+
+<section class="sheet panel-sheet" id="favourites" role="dialog" aria-modal="true" aria-labelledby="fav-name" hidden>
+<div class="bg"></div>
+<div class="scroll" tabindex="-1">
+<button class="back" type="button">Back</button>
+<button class="grab" type="button" aria-label="Close" tabindex="-1"></button>
+<div class="cartbody"></div>
+</div>
+</section>
+
+<div id="toast" role="status"></div>
+<button id="up" type="button" aria-label="Back to top"></button>
+<script type="module" src="js/app.js?v=63abc6cb" onerror="pb.fail()"></script>
+</body>
+</html>

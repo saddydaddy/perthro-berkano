@@ -1,0 +1,94 @@
+/* The catalogue page (catalogue.html, js/catalogue.js). Loaded after css/shop.css, which styles the opened garment, the cart and the favourites. */
+@font-face{font-family:Roboto;font-weight:400;font-display:swap;src:url(../fonts/roboto-400.woff2) format('woff2')}
+@font-face{font-family:Roboto;font-weight:400;font-display:swap;src:url(../fonts/roboto-ext-400.woff2) format('woff2');unicode-range:U+0100-0130,U+0132-0151,U+0154-017F}
+@font-face{font-family:Roboto;font-weight:600;font-display:swap;src:url(../fonts/roboto-600.woff2) format('woff2')}
+@font-face{font-family:Roboto;font-weight:600;font-display:swap;src:url(../fonts/roboto-ext-600.woff2) format('woff2');unicode-range:U+0100-0130,U+0132-0151,U+0154-017F}
+/* --col: width of the opened garment and the cart, as on the start page */
+:root{--col:max(360px,160vh - 316px);--safe:max(env(safe-area-inset-left,0px),env(safe-area-inset-right,0px));--pad:max(clamp(12px,3vw,44px),var(--safe));--grey:#6b6b6b;--red:#e8192c}
+@supports(width:round(down,1px,1px)){:root{--col:max(360px,round(down,160vh - 316px,2px))}}
+@media(pointer:coarse),(max-height:500px){:root{--col:100vw}}
+*{box-sizing:border-box;min-width:0}
+html{color-scheme:light;touch-action:manipulation;-webkit-text-size-adjust:100%;scroll-padding-top:150px;scrollbar-gutter:stable}
+body{margin:0;background:#fff;color:#000;font:400 16px/1.4 Roboto,Arial,sans-serif;-webkit-tap-highlight-color:transparent}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+:focus{outline:0}:where(.keys) :focus-visible{outline:3px solid #7a7a7a;outline-offset:3px}
+#shop{background:none}
+#shop button,#shop select{background:none;border:0;cursor:pointer}
+
+/* the shop's two halves: the bar is white on the left, black on the right; what lies on it swaps colour at the border */
+header.top{position:sticky;top:0;z-index:5;height:64px;background:linear-gradient(90deg,#fff 50%,#000 0);isolation:isolate;border-bottom:1px solid #000}
+header.top>*{position:absolute;top:0;height:63px;mix-blend-mode:difference;color:#fff;display:flex;align-items:center}
+header.top .home{left:var(--pad);width:112px;background:#fff;-webkit-mask:url(../img/logo-w.png) 50%/contain no-repeat;mask:url(../img/logo-w.png) 50%/contain no-repeat}
+header.top .views{left:0;right:0;display:grid;grid-template-columns:1fr 1fr;pointer-events:none}.views span{display:flex}.views span:first-child{justify-content:flex-end}.views a{pointer-events:auto}
+header.top .mine{right:var(--pad);gap:14px}
+.views a,.mine a{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 14px;font-weight:600}.mine a{padding:0 4px;font-weight:400}
+.views a{position:relative}.views a[aria-current]::after{content:'';position:absolute;left:14px;right:14px;bottom:7px;height:2px;background:#fff}
+header.top .has>.heart{fill:#fff;stroke:#fff}
+
+.cat{max-width:1760px;margin:auto;padding:0 var(--pad) 72px;min-height:calc(100vh - 64px)}
+.head{position:sticky;top:64px;z-index:4;box-shadow:40px 0 #fff,-40px 0 #fff;clip-path:inset(0 -40px);display:flex;justify-content:space-between;align-items:center;gap:20px;background:#fff;min-height:72px}
+.head h1{margin:0;font-size:26px;line-height:1.15;font-weight:600}.head h1 span{font-weight:400;color:var(--grey)}
+.tools{display:flex;gap:26px;align-items:center}.tools>button,.sort{min-height:44px;display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
+.sort select{min-height:44px;font-weight:600;padding:0 2px}
+/* how many garments at once */
+.per{display:inline-flex;align-items:center;gap:2px;margin:0;padding:0;border:0}.per b{font-weight:400;margin-right:6px}
+#shop .per button{min-width:44px;min-height:44px;padding:0 4px;color:var(--grey)}#shop .per button[aria-pressed=true]{color:#000;font-weight:600;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px}
+
+.shelf{display:grid;grid-template-columns:216px minmax(0,1fr);gap:36px;align-items:start}
+.shelf.wide{grid-template-columns:minmax(0,1fr)}.shelf.wide #filters{display:none}
+#filters{position:sticky;top:136px;max-height:calc(100vh - 136px);overflow:auto;padding:0 4px 20px 3px;margin-left:-3px;scrollbar-width:thin}
+.fhead,.ffoot{display:none}
+fieldset{border:0;border-top:1px solid #d6d6d6;margin:0;padding:16px 0 18px}fieldset:first-child{border-top:0;padding-top:4px}
+legend{float:left;width:100%;font-weight:600;padding:0 0 8px}legend+*{clear:both}
+.opt{display:flex;align-items:center;gap:10px;min-height:36px;cursor:pointer}.opt small{margin-left:auto;font-size:14px;color:var(--grey)}
+.opt input{appearance:none;-webkit-appearance:none;flex:none;width:20px;height:20px;margin:0;border:1.5px solid #000;border-radius:5px;cursor:pointer}
+.opt input:checked{background:#000 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M4.500 10.500l3.500 3.500 7-8' fill='none' stroke='%23fff' stroke-width='2.400'/%3E%3C/svg%3E")}
+.opt.dot input{border-radius:50%;width:24px;height:24px}.opt.dot.black input{background:#000}.opt.dot input:checked{background-image:none;box-shadow:0 0 0 2.5px #fff,0 0 0 4.5px #000}
+.fsize{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}.fsize label{position:relative;display:grid;place-items:center;min-height:42px;border:1.5px solid #bdbdbd;border-radius:21px;font-size:15px;cursor:pointer}
+.fsize input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer}.fsize label:has(:checked){background:#000;color:#fff;border-color:#000}:where(.keys) .fsize label:has(:focus-visible){outline:3px solid #7a7a7a;outline-offset:2px}
+
+#chips{display:flex;flex-wrap:wrap;gap:8px}#chips:not(:empty){padding-bottom:16px}
+#shop #chips button{min-height:38px;padding:0 14px;border:1.5px solid #000;border-radius:19px;font-size:15px}#shop #chips button.all{border-color:transparent;text-decoration:underline;text-underline-offset:3px}
+
+#tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:34px 14px}
+.wide #tiles{grid-template-columns:repeat(4,minmax(0,1fr))}
+.tile{position:relative}
+/* a black garment lies on white paper, a white one on black: the shop's own rule, one tile each */
+.tile .shot{position:relative;display:block;aspect-ratio:1/1.12;overflow:hidden;background:var(--paper),#ececec}
+.tile.white .shot{background:var(--paper),#000}
+.tile .shot img{position:absolute;inset:7% 8%;width:84%;height:86%;object-fit:contain;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.tile .shot .on{inset:auto 0 0;width:100%;height:95%;object-position:50% 100%;opacity:0}
+@media(hover:hover){.tile a:hover .shot,.tile a:focus-visible .shot{background:var(--paper),#dedede}.tile a:hover .on,.tile a:focus-visible .on{opacity:1}.tile a:hover .flat,.tile a:focus-visible .flat{opacity:0}}
+.tile a{display:block}.tile .txt{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:1px 14px;padding-top:12px}.tile .txt b{font-weight:600;text-wrap:balance}.tile .txt i{font-style:normal;font-weight:600}.tile .txt span{color:var(--grey);grid-column:1}
+.tag{position:absolute;z-index:1;left:14px;top:12px;font-weight:600;font-size:15px;color:#000;pointer-events:none}.tile.white .tag{color:#fff}
+.tile .like{position:absolute;z-index:2;right:2px;top:0;color:#000}.tile.white .like{color:#fff}
+@media(hover:hover){.tile.white:has(a:hover) .tag,.tile.white:has(a:hover) .like{color:#000}}
+.cat .none{padding:60px 0;color:var(--grey)}
+
+/* under the grid: how many are on the page, the next ones, how many at once */
+.more-row{display:grid;justify-items:center;gap:14px;margin-top:52px}.more-row p{margin:0}
+.more-row progress{appearance:none;-webkit-appearance:none;width:min(260px,70%);height:3px;border:0;background:#d6d6d6}.more-row progress::-webkit-progress-bar{background:#d6d6d6}.more-row progress::-webkit-progress-value{background:#000}.more-row progress::-moz-progress-bar{background:#000}
+#shop #next{min-height:54px;padding:0 44px;border:1.5px solid #000;border-radius:27px;background:#000;color:#fff;font-weight:600}
+@media(hover:hover){#shop #next:hover{background:#fff;color:#000}}
+
+/* the footer of the start page, in a column of its own in the middle */
+.foot{background:var(--paper),#000}.foot>div{container:shop/inline-size;width:min(100%,max(360px,760px));margin:auto}.foot footer{--m:max(16px,var(--safe));background:none;padding-top:72px}
+#toast,#up{opacity:0}
+#sorry{padding:80px 0;text-align:center}#sorry button{min-height:48px;margin-top:14px;padding:0 28px;border:1.5px solid #000;border-radius:24px}
+
+@media(max-width:1240px){.head .per b,.head .per{display:none}}
+@media(max-width:1150px){#tiles,.wide #tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:860px){
+  html{scroll-padding-top:170px}
+  header.top{height:104px}header.top>*{height:54px}header.top .home{width:96px}
+  header.top .views{top:52px;height:50px}.views a{padding:0 clamp(7px,2.700vw,16px)}.views a[aria-current]::after{left:clamp(7px,2.700vw,16px);right:clamp(7px,2.700vw,16px)}
+  .head{top:104px;min-height:58px}.head h1{font-size:19px}.tools{gap:14px}.sort{font-size:0;gap:0}.sort select{font-size:16px;max-width:112px;text-align:right}
+  #shop #toggle{padding:0 16px;border:1.5px solid #000;border-radius:22px;font-weight:600}
+  .shelf,.shelf.wide{display:block}
+  .shelf #filters,.shelf.wide #filters{display:none;position:fixed;inset:0;z-index:10;max-height:none;margin:0;background:#fff;padding:0 var(--pad) 100px;overscroll-behavior:contain}.shelf.open #filters{display:block}
+  .cat:has(.open){position:relative;z-index:6}
+  .fhead{position:sticky;top:0;z-index:1;background:#fff;display:flex;justify-content:space-between;align-items:center;min-height:60px;font-size:20px}.fhead button{width:44px;height:44px;font-size:32px;line-height:1}
+  .opt{min-height:46px}.fsize label{min-height:48px;border-radius:24px}
+  .ffoot{position:fixed;left:0;right:0;bottom:0;display:grid;grid-template-columns:1fr 1.600fr;gap:10px;padding:12px var(--pad) calc(16px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid #d6d6d6}#shop .ffoot button{min-height:52px;border:1.5px solid #000;border-radius:26px;font-weight:600}#shop #apply{background:#000;color:#fff}
+  #tiles,.wide #tiles{gap:24px 4px;margin:0 calc(-1*var(--pad))}.tile .txt{padding:9px 10px 0;grid-template-columns:1fr;font-size:15px}.tile .txt i{grid-row:3}.tag{left:10px;top:9px}
+}

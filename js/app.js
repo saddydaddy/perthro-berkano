@@ -1,9 +1,10 @@
-import * as shop from './stores/shopify.js?v=c1229frg';
-import * as cart from './cart.js?v=c1229frg';
-import {lite,start as startMotion} from './motion.js?v=c1229frg';
-import {sheet} from './sheet.js?v=c1229frg';
-import {wave} from './wave.js?v=c1229frg';
-import {pencil} from './pencil.js?v=c1229frg';
+import * as shop from './stores/shopify.js?v=63abc6cb';
+import * as cart from './cart.js?v=63abc6cb';
+import {lite,start as startMotion} from './motion.js?v=63abc6cb';
+import {sheet} from './sheet.js?v=63abc6cb';
+import {wave} from './wave.js?v=63abc6cb';
+import {pencil} from './pencil.js?v=63abc6cb';
+import {catalogue} from './catalogue.js?v=63abc6cb';
 
 const pb=window.pb;pb.set('code'); // the loading screen in index.html
 const $=s=>document.querySelector(s),root=document.documentElement;
@@ -11,6 +12,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`);
 const money=n=>`${Number.isInteger(n)?n:n.toFixed(2)} €`;
 const small=p=>`img/s/${p.img}.webp`,big=p=>`img/${p.img}.webp`;
 const base=()=>location.pathname+location.search;
+const CAT=!!$('#catalogue'); // catalogue.html: the same garment view, cart and favourites over a grid of its own (js/catalogue.js)
 const HEART='<svg class="heart" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5 4.2 12.9a5 5 0 0 1 7.1-7.1l.7.7.7-.7a5 5 0 0 1 7.1 7.1z"/></svg>';
 const like=p=>`<button class="like" type="button" data-like="${p.id}" aria-pressed="${!!cart.fav(p.id)}" aria-label="Favourite: ${esc(p.name)}">${HEART}</button>`;
 const EASE='cubic-bezier(.22,1,.36,1)';
@@ -133,9 +135,9 @@ info.addEventListener('click',e=>{
   cart.add(open.id,size);added=true;picked=false;paint();info.querySelector('.hint').textContent='Added to cart.';
 });
 
-// where the picture is really drawn inside its box (it stands on the bottom edge)
-function drawn(img,p){const r=img.getBoundingClientRect(),k=Math.min(r.width/p.w,r.height/p.h),w=p.w*k,h=p.h*k;return{x:r.left+(r.width-w)/2,y:r.bottom-h,w,h}}
-const cardOf=(id,seen)=>[...document.querySelectorAll(`.card a[data-id="${id}"] img`)].find(i=>{const r=i.getBoundingClientRect();return !seen||r.bottom>52&&r.top<innerHeight});
+// where the picture is really drawn inside its box (it stands on the bottom edge, in the catalogue in the middle)
+function drawn(img,p){const r=img.getBoundingClientRect(),k=Math.min(r.width/p.w,r.height/p.h),w=p.w*k,h=p.h*k;return{x:r.left+(r.width-w)/2,y:r.bottom-h-(CAT?(r.height-h)/2:0),w,h}}
+const cardOf=(id,seen)=>[...document.querySelectorAll(`.card a[data-id="${id}"] img,.tile a[data-id="${id}"] .flat`)].find(i=>{const r=i.getBoundingClientRect();return !seen||r.bottom>52&&r.top<innerHeight});
 
 // the garment takes what the rows with name, sizes and Add leave free
 const room=()=>{const d=info.firstElementChild;if(d&&open)item.el.style.setProperty('--deal',d.offsetHeight+'px')};
@@ -296,7 +298,7 @@ document.addEventListener('click',e=>{
   if(!panes[id]&&!byId.has(id))return;
   e.preventDefault();if(leaving)return;
   if(!open&&!panel)focusBack=a;
-  source=a.querySelector('.pic img')||null;go(id);
+  source=a.querySelector('.pic img,.flat')||null;go(id);
 });
 let tt;function toast(s){const t=$('#toast');t.textContent=s;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),2200)}
 
@@ -316,7 +318,7 @@ function company(){
   }catch(e){console.error(e)}
 }
 // Support block: an amount and the shop's own checkout for it. Its products are in the shop file (support).
-{const own=$('#own'),b=$('#give'),say=t=>$('#give-note').textContent=t,MAX=500;let sum=5;
+if($('#own')){const own=$('#own'),b=$('#give'),say=t=>$('#give-note').textContent=t,MAX=500;let sum=5;
   const show=()=>{for(const x of document.querySelectorAll('[data-sum]'))x.setAttribute('aria-pressed',+x.dataset.sum===sum&&!own.value);
     own.parentNode.classList.toggle('on',!!own.value||sum===0);own.style.width=own.value?own.value.length+.4+'ch':'';b.textContent=sum?`Support with ${sum} €`:'Support';say('')};
   $('.sums').addEventListener('click',e=>{const k=e.target.closest('[data-sum]');if(k){own.value='';sum=+k.dataset.sum;show()}});
@@ -332,7 +334,7 @@ function company(){
     b.disabled=false;
   });
 }
-$('#news').addEventListener('submit',async e=>{
+$('#news')?.addEventListener('submit',async e=>{
   e.preventDefault();const f=$('#news'),i=$('#email'),b=f.querySelector('button'),say=t=>$('#news-note').textContent=t,mail=i.value.trim();
   if(b.disabled)return;
   if(!mail||!i.checkValidity()){say('Please enter a full email address.');i.focus();return}
@@ -363,12 +365,17 @@ function keepPlace(){
 
 /* ---------- start ---------- */
 try{
-  const json=f=>fetch(`data/${f}.json?v=c1229frg`).then(r=>r.ok?r.json():null).catch(()=>null);
+  const json=f=>fetch(`data/${f}.json?v=63abc6cb`).then(r=>r.ok?r.json():null).catch(()=>null);
   [list,policies,firm]=await Promise.all([shop.products(),json('policies').then(p=>p||{}),json('company')]);for(const p of list)byId.set(p.id,p);
+  // the start page keeps its own choice; garments marked "only":"catalogue" and everything else are in the catalogue
+  if(CAT)catalogue(list.filter(p=>p.rank).sort((a,b)=>a.rank-b.rank),{esc,money,like});
+  else{
+  const wallList=list.filter(p=>p.only!='catalogue');
   const lead=['line-duck-tee','skeleton-duck-tee'].map(i=>byId.get(i)).filter(Boolean);
   $('#lead').innerHTML=lead.map((p,i)=>card(p,i)).join('');
-  wall($('#tees'),list.filter(p=>p.kind=='tee'&&!lead.includes(p)));
-  wall($('#hoodies'),list.filter(p=>p.kind=='hoodie'));
+  wall($('#tees'),wallList.filter(p=>p.kind=='tee'&&!lead.includes(p)));
+  wall($('#hoodies'),wallList.filter(p=>p.kind=='hoodie'));
+  }
   cart.onChange(paintAll);
   cart.init((id,size)=>byId.has(id)&&(!size||!!variant(byId.get(id),size)),(id,size)=>variant(byId.get(id),size).available);
   company();
@@ -383,9 +390,13 @@ try{
   const from=anchor?anchor.offsetTop:pb.y,paper=Object.assign(new Image,{src:'img/paper.webp'});
   const first=[paper,...open?[fly]:[],...[...document.querySelectorAll('.card .pic img')].filter(i=>{const r=i.getBoundingClientRect(),t=r.top+scrollY;return t<from+innerHeight&&t+r.height>from})];let n=0;
   for(const i of first){i.loading='eager';i.style.opacity=0;i.decode().catch(()=>{}).then(()=>{i.style.opacity='';pb.set('photos',++n/first.length)})} // never half a photo
+  if(CAT&&pb.y)scrollTo({top:pb.y,behavior:'instant'});
   await pb.shown;
-  (panel?panes[panel]:open&&item)?.scroll?.focus({preventScroll:true});keepPlace();
+  (panel?panes[panel]:open&&item)?.scroll?.focus({preventScroll:true});
+  if(!CAT){
+  keepPlace();
   // decoration only: the shop works without it
   try{pencil($('#shop'),$('.backdrop'))}catch(e){console.error(e)}
   try{wave($('#shop'),pb.string)}catch(e){console.error(e)}
+  }
 }catch(e){console.error(e);pb.fail()}
