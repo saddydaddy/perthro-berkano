@@ -6,7 +6,7 @@ const NAME={tee:'Tees',hoodie:'Hoodies',drawing:'Single drawing',pattern:'Patter
 const GROUPS=[['product','Product',['tee','hoodie'],p=>p.kind],['style','Style',['drawing','pattern'],p=>p.style||'drawing'],['colour','Colour',['black','white'],p=>p.tone],['size','Size',SIZES]];
 const SORTS={featured:null,newest:(a,b)=>!!b.new-!!a.new,'price-low':(a,b)=>a.from-b.from,'price-high':(a,b)=>b.from-a.from};
 // 24 at once: full rows in 2, 3 and 4 columns, and inside the 15 to 30 that usability studies advise for a phone (Baymard)
-const PER=[12,24,48],USUAL=24;
+const PER=[24,48,64],USUAL=24;
 
 export function catalogue(all,{esc,money,like}){
   const phone=matchMedia('(max-width:860px)'),mouse=matchMedia('(hover:hover)').matches,shelf=$('.shelf'),form=$('#form');

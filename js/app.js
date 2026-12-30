@@ -1,10 +1,10 @@
-import * as shop from './stores/shopify.js?v=9623f405';
-import * as cart from './cart.js?v=9623f405';
-import {lite,start as startMotion} from './motion.js?v=9623f405';
-import {sheet} from './sheet.js?v=9623f405';
-import {wave} from './wave.js?v=9623f405';
-import {pencil} from './pencil.js?v=9623f405';
-import {catalogue} from './catalogue.js?v=9623f405';
+import * as shop from './stores/shopify.js?v=fc06d018';
+import * as cart from './cart.js?v=fc06d018';
+import {lite,start as startMotion} from './motion.js?v=fc06d018';
+import {sheet} from './sheet.js?v=fc06d018';
+import {wave} from './wave.js?v=fc06d018';
+import {pencil} from './pencil.js?v=fc06d018';
+import {catalogue} from './catalogue.js?v=fc06d018';
 
 const pb=window.pb;pb.set('code'); // the loading screen in index.html
 const $=s=>document.querySelector(s),root=document.documentElement;
@@ -365,7 +365,7 @@ function keepPlace(){
 
 /* ---------- start ---------- */
 try{
-  const json=f=>fetch(`data/${f}.json?v=9623f405`).then(r=>r.ok?r.json():null).catch(()=>null);
+  const json=f=>fetch(`data/${f}.json?v=fc06d018`).then(r=>r.ok?r.json():null).catch(()=>null);
   [list,policies,firm]=await Promise.all([shop.products(),json('policies').then(p=>p||{}),json('company')]);for(const p of list)byId.set(p.id,p);
   // the start page keeps its own choice; garments marked "only":"catalogue" and everything else are in the catalogue
   if(CAT)catalogue(list.filter(p=>p.rank).sort((a,b)=>a.rank-b.rank),{esc,money,like});
